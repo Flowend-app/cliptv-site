@@ -109,7 +109,14 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-s
 .merken .woord.hisense{font-size:18px;letter-spacing:-.01em}
 .merken .woord.gtv{font-weight:600;font-size:15px}
 .merken span{font-size:11.5px;color:var(--zacht);white-space:nowrap}
-@media (max-width:900px){.merken ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.merken ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* merken en contact als brede rij onder tekst + apparaten */
+main>.merken,main>.contact{grid-column:1/-1}
+main>.merken{margin-top:8px}
+main>.contact{margin-top:-12px}
+@media (min-width:901px){.merken ul{grid-template-columns:repeat(10,minmax(0,1fr));max-width:none}}
 </style>
 </head>
 <body>
@@ -134,8 +141,6 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-s
       <div><span class="pil"><i></i><span data-nl="Binnenkort" data-en="Coming soon">Binnenkort</span></span></div>
       <h1 data-nl="Je IPTV verdient<br><em>beter.</em>" data-en="Your IPTV<br><em>deserves better.</em>">Je IPTV verdient<br><em>beter.</em></h1>
       <p class="sub" data-nl="Geen grijze lijstjes meer. ClipTV maakt van je eigen lijst een streamingdienst: live tv, films en series met posters, een echte tv-gids en koppelen met je telefoon." data-en="No more grey lists. ClipTV turns your own playlist into a streaming service: live TV, movies and series with posters, a real TV guide and pairing from your phone.">Geen grijze lijstjes meer. ClipTV maakt van je eigen lijst een streamingdienst: live tv, films en series met posters, een echte tv-gids en koppelen met je telefoon.</p>
-      <div class="merken"><p data-nl="Werkt op" data-en="Works on">Werkt op</p><ul><li><img class="breed" src="img/merken/samsung.svg" style="height:60px" alt="Samsung"></li><li><img class="" src="img/merken/lg.svg" style="height:34px" alt="LG"></li><li><b class="woord philips">PHILIPS</b></li><li><b class="woord hisense">Hisense</b></li><li><img class="" src="img/merken/android.svg" alt="Android TV"><span>Android TV</span></li><li><b class="woord gtv">Google TV</b></li><li><img class="breed" src="img/merken/amazonfiretv.svg" style="height:40px" alt="Fire TV"></li><li><img class="breed" src="img/merken/appletv.svg" style="height:34px" alt="Apple TV"></li><li><img class="" src="img/merken/apple.svg" alt="iPhone en iPad"><span>iPhone · iPad</span></li><li><img class="" src="img/merken/android.svg" alt="Android"><span>Android</span></li></ul></div>
-      <p class="contact"><span data-nl="Vragen?" data-en="Questions?">Vragen?</span> <a href="mailto:support@cliptv.app">support@cliptv.app</a></p>
     </div>
     <div class="podium" aria-hidden="true">
       <div class="tv">
@@ -146,6 +151,8 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-s
       </div>
       <div class="tel"><img src="img/telefoon.jpg?v=2" alt=""></div>
     </div>
+    <div class="merken"><p data-nl="Werkt op" data-en="Works on">Werkt op</p><ul><li><img class="breed" src="img/merken/samsung.svg" style="height:60px" alt="Samsung"></li><li><img class="" src="img/merken/lg.svg" style="height:34px" alt="LG"></li><li><b class="woord philips">PHILIPS</b></li><li><b class="woord hisense">Hisense</b></li><li><img class="" src="img/merken/android.svg" alt="Android TV"><span>Android TV</span></li><li><b class="woord gtv">Google TV</b></li><li><img class="breed" src="img/merken/amazonfiretv.svg" style="height:40px" alt="Fire TV"></li><li><img class="breed" src="img/merken/appletv.svg" style="height:34px" alt="Apple TV"></li><li><img class="" src="img/merken/apple.svg" alt="iPhone en iPad"><span>iPhone · iPad</span></li><li><img class="" src="img/merken/android.svg" alt="Android"><span>Android</span></li></ul></div>
+    <p class="contact"><span data-nl="Vragen?" data-en="Questions?">Vragen?</span> <a href="mailto:support@cliptv.app">support@cliptv.app</a></p>
   </main>
 
   <footer>
