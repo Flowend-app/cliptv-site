@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClipTV · Binnenkort</title>
+<meta name="description" content="ClipTV, de moderne IPTV-player voor live tv, films en series. Binnenkort op je tv, telefoon en tablet.">
+<link rel="icon" type="image/png" href="img/cliptv-icoon-64.png">
+<link rel="apple-touch-icon" href="img/cliptv-icoon.png">
+<meta property="og:title" content="ClipTV · Binnenkort">
+<meta property="og:description" content="De moderne IPTV-player voor live tv, films en series.">
+<meta property="og:image" content="img/home.jpg?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--rood:#E30613;--zwart:#0B0B0C;--tekst:#F3F4F6;--zacht:#A3A3AA;--rand:rgba(255,255,255,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--zwart);color:var(--tekst);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* achtergrond: langzaam wisselende beelden + rode golven */
+.achter{position:fixed;inset:0;z-index:0;overflow:hidden}
+.achter .beeld{position:absolute;inset:-4%;background-size:cover;background-position:center;opacity:0;filter:brightness(.42) saturate(.9);animation:wissel 24s infinite,zweef 24s infinite linear}
+.achter .beeld:nth-child(1){background-image:url(img/bg-scifi.jpg);animation-delay:0s}
+.achter .beeld:nth-child(2){background-image:url(img/bg-sport.jpg);animation-delay:6s}
+.achter .beeld:nth-child(3){background-image:url(img/bg-concert.jpg);animation-delay:12s}
+.achter .beeld:nth-child(4){background-image:url(img/bg-noir.jpg);animation-delay:18s}
+@keyframes wissel{0%{opacity:0}6%,25%{opacity:1}31%,100%{opacity:0}}
+@keyframes zweef{from{transform:scale(1.06)}to{transform:scale(1.14) translate(-1.5%,-1%)}}
+.achter::after{content:"";position:absolute;inset:0;background:
+ linear-gradient(90deg,rgba(11,11,12,.96) 0%,rgba(11,11,12,.82) 38%,rgba(11,11,12,.35) 70%,rgba(11,11,12,.55) 100%),
+ linear-gradient(0deg,rgba(11,11,12,1) 0%,transparent 35%)}
+.golf{position:absolute;left:-10%;right:-10%;bottom:-18vh;height:60vh;z-index:1;pointer-events:none}
+.golf svg{width:100%;height:100%}
+.golf path{animation:golf 14s ease-in-out infinite alternate}
+.golf path:nth-child(2){animation-duration:18s;animation-direction:alternate-reverse}
+@keyframes golf{from{transform:translateX(0)}to{transform:translateX(-4%)}}
+
+/* inhoud */
+.wrap{position:relative;z-index:2;min-height:100%;max-width:1240px;margin:0 auto;padding:36px 32px 40px;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between}
+header img{height:40px;width:auto;display:block}
+.taal{display:flex;gap:4px;background:rgba(255,255,255,.06);border:1px solid var(--rand);border-radius:999px;padding:4px}
+.taal button{font:inherit;font-size:13px;font-weight:600;color:var(--zacht);background:none;border:0;border-radius:999px;padding:6px 12px;cursor:pointer}
+.taal button.aan{background:#fff;color:#111}
+
+main{flex:1;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:48px;padding:40px 0}
+.pil{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#fff;background:rgba(227,6,19,.14);border:1px solid rgba(227,6,19,.45);border-radius:999px;padding:8px 16px 8px 12px;margin-bottom:28px}
+.pil i{width:8px;height:8px;border-radius:50%;background:var(--rood);box-shadow:0 0 0 0 rgba(227,6,19,.7);animation:puls 1.8s infinite}
+@keyframes puls{70%{box-shadow:0 0 0 10px rgba(227,6,19,0)}100%{box-shadow:0 0 0 0 rgba(227,6,19,0)}}
+h1{font-size:clamp(44px,6.4vw,88px);line-height:1.02;font-weight:800;letter-spacing:-.035em}
+h1 em{font-style:normal;color:var(--rood)}
+.sub{margin-top:22px;font-size:clamp(17px,1.5vw,21px);line-height:1.55;color:#cfcfd5;max-width:34ch}
+.platforms{margin-top:34px;display:flex;flex-wrap:wrap;gap:8px}
+.platforms span{font-size:14px;font-weight:500;color:#e6e6ea;border:1px solid var(--rand);background:rgba(255,255,255,.04);border-radius:999px;padding:8px 14px}
+.contact{margin-top:38px;font-size:15px;color:var(--zacht)}
+.contact a{color:#fff;font-weight:600;text-decoration:none;border-bottom:2px solid var(--rood);padding-bottom:1px}
+.contact a:hover{color:var(--rood)}
+
+/* apparaten */
+.podium{position:relative;aspect-ratio:16/11}
+.tv{position:absolute;top:6%;left:0;width:92%;aspect-ratio:16/9;border:10px solid #131315;border-radius:16px;background:#000;box-shadow:0 50px 120px -30px rgba(0,0,0,.95),0 0 0 1px #2a2a2e,0 0 90px -20px rgba(227,6,19,.35);overflow:hidden;animation:tvin 1.2s .2s cubic-bezier(.2,.8,.2,1) both}
+.tv img{width:100%;height:100%;object-fit:cover;display:block}
+/* teaser: 6 schermen, elk 4s, zachte overgang + langzame zoom */
+.scenes{position:absolute;inset:0}
+.scenes img{position:absolute;inset:0;opacity:0;transform:scale(1.04);animation:scene 24s infinite}
+.scenes img:nth-child(1){animation-delay:0s}.scenes img:nth-child(2){animation-delay:4s}.scenes img:nth-child(3){animation-delay:8s}
+.scenes img:nth-child(4){animation-delay:12s}.scenes img:nth-child(5){animation-delay:16s}.scenes img:nth-child(6){animation-delay:20s}
+@keyframes scene{0%{opacity:0;transform:scale(1.06) translate(1%,0)}3%{opacity:1}16.6%{opacity:1}20%{opacity:0;transform:scale(1.0) translate(-1%,0)}100%{opacity:0}}
+.balk{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.08);z-index:2}
+.balk i{display:block;height:100%;width:0;background:var(--rood);box-shadow:0 0 12px rgba(227,6,19,.8);animation:balk 4s linear infinite}
+@keyframes balk{to{width:100%}}
+.tv{animation:tvin 1.2s .2s cubic-bezier(.2,.8,.2,1) both,drijf 9s 1.4s ease-in-out infinite alternate}
+.tel{animation:telin 1.2s .45s cubic-bezier(.2,.8,.2,1) both,drijf2 7s 1.6s ease-in-out infinite alternate}
+@keyframes drijf{to{transform:translateY(-8px)}}
+@keyframes drijf2{to{transform:translateY(-14px) rotate(-1deg)}}
+.tv::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.08) 0%,transparent 35%)}
+.voet{position:absolute;left:46%;top:calc(6% + 92% * 9/16 * 1.0);width:20%;height:6%;transform:translateX(-50%);background:linear-gradient(#1c1c1f,#0c0c0e);clip-path:polygon(25% 0,75% 0,100% 100%,0 100%);opacity:.9}
+.tel{position:absolute;right:0;bottom:0;width:27%;aspect-ratio:780/1688;border:7px solid #18181b;border-radius:26px;overflow:hidden;background:#000;box-shadow:0 40px 80px -20px rgba(0,0,0,.95),0 0 0 1px #2c2c30;animation:telin 1.2s .45s cubic-bezier(.2,.8,.2,1) both}
+.tel img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes tvin{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes telin{from{opacity:0;transform:translate(20px,40px)}to{opacity:1;transform:none}}
+.tekst>*{animation:op .9s cubic-bezier(.2,.8,.2,1) both}
+.tekst>*:nth-child(2){animation-delay:.08s}.tekst>*:nth-child(3){animation-delay:.16s}.tekst>*:nth-child(4){animation-delay:.24s}.tekst>*:nth-child(5){animation-delay:.32s}
+@keyframes op{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#7c7c84;border-top:1px solid var(--rand);padding-top:20px}
+
+@media (max-width:900px){
+ .wrap{padding:22px 16px 28px}
+ header img{height:32px}
+ main{grid-template-columns:1fr;gap:36px;padding:28px 0}
+ .podium{max-width:560px;width:100%;margin:0 auto}
+ .achter::after{background:linear-gradient(180deg,rgba(11,11,12,.75) 0%,rgba(11,11,12,.9) 60%,rgba(11,11,12,1) 100%)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.achter .beeld:first-child{opacity:1}}
+
+.merken{margin-top:34px}
+.merken p{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--zacht);margin-bottom:12px}
+.merken ul{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:600px}
+.merken li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:84px;border:1px solid var(--rand);background:rgba(255,255,255,.04);border-radius:14px;padding:10px 6px;transition:border-color .2s,background .2s}
+.merken li:hover{border-color:rgba(227,6,19,.6);background:rgba(227,6,19,.08)}
+.merken img{height:26px;width:auto;max-width:90%;filter:invert(1);opacity:.92}
+.merken img.breed{max-width:96%}
+.merken li{overflow:hidden}
+.merken .woord{height:26px;display:flex;align-items:center;color:#fff;font-weight:800;font-size:17px;letter-spacing:.02em;white-space:nowrap}
+.merken .woord.philips{letter-spacing:.16em;font-size:15px}
+.merken .woord.hisense{font-size:18px;letter-spacing:-.01em}
+.merken .woord.gtv{font-weight:600;font-size:15px}
+.merken span{font-size:11.5px;color:var(--zacht);white-space:nowrap}
+@media (max-width:900px){.merken ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="achter" aria-hidden="true">
+  <div class="beeld"></div><div class="beeld"></div><div class="beeld"></div><div class="beeld"></div>
+  <div class="golf"><svg viewBox="0 0 1600 400" preserveAspectRatio="none">
+    <path d="M0 260 C 300 140, 620 380, 980 230 S 1450 120, 1600 200 L1600 400 L0 400Z" fill="rgba(227,6,19,.20)"/>
+    <path d="M0 320 C 360 220, 700 400, 1060 290 S 1480 230, 1600 280 L1600 400 L0 400Z" fill="rgba(227,6,19,.32)"/>
+  </svg></div>
+</div>
+
+<div class="wrap">
+  <header>
+    <img src="img/cliptv-logo-wit.png" alt="ClipTV">
+    <div class="taal" role="group" aria-label="Taal">
+      <button data-t="nl" class="aan">NL</button><button data-t="en">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="tekst">
+      <div><span class="pil"><i></i><span data-nl="Binnenkort" data-en="Coming soon">Binnenkort</span></span></div>
+      <h1 data-nl="Je IPTV verdient<br><em>beter.</em>" data-en="Your IPTV<br><em>deserves better.</em>">Je IPTV verdient<br><em>beter.</em></h1>
+      <p class="sub" data-nl="Geen grijze lijstjes meer. ClipTV maakt van je eigen lijst een streamingdienst: live tv, films en series met posters, een echte tv-gids en koppelen met je telefoon." data-en="No more grey lists. ClipTV turns your own playlist into a streaming service: live TV, movies and series with posters, a real TV guide and pairing from your phone.">Geen grijze lijstjes meer. ClipTV maakt van je eigen lijst een streamingdienst: live tv, films en series met posters, een echte tv-gids en koppelen met je telefoon.</p>
+      <div class="merken"><p data-nl="Werkt op" data-en="Works on">Werkt op</p><ul><li><img class="breed" src="img/merken/samsung.svg" style="height:60px" alt="Samsung"></li><li><img class="" src="img/merken/lg.svg" style="height:34px" alt="LG"></li><li><b class="woord philips">PHILIPS</b></li><li><b class="woord hisense">Hisense</b></li><li><img class="" src="img/merken/android.svg" alt="Android TV"><span>Android TV</span></li><li><b class="woord gtv">Google TV</b></li><li><img class="breed" src="img/merken/amazonfiretv.svg" style="height:40px" alt="Fire TV"></li><li><img class="breed" src="img/merken/appletv.svg" style="height:34px" alt="Apple TV"></li><li><img class="" src="img/merken/apple.svg" alt="iPhone en iPad"><span>iPhone · iPad</span></li><li><img class="" src="img/merken/android.svg" alt="Android"><span>Android</span></li></ul></div>
+      <p class="contact"><span data-nl="Vragen?" data-en="Questions?">Vragen?</span> <a href="mailto:support@cliptv.app">support@cliptv.app</a></p>
+    </div>
+    <div class="podium" aria-hidden="true">
+      <div class="tv">
+        <div class="scenes">
+          <img src="img/home.jpg?v=3" alt=""><img src="img/speler-vonk.jpg?v=2" alt=""><img src="img/movies.jpg?v=2" alt=""><img src="img/speler-tennis.jpg?v=2" alt=""><img src="img/guide.jpg?v=2" alt=""><img src="img/detail.jpg?v=2" alt="">
+        </div>
+        <div class="balk"><i></i></div>
+      </div>
+      <div class="tel"><img src="img/telefoon.jpg?v=2" alt=""></div>
+    </div>
+  </main>
+
+  <footer>
+    <span>© 2026 ClipTV</span>
+    <span data-nl="ClipTV is een mediaspeler en bevat geen zenders of inhoud." data-en="ClipTV is a media player and contains no channels or content.">ClipTV is een mediaspeler en bevat geen zenders of inhoud.</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var knoppen=document.querySelectorAll('.taal button');
+  function zet(t){
+    document.documentElement.lang=t;
+    document.querySelectorAll('[data-'+t+']').forEach(function(el){el.innerHTML=el.getAttribute('data-'+t)});
+    knoppen.forEach(function(b){b.classList.toggle('aan',b.dataset.t===t)});
+    try{localStorage.setItem('cliptv-taal',t)}catch(e){}
+  }
+  knoppen.forEach(function(b){b.addEventListener('click',function(){zet(b.dataset.t)})});
+  var bewaard=null;try{bewaard=localStorage.getItem('cliptv-taal')}catch(e){}
+  var t=bewaard||((navigator.language||'nl').toLowerCase().indexOf('nl')===0?'nl':'en');
+  if(t!=='nl')zet(t);
+})();
+</script>
+</body>
+</html>
