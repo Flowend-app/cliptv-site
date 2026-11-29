@@ -1,0 +1,28 @@
+:root{--rood:#E30613;--zwart:#0B0B0C;--tekst:#E9E9EC;--zacht:#A3A3AA;--rand:rgba(255,255,255,.10)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--zwart);color:var(--tekst);font:17px/1.65 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+header{max-width:820px;margin:0 auto;padding:28px 16px 0;display:flex;align-items:center;justify-content:space-between;gap:16px}
+header a.logo img{height:34px;width:auto;display:block}
+header nav{display:flex;gap:6px;flex-wrap:wrap}
+header nav a{font-size:14px;font-weight:600;color:var(--zacht);text-decoration:none;border:1px solid var(--rand);border-radius:999px;padding:6px 12px}
+header nav a:hover,header nav a.aan{color:#fff;border-color:rgba(227,6,19,.6)}
+main{max-width:820px;margin:0 auto;padding:36px 16px 80px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}
+h2{font-size:21px;margin:38px 0 8px;letter-spacing:-.01em}
+h3{font-size:17px;margin:22px 0 6px}
+p,li{color:#d6d6db}
+ul{padding-left:22px}
+li{margin:4px 0}
+a{color:#fff;text-decoration-color:var(--rood);text-underline-offset:3px}
+.klein{color:var(--zacht);font-size:15px}
+.kader{border:1px solid rgba(227,6,19,.45);background:rgba(227,6,19,.08);border-radius:16px;padding:18px 20px;margin:24px 0}
+.kader p{margin:0;color:#fff;font-weight:600}
+table{width:100%;border-collapse:collapse;margin:12px 0 4px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 10px;border-bottom:1px solid var(--rand)}
+th{color:#fff;font-weight:700}
+td{color:#d6d6db}
+.taalwissel{margin:40px 0 0;padding-top:26px;border-top:1px solid var(--rand)}
+footer{max-width:820px;margin:0 auto;padding:24px 16px 48px;border-top:1px solid var(--rand);font-size:13px;color:#7c7c84;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:#a9a9b0}
+@media (max-width:600px){table,thead,tbody,tr,th,td{display:block}thead{display:none}td{border:0;padding:4px 0}tr{border-bottom:1px solid var(--rand);padding:10px 0}td:first-child{color:#fff;font-weight:700}}
