@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["686487VY62.nl.iptvq.tv"],
+        "components": [{ "/": "/tv/*", "comment": "Inloggen op de tv met de telefoon" }]
+      }
+    ]
+  }
+}
