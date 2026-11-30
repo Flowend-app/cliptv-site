@@ -1,0 +1,26 @@
+name: Samenvattingen verzamelen
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: samenvattingen
+jobs:
+  verzamel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/samenvattingen.mjs
+      - name: Opslaan als er iets nieuws is
+        run: |
+          if [ -n "$(git status --porcelain data)" ]; then
+            git config user.name "Flowend-app"
+            git config user.email "Flowend-app@users.noreply.github.com"
+            git add data/samenvattingen.json
+            git commit -m "Samenvattingen bijgewerkt"
+            git push
+          fi
