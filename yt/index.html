@@ -29,7 +29,7 @@ if (/^[\w-]{11}$/.test(v)) {
     document.getElementById('melding').style.display = 'flex'
   }
   window.onYouTubeIframeAPIReady = function () {
-    new YT.Player('speler', {
+    window.speler = new YT.Player('speler', {
       host: 'https://www.youtube-nocookie.com', videoId: v,
       playerVars: { autoplay: 1, playsinline: 1, rel: 0, fs: 1 },
       events: { onError: function (e) { fout(e.data) } }
