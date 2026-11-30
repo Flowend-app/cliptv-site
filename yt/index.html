@@ -35,6 +35,15 @@ if (/^[\w-]{11}$/.test(v)) {
       events: { onError: function (e) { fout(e.data) } }
     })
   }
+  // bediening vanuit de app (tv-afstandsbediening): { cliptvCmd: 'wissel' | 'speel' | 'pauze' | 'spoel', s }
+  window.addEventListener('message', function (e) {
+    var d = e.data, p = window.speler
+    if (!d || !d.cliptvCmd || !p || !p.getPlayerState) return
+    if (d.cliptvCmd === 'wissel') { p.getPlayerState() === 1 ? p.pauseVideo() : p.playVideo() }
+    else if (d.cliptvCmd === 'speel') p.playVideo()
+    else if (d.cliptvCmd === 'pauze') p.pauseVideo()
+    else if (d.cliptvCmd === 'spoel') p.seekTo(Math.max(0, p.getCurrentTime() + (Number(d.s) || 0)), true)
+  })
   var s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s)
 }
 </script>
