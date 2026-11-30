@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>ClipTV</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}</style>
+</head>
+<body>
+<script>
+// Doorgeefpagina voor YouTube in de ClipTV-app: de app draait zonder webadres (capacitor://, file://),
+// dan weigert YouTube het filmpje (fout 153). Via deze pagina ziet YouTube cliptv.app als herkomst.
+var v = new URLSearchParams(location.search).get('v') || ''
+if (/^[\w-]{11}$/.test(v)) {
+  var f = document.createElement('iframe')
+  f.src = 'https://www.youtube-nocookie.com/embed/' + v + '?autoplay=1&playsinline=1&rel=0'
+  f.referrerPolicy = 'strict-origin-when-cross-origin'
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
+  f.allowFullscreen = true
+  document.body.appendChild(f)
+}
+</script>
+</body>
+</html>
