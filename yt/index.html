@@ -23,13 +23,15 @@ if (/^[\w-]{11}$/.test(v)) {
   document.getElementById('naar').href = 'https://www.youtube.com/watch?v=' + v
   var fout = function (code) {
     try { parent.postMessage({ cliptvYt: 'fout', v: v, code: code }, '*') } catch (e) {}
+    // in de iPhone-app (eigen speler): de app schakelt zelf over naar de mobiele YouTube-speler
+    try { window.webkit.messageHandlers.ytFout.postMessage(code); return } catch (e) {}
     document.getElementById('speler').style.display = 'none'
     document.getElementById('melding').style.display = 'flex'
   }
   window.onYouTubeIframeAPIReady = function () {
     new YT.Player('speler', {
       host: 'https://www.youtube-nocookie.com', videoId: v,
-      playerVars: { autoplay: 1, playsinline: 1, rel: 0 },
+      playerVars: { autoplay: 1, playsinline: 1, rel: 0, fs: 1 },
       events: { onError: function (e) { fout(e.data) } }
     })
   }
