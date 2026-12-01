@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Beheer · ClipTV</title>
+<link rel="icon" type="image/png" href="../img/cliptv-icoon-64.png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--rood:#E30613;--zwart:#0A0A0B;--vlak:#141416;--vlak2:#1C1C1F;--lijn:rgba(255,255,255,.07);--zacht:rgba(235,235,245,.62);--stil:rgba(235,235,245,.38);--groen:#30D158}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--zwart);color:#fff;font:14px/1.45 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--rood);outline-offset:2px}
+[hidden]{display:none!important}
+
+#inlog{min-height:100vh;display:grid;place-items:center;padding:16px;background:radial-gradient(900px 500px at 80% 110%,rgba(227,6,19,.22),transparent 60%),var(--zwart)}
+.inlogkaart{width:100%;max-width:380px;background:var(--vlak);border:1px solid var(--lijn);border-radius:22px;padding:34px 28px}
+.inlogkaart img{height:32px;display:block;margin-bottom:28px}
+.inlogkaart h1{font-size:22px;font-weight:800;margin-bottom:6px}
+.inlogkaart p{color:var(--zacht);margin-bottom:22px}
+label{display:block;font-size:12px;font-weight:600;color:var(--zacht);margin:0 0 6px}
+.veld{width:100%;height:46px;border-radius:12px;background:var(--vlak2);border:1px solid var(--lijn);padding:0 14px;margin-bottom:14px;outline:none}
+.veld:focus{border-color:var(--rood)}
+.veld.cijfers{font-size:22px;letter-spacing:6px;text-align:center}
+.knop{height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--rood);font-weight:700;cursor:pointer}
+.knop:disabled{opacity:.5}
+.knop.vol{width:100%;height:48px;margin-top:4px}
+.knop.grijs{background:var(--vlak2);border:1px solid var(--lijn);font-weight:600}
+.fout{color:#ff6b6b;font-size:13px;margin:-4px 0 12px}
+.link{background:none;border:0;color:var(--zacht);font-size:13px;margin-top:14px;cursor:pointer;text-decoration:underline}
+
+#app{min-height:100vh;grid-template-columns:232px 1fr;display:grid}
+aside{border-right:1px solid var(--lijn);padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+aside>img{height:26px;margin:0 10px 30px;align-self:flex-start}
+nav button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;background:none;border-radius:12px;font-weight:600;color:var(--zacht);cursor:pointer;text-align:left}
+nav button svg{width:19px;height:19px;flex:none}
+nav button:hover{color:#fff;background:rgba(255,255,255,.04)}
+nav button.aan{color:#fff;background:var(--vlak2)}
+nav button.aan svg{color:var(--rood)}
+.wie{margin-top:auto;display:flex;align-items:center;gap:10px;padding:16px 10px 0;border-top:1px solid var(--lijn)}
+.wie i{width:32px;height:32px;border-radius:50%;background:var(--rood);display:grid;place-items:center;font-style:normal;font-weight:700;flex:none}
+.wie div{min-width:0}.wie b{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wie button{background:none;border:0;color:var(--stil);font-size:12px;cursor:pointer;padding:0}
+main{padding:28px 34px 60px;min-width:0}
+.kop{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.kop h1{font-size:28px;font-weight:800;letter-spacing:-.4px}
+.kop p{color:var(--zacht);margin-top:2px}
+.periode{display:flex;background:var(--vlak);border:1px solid var(--lijn);border-radius:12px;padding:3px}
+.periode button{white-space:nowrap;border:0;background:none;padding:7px 12px;border-radius:9px;font-weight:600;font-size:13px;color:var(--zacht);cursor:pointer}
+.periode button.aan{background:var(--vlak2);color:#fff}
+.scherm{display:none}.scherm.aan{display:block}
+
+.tegels{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.tegel{background:var(--vlak);border:1px solid var(--lijn);border-radius:18px;padding:18px 18px 16px}
+.tegel span{font-size:12.5px;font-weight:600;color:var(--zacht)}
+.tegel b{display:block;font-size:30px;font-weight:800;letter-spacing:-.6px;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.tegel small{font-size:12.5px;color:var(--stil)}
+.tegel small em{font-style:normal;font-weight:700;color:var(--groen)}
+.tegel.held{background:linear-gradient(160deg,rgba(227,6,19,.28),rgba(227,6,19,.04) 70%),var(--vlak);border-color:rgba(227,6,19,.35)}
+.tegel.leeg b{color:var(--stil)}
+
+.rij{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-bottom:14px}
+.blok{background:var(--vlak);border:1px solid var(--lijn);border-radius:18px;padding:18px;min-width:0;display:flex;flex-direction:column}
+.blok h2{font-size:15px;font-weight:700}
+.blok .sub{font-size:12.5px;color:var(--stil);margin:2px 0 14px}
+.blokkop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.grafiek{position:relative;height:210px;flex:1;min-height:170px}
+.grafiek svg{width:100%;height:100%;display:block;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:#fff;color:#111;font-size:12px;font-weight:600;padding:6px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .1s;z-index:9}
+.tip small{display:block;font-weight:500;color:#666;font-size:11px}
+
+.plan{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:11px 0;border-top:1px solid var(--lijn)}
+.plan:first-of-type{border-top:0}
+.plan b{font-weight:600}.plan strong{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.balk{grid-column:1/-1;height:6px;border-radius:3px;background:var(--vlak2);overflow:hidden}
+.balk i{display:block;height:100%;border-radius:3px;background:var(--rood);min-width:2px}
+.trechter{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stap{background:var(--vlak2);border-radius:14px;padding:14px}
+.stap span{font-size:12px;color:var(--zacht);font-weight:600}
+.stap b{display:block;font-size:22px;font-weight:800;margin-top:4px}
+.stap small{color:var(--stil);font-size:12px}
+.lijstje div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--lijn)}
+.lijstje div:first-child{border-top:0}
+.lijstje span{color:var(--zacht)}
+
+.filters{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.zoek{flex:1;min-width:200px;height:42px;border-radius:12px;background:var(--vlak);border:1px solid var(--lijn);padding:0 14px;outline:none}
+.zoek:focus{border-color:var(--rood)}
+select.veld{width:auto;height:42px;margin:0;background:var(--vlak)}
+.tabelvak{overflow:auto;padding:6px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;font-weight:600;color:var(--stil);padding:10px 12px;border-bottom:1px solid var(--lijn);white-space:nowrap}
+td{padding:12px;border-bottom:1px solid var(--lijn);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tbody tr{cursor:pointer}tbody tr:hover td{background:rgba(255,255,255,.025)}
+.label{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:20px;background:var(--vlak2);color:var(--zacht)}
+.label.premium{background:rgba(227,6,19,.16);color:#ff5a63}
+.label.plus{background:rgba(255,255,255,.12);color:#fff}
+.toestel{display:inline-flex;gap:6px;color:var(--zacht)}
+.toestel svg{width:16px;height:16px}
+.leegtekst{padding:30px;text-align:center;color:var(--stil)}
+
+#venster{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;justify-content:flex-end;z-index:5}
+#venster.aan{display:flex}
+.paneel{width:420px;max-width:100%;height:100%;background:var(--vlak);border-left:1px solid var(--lijn);padding:24px;overflow:auto}
+.paneel h2{font-size:19px;font-weight:800;word-break:break-all;padding-right:44px}
+.paneel h3{font-size:12px;color:var(--stil);font-weight:600;margin:22px 0 6px;text-transform:uppercase;letter-spacing:.6px}
+.sluit{float:right;width:34px;height:34px;border-radius:50%;border:0;background:var(--vlak2);cursor:pointer;display:grid;place-items:center}
+.sluit svg{width:14px;height:14px}
+
+@media (max-width:1100px){.tegels{grid-template-columns:repeat(2,1fr)}.rij{grid-template-columns:1fr!important}}
+@media (max-width:760px){
+  #app{grid-template-columns:1fr}
+  aside{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;flex-direction:row;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(10,10,11,.94);backdrop-filter:blur(12px);border-right:0;border-top:1px solid var(--lijn);z-index:4}
+  aside>img,.wie{display:none}
+  nav{display:flex;width:100%}nav button{flex-direction:column;gap:4px;font-size:11px;padding:8px 4px;justify-content:center}
+  main{padding:20px 16px 100px}
+  .trechter{grid-template-columns:1fr 1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+
+<section id="inlog" hidden>
+  <div class="inlogkaart">
+    <img src="../img/cliptv-logo-wit.png" alt="ClipTV">
+    <div id="stap1">
+      <h1>Beheer</h1>
+      <p>Log in met je ClipTV-account.</p>
+      <label for="mail">E-mailadres</label>
+      <input id="mail" class="veld" type="email" autocomplete="email" autocapitalize="off">
+      <p class="fout" id="fout1" hidden></p>
+      <button class="knop vol" id="stuur">Stuur inlogcode</button>
+    </div>
+    <div id="stap2" hidden>
+      <h1>Vul je code in</h1>
+      <p id="naar"></p>
+      <input id="code" class="veld cijfers" inputmode="numeric" autocomplete="one-time-code" maxlength="8">
+      <p class="fout" id="fout2" hidden></p>
+      <button class="knop vol" id="ga">Inloggen</button>
+      <button class="link" id="terug">Ander e-mailadres</button>
+    </div>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <aside>
+    <img src="../img/cliptv-logo-wit.png" alt="ClipTV">
+    <nav>
+      <button class="aan" data-s="overzicht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Overzicht</button>
+      <button data-s="klanten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg>Klanten</button>
+    </nav>
+    <div class="wie"><i id="letter">C</i><div><b id="ik"></b><button id="uit">Uitloggen</button></div></div>
+  </aside>
+  <main>
+    <section class="scherm aan" id="overzicht">
+      <div class="kop">
+        <div><h1>Overzicht</h1><p>Hoe ClipTV ervoor staat.</p></div>
+        <div class="periode" id="periode"><button data-d="7">7 dagen</button><button class="aan" data-d="30">30 dagen</button><button data-d="90">90 dagen</button></div>
+      </div>
+      <div class="tegels">
+        <div class="tegel leeg held"><span>Vaste inkomsten per maand</span><b>–</b><small>Na koppeling betalingen</small></div>
+        <div class="tegel"><span>Accounts</span><b id="t-accounts">…</b><small id="t-nieuw"></small></div>
+        <div class="tegel"><span>Actief afgelopen 7 dagen</span><b id="t-actief">…</b><small id="t-actiefp"></small></div>
+        <div class="tegel"><span>Met playlist</span><b id="t-playlist">…</b><small id="t-playlistp"></small></div>
+      </div>
+      <div class="rij">
+        <div class="blok">
+          <div class="blokkop"><div><h2>Nieuwe accounts per dag</h2><p class="sub" id="g-sub"></p></div><b id="g-totaal" style="font-size:18px;font-weight:800"></b></div>
+          <div class="grafiek" id="g1"></div>
+        </div>
+        <div class="blok">
+          <h2>Abonnementen</h2><p class="sub">Nog zonder betaling</p>
+          <div id="plannen"></div>
+        </div>
+      </div>
+      <div class="rij" style="grid-template-columns:1fr 1fr">
+        <div class="blok">
+          <h2>Van aanmelden tot betalend</h2><p class="sub" id="tr-sub"></p>
+          <div class="trechter" id="trechter"></div>
+        </div>
+        <div class="blok">
+          <h2>Toestellen</h2><p class="sub">Accounts per soort toestel</p>
+          <div class="lijstje" id="toestellen"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scherm" id="klanten">
+      <div class="kop"><div><h1>Klanten</h1><p id="k-aantal"></p></div></div>
+      <div class="filters">
+        <input class="zoek" id="zoek" placeholder="Zoek op e-mail" type="search">
+        <select class="veld" id="filterplan"><option value="">Alle abonnementen</option><option value="gratis">Gratis</option><option value="premium">Pro</option><option value="plus">Familie</option></select>
+      </div>
+      <div class="blok tabelvak">
+        <table><thead><tr><th>Klant</th><th>Abonnement</th><th>Sinds</th><th>Laatst actief</th><th>Toestellen</th><th>Playlists</th></tr></thead><tbody id="tabel"></tbody></table>
+        <p class="leegtekst" id="k-leeg" hidden>Geen klanten gevonden</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="venster"><div class="paneel" id="paneel"></div></div>
+<div class="tip" id="tip"></div>
+
+<script>
+const SB='https://xmafsrpncfdijcqamjmo.supabase.co',KEY='sb_publishable_ZDTuWeK38fycWxDd5lIW1g_llErvJDk',OPSLAG='cliptv.beheer'
+const $=id=>document.getElementById(id)
+const PLAN={gratis:'Gratis',premium:'Pro',plus:'Familie'}
+const SOORT={telefoon:'Telefoon',tablet:'Tablet',tv:'Tv',computer:'Computer'}
+const INLOG={email:'E-mail',apple:'Apple',google:'Google'}
+const getal=n=>Number(n||0).toLocaleString('nl-NL')
+const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–'
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const ic={telefoon:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/>',tablet:'<rect x="4" y="2.5" width="16" height="19" rx="2.5"/>',tv:'<rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8"/>',computer:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/>'}
+const icoon=s=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-label="${SOORT[s]||s}">${ic[s]||ic.computer}</svg>`
+
+/* ---------- sessie ---------- */
+let sessie=null
+try{sessie=JSON.parse(localStorage.getItem(OPSLAG)||'null')}catch{}
+function bewaar(s){sessie=s;try{s?localStorage.setItem(OPSLAG,JSON.stringify(s)):localStorage.removeItem(OPSLAG)}catch{}}
+async function auth(pad,body){
+  const r=await fetch(SB+'/auth/v1/'+pad,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)})
+  const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.msg||d.error_description||'fout'),{status:r.status});return d
+}
+function metVerloop(d){return{...d,verloopt:Date.now()+(d.expires_in||3600)*1000}}
+async function token(){
+  if(!sessie)return null
+  if(Date.now()>sessie.verloopt-60000){
+    try{bewaar(metVerloop(await auth('token?grant_type=refresh_token',{refresh_token:sessie.refresh_token})))}catch{bewaar(null);return null}
+  }
+  return sessie.access_token
+}
+async function rpc(naam,args={}){
+  const t=await token();if(!t)throw new Error('uit')
+  const r=await fetch(SB+'/rest/v1/rpc/'+naam,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(args)})
+  if(r.status===401){bewaar(null);throw new Error('uit')}
+  const d=await r.json().catch(()=>null);if(!r.ok)throw new Error(d?.message||'fout');return d
+}
+
+/* ---------- inloggen ---------- */
+function toon(id,t){$(id).textContent=t;$(id).hidden=!t}
+function naarInlog(){$('app').hidden=true;$('inlog').hidden=false;$('stap1').hidden=false;$('stap2').hidden=true;$('mail').focus()}
+$('stuur').onclick=async()=>{
+  const mail=$('mail').value.trim()
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))return toon('fout1','Vul een geldig e-mailadres in.')
+  $('stuur').disabled=true;toon('fout1','')
+  try{await auth('otp',{email:mail,create_user:false})}
+  catch(e){if(/rate|seconds/i.test(e.message)){toon('fout1','Even wachten, je kunt zo opnieuw een code vragen.');$('stuur').disabled=false;return}}
+  // ook bij een onbekend adres naar stap 2: de pagina verraadt niet welke adressen een account hebben
+  $('naar').textContent='Als dit adres toegang heeft, staat de code in je mail.';$('stap1').hidden=true;$('stap2').hidden=false;$('code').value='';$('code').focus()
+  $('stuur').disabled=false
+}
+$('mail').onkeydown=e=>{if(e.key==='Enter')$('stuur').click()}
+$('terug').onclick=()=>{$('stap2').hidden=true;$('stap1').hidden=false;toon('fout2','')}
+$('ga').onclick=async()=>{
+  const c=$('code').value.replace(/\D/g,'');if(c.length<6)return
+  $('ga').disabled=true;toon('fout2','')
+  try{bewaar(metVerloop(await auth('verify',{type:'email',email:$('mail').value.trim(),token:c})));await start()}
+  catch{toon('fout2','Die code klopt niet of is verlopen.')}
+  $('ga').disabled=false
+}
+$('code').oninput=()=>{if($('code').value.replace(/\D/g,'').length>=8)$('ga').click()}
+$('code').onkeydown=e=>{if(e.key==='Enter')$('ga').click()}
+$('uit').onclick=async()=>{const t=sessie?.access_token;bewaar(null);if(t)fetch(SB+'/auth/v1/logout',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+t}}).catch(()=>{});naarInlog()}
+
+async function start(){
+  let ok=false
+  try{ok=await rpc('is_beheerder')}catch{}
+  if(ok!==true){
+    if(sessie){const t=sessie.access_token;bewaar(null);fetch(SB+'/auth/v1/logout',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+t}}).catch(()=>{})
+      naarInlog();toon('fout1','Dit account heeft geen toegang tot beheer.')}
+    else naarInlog()
+    return
+  }
+  const mail=sessie.user?.email||''
+  $('ik').textContent=mail;$('letter').textContent=(mail[0]||'C').toUpperCase()
+  $('inlog').hidden=true;$('app').hidden=false
+  laadOverzicht();laadKlanten()
+}
+
+/* ---------- navigatie ---------- */
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button,.scherm').forEach(x=>x.classList.remove('aan'))
+  b.classList.add('aan');$(b.dataset.s).classList.add('aan');scrollTo(0,0)
+  if(b.dataset.s==='overzicht'&&overzicht)tekenGrafiek()
+})
+
+/* ---------- overzicht ---------- */
+let periode=30,overzicht=null
+document.querySelectorAll('#periode button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#periode button').forEach(x=>x.classList.remove('aan'));b.classList.add('aan');periode=+b.dataset.d;laadOverzicht()})
+async function laadOverzicht(){
+  try{overzicht=await rpc('beheer_overzicht',{dagen:periode})}catch(e){if(e.message==='uit')return naarInlog();return}
+  const o=overzicht
+  $('t-accounts').textContent=getal(o.accounts)
+  const verschil=o.nieuw-o.nieuw_vorige
+  $('t-nieuw').innerHTML=`<em>+ ${getal(o.nieuw)}</em> in ${periode} dagen`+(o.nieuw_vorige||o.nieuw?` · ${verschil>=0?'+':''}${getal(verschil)} t.o.v. ervoor`:'')
+  $('t-actief').textContent=getal(o.actief7);$('t-actiefp').textContent=pct(o.actief7,o.accounts)+' van alle accounts'
+  $('t-playlist').textContent=getal(o.met_playlist);$('t-playlistp').textContent=pct(o.met_playlist,o.accounts)+' van alle accounts'
+  $('g-sub').textContent='Laatste '+periode+' dagen';$('g-totaal').textContent=getal(o.nieuw)
+  const p=o.plannen||{},max=Math.max(1,...Object.values(p))
+  $('plannen').innerHTML=['gratis','premium','plus'].map(k=>`<div class="plan"><b>${PLAN[k]}</b><strong>${getal(p[k])}</strong><div class="balk"><i style="width:${(p[k]||0)/max*100}%"></i></div></div>`).join('')
+  $('tr-sub').textContent='Accounts uit de laatste '+periode+' dagen'
+  $('trechter').innerHTML=`<div class="stap"><span>Account gemaakt</span><b>${getal(o.nieuw)}</b><small>100%</small></div>
+    <div class="stap"><span>Playlist toegevoegd</span><b>${getal(o.nieuw_met_playlist)}</b><small>${pct(o.nieuw_met_playlist,o.nieuw)}</small></div>
+    <div class="stap"><span>Betalend</span><b style="color:var(--stil)">–</b><small>Na koppeling</small></div>`
+  const t=o.toestellen||{}
+  $('toestellen').innerHTML=['telefoon','tablet','tv','computer'].filter(k=>t[k]).map(k=>`<div><span>${SOORT[k]}</span><b>${getal(t[k])}</b></div>`).join('')||'<div><span>Nog geen toestellen</span><b></b></div>'
+  tekenGrafiek()
+}
+function tekenGrafiek(){
+  const el=$('g1'),reeks=(overzicht?.per_dag||[]),n=reeks.length;if(!n||!el.clientWidth)return
+  const w=el.clientWidth,h=el.clientHeight,ondr=22,top=Math.max(1,...reeks.map(r=>r.n)),max=top*1.15
+  const stap=w/n,bw=Math.max(2,stap-2),y=v=>(h-ondr)*(1-v/max)
+  const dat=d=>new Date(d+'T12:00').toLocaleDateString('nl-NL',{day:'numeric',month:'short'})
+  let s=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Nieuwe accounts per dag">`
+  ;[0,.5,1].forEach(f=>{const yy=y(top*f);s+=`<line x1="0" x2="${w}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.06)"/>`})
+  s+=`<text x="${w}" y="${y(top)-6}" text-anchor="end" fill="rgba(235,235,245,.38)" font-size="11">${top}</text>`
+  reeks.forEach((r,i)=>{const x=i*stap+1,yy=y(r.n),hh=h-ondr-yy,rr=Math.min(4,bw/2,hh)
+    if(r.n>0)s+=`<path d="M${x},${h-ondr}V${yy+rr}q0,-${rr} ${rr},-${rr}h${bw-2*rr}q${rr},0 ${rr},${rr}V${h-ondr}z" fill="${i===n-1?'#E30613':'rgba(227,6,19,.55)'}"/>`
+    s+=`<rect class="hit" data-i="${i}" x="${i*stap}" y="0" width="${stap}" height="${h-ondr}" fill="transparent"/>`})
+  ;[0,Math.floor(n/2),n-1].forEach((i,j)=>s+=`<text x="${j===2?w:j===1?i*stap+stap/2:0}" text-anchor="${['start','middle','end'][j]}" y="${h-4}" fill="rgba(235,235,245,.38)" font-size="11">${dat(reeks[i].dag)}</text>`)
+  el.innerHTML=s+'</svg>'
+  const tip=$('tip')
+  el.querySelectorAll('.hit').forEach(r=>{
+    r.onmouseenter=()=>{const i=+r.dataset.i,b=el.getBoundingClientRect()
+      tip.innerHTML=getal(reeks[i].n)+(reeks[i].n===1?' account':' accounts')+`<small>${dat(reeks[i].dag)}</small>`
+      tip.style.left=(b.left+i*stap+stap/2+scrollX)+'px';tip.style.top=(b.top+y(reeks[i].n)+scrollY-4)+'px';tip.style.opacity=1}
+    r.onmouseleave=()=>tip.style.opacity=0})
+}
+addEventListener('resize',()=>{if(!$('app').hidden)tekenGrafiek()})
+
+/* ---------- klanten ---------- */
+let klanten=[],zoekTimer
+const sinds=d=>d?new Date(d).toLocaleDateString('nl-NL',{day:'numeric',month:'short',year:'numeric'}):'–'
+function geleden(d){
+  if(!d)return '–';const m=(Date.now()-new Date(d))/60000
+  if(m<10)return 'nu';if(m<60*24&&new Date(d).toDateString()===new Date().toDateString())return 'vandaag'
+  const dg=Math.floor(m/1440);if(dg<1)return 'gisteren';if(dg<2)return 'gisteren';if(dg<14)return dg+' dagen';if(dg<60)return Math.floor(dg/7)+' weken';return Math.floor(dg/30)+' maanden'
+}
+async function laadKlanten(){
+  try{klanten=await rpc('beheer_klanten',{zoek:$('zoek').value.trim(),aantal:500})}catch(e){if(e.message==='uit')return naarInlog();return}
+  lijst()
+}
+function lijst(){
+  const f=$('filterplan').value,rijen=klanten.filter(k=>!f||k.plan===f)
+  $('k-aantal').textContent=getal(rijen.length)+(rijen.length===1?' account':' accounts')
+  $('k-leeg').hidden=rijen.length>0
+  $('tabel').innerHTML=rijen.map(k=>`<tr data-id="${k.id}"><td><b>${esc(k.email)}</b></td><td><span class="label ${k.plan}">${PLAN[k.plan]||esc(k.plan)}</span></td><td>${sinds(k.aangemaakt)}</td><td>${geleden(k.laatst_actief)}</td><td><span class="toestel">${[...new Set(k.toestellen)].map(icoon).join('')||'–'}</span></td><td>${k.playlists}</td></tr>`).join('')
+  document.querySelectorAll('#tabel tr').forEach(r=>r.onclick=()=>klant(klanten.find(k=>k.id===r.dataset.id)))
+}
+$('zoek').oninput=()=>{clearTimeout(zoekTimer);zoekTimer=setTimeout(laadKlanten,300)}
+$('filterplan').onchange=lijst
+async function klant(k){
+  const sl='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+  $('paneel').innerHTML=`<button class="sluit" id="sluit" aria-label="Sluiten">${sl}</button><h2>${esc(k.email)}</h2>
+  <p style="margin-top:10px"><span class="label ${k.plan}">${PLAN[k.plan]||esc(k.plan)}</span></p>
+  <h3>Gegevens</h3><div class="lijstje"><div><span>Klant sinds</span><b>${sinds(k.aangemaakt)}</b></div><div><span>Laatst actief</span><b>${geleden(k.laatst_actief)}</b></div><div><span>Inloggen met</span><b>${INLOG[k.inlog]||esc(k.inlog)}</b></div><div><span>Playlists</span><b>${k.playlists}</b></div></div>
+  <h3>Toestellen</h3><div class="lijstje" id="p-toestellen"><div><span>Laden…</span></div></div>`
+  $('venster').classList.add('aan');$('sluit').onclick=sluit
+  try{const t=await rpc('beheer_klant_toestellen',{klant:k.id})
+    $('p-toestellen').innerHTML=t.map(a=>`<div><span>${esc(a.naam)}</span><b>${geleden(a.laatst_gezien)}</b></div>`).join('')||'<div><span>Geen toestellen</span></div>'}
+  catch{$('p-toestellen').innerHTML='<div><span>Laden lukte niet</span></div>'}
+}
+function sluit(){$('venster').classList.remove('aan')}
+$('venster').onclick=e=>{if(e.target===$('venster'))sluit()}
+addEventListener('keydown',e=>{if(e.key==='Escape')sluit()})
+
+sessie?start():naarInlog()
+</script>
+</body></html>
