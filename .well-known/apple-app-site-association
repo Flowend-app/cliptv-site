@@ -3,7 +3,10 @@
     "details": [
       {
         "appIDs": ["686487VY62.tv.cliptv.app", "686487VY62.nl.iptvq.tv"],
-        "components": [{ "/": "/tv/*", "comment": "Inloggen op de tv met de telefoon" }]
+        "components": [
+          { "/": "/tv/*", "comment": "Inloggen op de tv met de telefoon" },
+          { "/": "/w/*", "comment": "Gedeelde wedstrijd openen in ClipTV" }
+        ]
       }
     ]
   }
