@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "tv.cliptv.app",
+      "sha256_cert_fingerprints": [
+        "17:F3:45:73:2B:1C:38:E1:F8:B0:48:C5:0B:76:6B:FD:27:F6:73:E2:90:A2:64:CB:FA:BD:B7:16:4A:7F:F8:68",
+        "13:5C:50:5C:4C:AB:BA:F5:7B:04:79:51:B0:08:2D:CE:74:0A:95:2C:B3:F4:B5:1E:FE:73:96:E0:7F:03:A0:EE"
+      ]
+    }
+  }
+]
