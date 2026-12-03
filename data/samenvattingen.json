@@ -1,6 +1,32 @@
 {
  "video": [
   {
+   "id": "GFzm0gabPAo",
+   "titel": "TWEE DIRECTE RODE KAARTEN voor QUICK BOYS!🤯🟥 | Samenvatting FC Eindhoven - Quick Boys",
+   "kanaal": "ESPN NL",
+   "datum": "2026-12-02T23:00:26+00:00",
+   "thuis": "FC Eindhoven",
+   "uit": "Quick Boys",
+   "duur": 352
+  },
+  {
+   "id": "24U8YH2s_QA",
+   "titel": "MARKO FARJI vermaakt het PUBLIEK in HEERENVEEN 🍿 | Samenvatting sc Heerenveen - De Treffers",
+   "kanaal": "ESPN NL",
+   "datum": "2026-12-02T22:59:34+00:00",
+   "thuis": "sc Heerenveen",
+   "uit": "De Treffers",
+   "duur": 340
+  },
+  {
+   "id": "_bzXg6spwXY",
+   "titel": "2️⃣ KEER 2️⃣ KEER GEEL in ZWARE BEKERSTRIJD! 🟨+🟨=🟥  | Samenvatting Fortuna Sittard - FC Twente",
+   "kanaal": "ESPN NL",
+   "datum": "2026-12-02T22:59:14+00:00",
+   "thuis": "Fortuna Sittard",
+   "uit": "FC Twente"
+  },
+  {
    "id": "j-f5Hc3p47o",
    "titel": "SPANNEND duel tussen EREDIVISIONISTEN beslist na 24 PENALTY'S 🤯 | Samenvatting Willem II - Excelsior",
    "kanaal": "ESPN NL",
@@ -14,7 +40,8 @@
    "kanaal": "ESPN NL",
    "datum": "2026-12-01T23:23:05+00:00",
    "thuis": "AFC",
-   "uit": "Purmersteijn"
+   "uit": "Purmersteijn",
+   "duur": 343
   },
   {
    "id": "-ZzMwrnZ9QM",
@@ -22,7 +49,8 @@
    "kanaal": "ESPN NL",
    "datum": "2026-12-01T23:00:33+00:00",
    "thuis": "Go Ahead Eagles",
-   "uit": "TOP Oss"
+   "uit": "TOP Oss",
+   "duur": 355
   },
   {
    "id": "ZtyXvEMsVjg",
@@ -30,7 +58,8 @@
    "kanaal": "ESPN NL",
    "datum": "2026-12-01T22:59:26+00:00",
    "thuis": "RKC Waalwijk",
-   "uit": "SC Cambuur"
+   "uit": "SC Cambuur",
+   "duur": 357
   },
   {
    "id": "tOpnF3CKDT8",
@@ -46,7 +75,8 @@
    "kanaal": "ESPN NL",
    "datum": "2026-12-01T22:59:01+00:00",
    "thuis": "Almere City",
-   "uit": "VVSB"
+   "uit": "VVSB",
+   "duur": 352
   },
   {
    "id": "cD9HZ31v0jM",
@@ -54,7 +84,8 @@
    "kanaal": "NOS Sport",
    "datum": "2026-12-01T18:59:12+00:00",
    "thuis": "Slovenië",
-   "uit": "Nederland"
+   "uit": "Nederland",
+   "duur": 504
   },
   {
    "id": "Ms2IFH43QaQ",
