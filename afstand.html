@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0A0A0B">
+<title>ClipTV afstandsbediening</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.png">
+<link href="./fonts/outfit.css" rel="stylesheet">
+<style>
+:root{--accent:#EA1C24;--bg:#0A0A0B;--vlak:#1b1b20;--vlak2:#26262c;--zacht:#9a9a9e}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:Outfit,system-ui,sans-serif;background:var(--bg);color:#f2f2f2;padding:18px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px;user-select:none;-webkit-user-select:none}
+.kop{display:flex;align-items:center;gap:10px}
+.kop img{width:28px;height:28px}
+.kop b{font-size:20px;font-weight:600}
+.status{margin-left:auto;font-size:13px;color:var(--zacht);display:flex;align-items:center;gap:6px}
+.status i{width:9px;height:9px;border-radius:50%;background:#555}
+.status.aan i{background:#22c55e}
+.nu{background:var(--vlak);border-radius:16px;padding:12px 16px;font-size:14px;color:var(--zacht);min-height:46px}
+.nu b{display:block;color:#fff;font-size:17px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zoek{display:flex;gap:8px}
+.zoek input{flex:1;min-width:0;font:inherit;font-size:17px;color:#fff;background:var(--vlak);border:2px solid transparent;border-radius:14px;padding:13px 14px;outline:none}
+.zoek input:focus{border-color:var(--accent)}
+.zoek button,.mic{font:inherit;border:0;border-radius:14px;background:var(--vlak2);color:#fff;font-size:17px;padding:0 16px}
+.mic{width:52px;padding:0;display:grid;place-items:center}
+.mic.luistert{background:var(--accent);animation:puls 1s infinite}
+@keyframes puls{50%{opacity:.6}}
+.pad{position:relative;width:min(78vw,300px);aspect-ratio:1;margin:6px auto;border-radius:50%;background:var(--vlak)}
+.pad button{position:absolute;border:0;background:none;color:#ddd;font-size:30px;width:33%;height:33%;border-radius:50%}
+.pad button:active{background:var(--vlak2)}
+.pad .op{left:33.5%;top:0}.pad .neer{left:33.5%;bottom:0}.pad .links{left:0;top:33.5%}.pad .rechts{right:0;top:33.5%}
+.pad .ok{left:30%;top:30%;width:40%;height:40%;background:var(--vlak2);font-size:22px;font-weight:600;color:#fff}
+.pad .ok:active{background:var(--accent)}
+.rij{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rij button{font:inherit;border:0;border-radius:14px;background:var(--vlak);color:#fff;font-size:16px;padding:14px 6px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.rij button span{font-size:22px}
+.rij button:active{background:var(--vlak2)}
+.melding{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#111;padding:10px 18px;border-radius:999px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none}
+.melding.aan{opacity:1}
+</style>
+</head>
+<body>
+<div class="kop"><img src="./cliptv-logo.png" alt="ClipTV" style="height:40px;width:auto"><span class="status" id="status"><i></i><span data-t="Verbinden…">Verbinden…</span></span></div>
+<div class="nu" id="nu"><span data-t="Nu op tv">Nu op tv</span><b id="nuTitel">–</b></div>
+<form class="zoek" id="zoekForm"><input id="zoek" enterkeyhint="search" autocomplete="off" data-tp="Zoek of typ een zender"><button data-t="Zoek">Zoek</button><button type="button" class="mic" id="mic" aria-label="Inspreken">🎤</button></form>
+
+<div class="pad">
+  <button class="op" data-toets="op">▲</button><button class="links" data-toets="links">◀</button>
+  <button class="ok" data-toets="ok">OK</button>
+  <button class="rechts" data-toets="rechts">▶</button><button class="neer" data-toets="neer">▼</button>
+</div>
+<div class="rij">
+  <button data-toets="terug"><span>↩</span><em data-t="Terug">Terug</em></button>
+  <button data-cmd="home"><span>⌂</span><em data-t="Start">Start</em></button>
+  <button data-toets="pauze"><span>⏯</span><em data-t="Pauze">Pauze</em></button>
+  <button data-toets="kanaalNeer"><span>−</span><em data-t="Vorige">Vorige</em></button>
+  <button data-toets="terugspoelen"><span>⏪</span><em>30 s</em></button>
+  <button data-toets="kanaalOp"><span>+</span><em data-t="Volgende">Volgende</em></button>
+</div>
+<div class="melding" id="melding"></div>
+
+<script>
+const EN = { 'Verbinden…': 'Connecting…', 'Verbonden': 'Connected', 'Niet verbonden': 'Not connected', 'Nu op tv': 'Now on TV', 'Zoek': 'Search', 'Zoek of typ een zender': 'Search or type a channel', 'Terug': 'Back', 'Start': 'Home', 'Pauze': 'Pause', 'Vorige': 'Previous', 'Volgende': 'Next', 'Ik luister…': 'Listening…', 'Inspreken werkt niet in deze browser.': 'Voice input is not supported in this browser.', 'Verbinding verlopen. Scan de code op je tv opnieuw.': 'Connection expired. Scan the code on your TV again.', 'Gestuurd': 'Sent' }
+const nl = /^nl/i.test(navigator.language || 'nl')
+const tr = s => (nl ? s : EN[s] || s)
+document.querySelectorAll('[data-t]').forEach(e => (e.textContent = tr(e.dataset.t)))
+document.querySelectorAll('[data-tp]').forEach(e => (e.placeholder = tr(e.dataset.tp)))
+
+const sessie = (new URLSearchParams(location.search).get('s') || '').replace(/[^a-z0-9]/gi, '')
+/* Realtime-kanaal (Supabase Broadcast, project iptvq): direct naar de tv, niets opgeslagen */
+const RT = 'wss://xmafsrpncfdijcqamjmo.supabase.co/realtime/v1/websocket?apikey=sb_publishable_ZDTuWeK38fycWxDd5lIW1g_llErvJDk&vsn=1.0.0'
+const topic = 'realtime:afstand-' + sessie
+let ws = null, klaar = false, ref = 0, wacht = 1000, laatsteStaat = 0, opnieuw = 0
+function verbind() {
+  /* altijd maar één verbinding: een oude (na vergrendelen) en een wachtende herverbind-klok eerst opruimen */
+  clearTimeout(opnieuw)
+  if (ws) { const oud = ws; oud.onopen = oud.onmessage = oud.onclose = null; try { oud.close() } catch (e) {} }
+  klaar = false
+  const w = ws = new WebSocket(RT)
+  w.onopen = () => w.send(JSON.stringify({ topic, event: 'phx_join', payload: { config: { broadcast: { self: false }, presence: { key: '' }, private: false } }, ref: 'join' }))
+  w.onmessage = e => {
+    const m = JSON.parse(e.data)
+    if (m.ref === 'join' && m.event === 'phx_reply' && m.payload && m.payload.status === 'ok') { klaar = true; wacht = 1000; zend('hallo', {}); status(false, 'Verbinden…') }
+    if (m.event === 'broadcast' && m.payload && m.payload.event === 'staat') {
+      laatsteStaat = Date.now(); status(true, 'Verbonden')
+      document.getElementById('nuTitel').textContent = (m.payload.payload && m.payload.payload.titel) || '–'
+    }
+  }
+  w.onclose = () => { if (ws !== w) return; klaar = false; status(false, 'Niet verbonden'); clearTimeout(opnieuw); opnieuw = setTimeout(verbind, wacht); wacht = Math.min(wacht * 2, 15000) }
+}
+const zend = (event, payload) => { if (ws && ws.readyState === 1 && klaar) ws.send(JSON.stringify({ topic, event: 'broadcast', payload: { type: 'broadcast', event, payload }, ref: String(++ref) })) }
+setInterval(() => { if (ws && ws.readyState === 1) ws.send(JSON.stringify({ topic: 'phoenix', event: 'heartbeat', payload: {}, ref: String(++ref) })) }, 25000)
+/* tv laat weten wat er speelt; zonder antwoord binnen 4 s: tv staat waarschijnlijk uit of app dicht */
+setInterval(() => { if (klaar) { zend('hallo', {}); if (Date.now() - laatsteStaat > 8000) status(false, 'Niet verbonden') } }, 4000)
+document.addEventListener('visibilitychange', () => { if (!document.hidden && (!ws || ws.readyState > 1)) verbind() })
+const melding = t => { const m = document.getElementById('melding'); m.textContent = t; m.classList.add('aan'); clearTimeout(melding.t); melding.t = setTimeout(() => m.classList.remove('aan'), 1800) }
+const status = (aan, tekst) => { const s = document.getElementById('status'); s.classList.toggle('aan', aan); s.querySelector('span').textContent = tr(tekst) }
+
+function stuur(opdracht) {
+  if (!klaar) { status(false, 'Niet verbonden'); return melding(tr('Niet verbonden')) }
+  zend('cmd', opdracht)
+  if (navigator.vibrate) navigator.vibrate(12)
+}
+document.querySelectorAll('[data-toets]').forEach(b => b.addEventListener('click', () => stuur({ cmd: 'toets', toets: b.dataset.toets })))
+document.querySelectorAll('[data-cmd]').forEach(b => b.addEventListener('click', () => stuur({ cmd: b.dataset.cmd })))
+document.getElementById('zoekForm').addEventListener('submit', e => {
+  e.preventDefault()
+  const v = document.getElementById('zoek').value.trim()
+  if (!v) return
+  stuur({ cmd: 'spraak', tekst: v }); melding(tr('Gestuurd')); document.getElementById('zoek').blur()
+})
+
+/* inspreken met de microfoon van de telefoon */
+const Herk = window.SpeechRecognition || window.webkitSpeechRecognition
+document.getElementById('mic').addEventListener('click', () => {
+  if (!Herk) return melding(tr('Inspreken werkt niet in deze browser.'))
+  const h = new Herk(); h.lang = navigator.language || 'nl-NL'; h.interimResults = false
+  const knop = document.getElementById('mic'); knop.classList.add('luistert'); melding(tr('Ik luister…'))
+  h.onresult = e => { const tekst = e.results[0][0].transcript; document.getElementById('zoek').value = tekst; stuur({ cmd: 'spraak', tekst }); melding('“' + tekst + '”') }
+  h.onend = () => knop.classList.remove('luistert')
+  h.onerror = () => knop.classList.remove('luistert')
+  h.start()
+})
+
+if (sessie) verbind(); else status(false, 'Niet verbonden')
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-t>ClipTV koppelen</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.png">
+<link href="./fonts/outfit.css" rel="stylesheet">
+<style>
+:root{--accent:#EA1C24;--bg:#0A0A0B;--vlak:#1a1a1e;--zacht:#9a9a9e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Outfit,system-ui,sans-serif;background:var(--bg);color:#f2f2f2;min-height:100vh;padding:28px 20px 40px;-webkit-font-smoothing:antialiased}
+.merk{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:600}
+.merk img{width:32px;height:32px}
+h1{font-size:28px;font-weight:600;margin:28px 0 6px}
+p.lead{color:var(--zacht);font-size:16px;margin-bottom:20px}
+.code{display:inline-block;background:var(--vlak);border-radius:10px;padding:4px 10px;font-weight:600;letter-spacing:2px;color:#fff}
+.soort{display:flex;gap:8px;margin-bottom:18px}
+.soort button{flex:1;font:inherit;font-size:15px;padding:12px;border-radius:999px;border:0;background:var(--vlak);color:#ccc}
+.soort button.aan{background:color-mix(in srgb,var(--accent) 22%,#0a0a0b);color:var(--accent)}
+label{display:block;font-size:14px;color:#bbb;margin-bottom:14px}
+input{display:block;width:100%;margin-top:6px;font:inherit;font-size:17px;color:#fff;background:var(--vlak);border:2px solid transparent;border-radius:12px;padding:14px 14px;outline:none}
+input:focus{border-color:var(--accent)}
+button.hoofd{width:100%;font:inherit;font-size:18px;font-weight:500;padding:16px;border-radius:999px;border:0;background:var(--accent);color:#fff;margin-top:8px}
+button.hoofd:disabled{opacity:.6}
+.fout{color:#ff8a80;font-size:15px;margin-top:12px;min-height:20px}
+.klaar{text-align:center;padding-top:60px}
+.klaar .vink{width:84px;height:84px;border-radius:50%;background:var(--accent);display:grid;place-items:center;margin:0 auto 24px;font-size:42px}
+.klaar h1{margin-top:0}
+.verborgen{display:none}
+</style>
+</head>
+<body>
+<div class="merk"><img src="./cliptv-logo.png" alt="ClipTV" style="height:40px;width:auto"></div>
+
+<main id="formulier">
+  <h1 data-t>Koppel je tv</h1>
+  <p class="lead"><span data-t>Code</span> <span class="code" id="toonCode">······</span>. <span data-t>Vul de gegevens van je tv-aanbieder in.</span></p>
+  <div class="soort"><button type="button" class="aan" data-s="xtream">Xtream Codes</button><button type="button" data-s="m3u" data-t>M3U-link</button></div>
+  <form id="f" autocomplete="off">
+    <label id="codeVeld" class="verborgen"><span data-t>Code van je tv</span><input name="code" inputmode="numeric" maxlength="7" placeholder="123 456"></label>
+    <label><span data-t>Naam (mag leeg)</span><input name="naam" placeholder="Bijv. Woonkamer" data-tp></label>
+    <div id="xtream">
+      <label><span data-t>Serveradres</span><input name="server" inputmode="url" autocapitalize="off" placeholder="http://voorbeeld.nl:8080" data-tp></label>
+      <label><span data-t>Gebruikersnaam</span><input name="gebruiker" autocapitalize="off"></label>
+      <label><span data-t>Wachtwoord</span><input name="wachtwoord" type="password"></label>
+    </div>
+    <div id="m3u" class="verborgen">
+      <label><span data-t>M3U-link</span><input name="url" inputmode="url" autocapitalize="off" placeholder="https://…/playlist.m3u"></label>
+    </div>
+    <button class="hoofd" id="verstuur" data-t>Naar mijn tv sturen</button>
+    <div class="fout" id="fout"></div>
+  </form>
+</main>
+
+<main id="klaar" class="klaar verborgen">
+  <div class="vink">✓</div>
+  <h1 data-t>Verstuurd</h1>
+  <p class="lead" data-t>Kijk op je tv: je zenders worden geladen.</p>
+</main>
+
+<script>
+  // online dienst (Supabase, project iptvq); ?lokaal=1 = dienst van de dev-server (ontwikkelen)
+  const KOPPEL_API = new URLSearchParams(location.search).has('lokaal') ? './api/koppel' : 'https://xmafsrpncfdijcqamjmo.supabase.co/functions/v1/koppel'
+/* NL/EN op basis van de taal van de telefoon; Nederlandse tekst = sleutel */
+const EN = {
+  'ClipTV koppelen': 'Pair ClipTV', 'Koppel je tv': 'Pair your TV', 'Code': 'Code',
+  'Vul de gegevens van je tv-aanbieder in.': 'Enter the details from your TV provider.',
+  'M3U-link': 'M3U link', 'Code van je tv': 'Code on your TV', 'Naam (mag leeg)': 'Name (optional)',
+  'Bijv. Woonkamer': 'E.g. Living room', 'Serveradres': 'Server address', 'http://voorbeeld.nl:8080': 'http://example.com:8080',
+  'Gebruikersnaam': 'Username', 'Wachtwoord': 'Password', 'Naar mijn tv sturen': 'Send to my TV',
+  'Verstuurd': 'Sent', 'Kijk op je tv: je zenders worden geladen.': 'Check your TV: your channels are loading.',
+  'staat op je tv': 'shown on your TV', 'Vul de 6 cijfers in die op je tv staan.': 'Enter the 6 digits shown on your TV.',
+  'Vul serveradres, gebruikersnaam en wachtwoord in.': 'Enter server address, username and password.',
+  'Vul een link in die begint met http:// of https://.': 'Enter a link starting with http:// or https://.',
+  'Versturen…': 'Sending…', 'Versturen lukt niet.': "Couldn't send.", 'Versturen lukt niet. Probeer het opnieuw.': "Couldn't send. Please try again.",
+}
+const en = !/^nl/i.test(navigator.language || 'nl')
+const t = s => (en && EN[s]) || s
+if (en) {
+  document.documentElement.lang = 'en'
+  document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.textContent))
+  document.querySelectorAll('[data-tp]').forEach(el => el.placeholder = t(el.placeholder))
+}
+let code = new URLSearchParams(location.search).get('c') || ''
+document.getElementById('toonCode').textContent = code || t('staat op je tv')
+if (!code) document.getElementById('codeVeld').classList.remove('verborgen')
+let soort = 'xtream'
+document.querySelectorAll('.soort button').forEach(b => b.onclick = () => {
+  soort = b.dataset.s
+  document.querySelectorAll('.soort button').forEach(x => x.classList.toggle('aan', x === b))
+  document.getElementById('xtream').classList.toggle('verborgen', soort !== 'xtream')
+  document.getElementById('m3u').classList.toggle('verborgen', soort !== 'm3u')
+})
+document.getElementById('f').onsubmit = async e => {
+  e.preventDefault()
+  const d = Object.fromEntries(new FormData(e.target))
+  const fout = document.getElementById('fout'), knop = document.getElementById('verstuur')
+  fout.textContent = ''
+  if (!new URLSearchParams(location.search).get('c')) code = String(d.code || '').replace(/\D/g, '')
+  if (!/^\d{6}$/.test(code)) return fout.textContent = t('Vul de 6 cijfers in die op je tv staan.')
+  delete d.code
+  if (soort === 'xtream' && (!d.server || !d.gebruiker || !d.wachtwoord)) return fout.textContent = t('Vul serveradres, gebruikersnaam en wachtwoord in.')
+  if (soort === 'm3u' && !/^https?:\/\//i.test(d.url)) return fout.textContent = t('Vul een link in die begint met http:// of https://.')
+  knop.disabled = true; knop.textContent = t('Versturen…')
+  try {
+    const r = await fetch(KOPPEL_API + '/' + encodeURIComponent(code), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...d, soort }) })
+    const j = await r.json().catch(() => ({}))
+    if (!r.ok) throw new Error(j.fout || t('Versturen lukt niet.'))
+    document.getElementById('formulier').classList.add('verborgen')
+    document.getElementById('klaar').classList.remove('verborgen')
+  } catch (err) {
+    fout.textContent = err.message || t('Versturen lukt niet. Probeer het opnieuw.')
+    knop.disabled = false; knop.textContent = t('Naar mijn tv sturen')
+  }
+}
+</script>
+</body>
+</html>
