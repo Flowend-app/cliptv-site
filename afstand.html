@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#0A0A0B">
 <title>ClipTV afstandsbediening</title>
 <link rel="icon" type="image/svg+xml" href="./favicon.png">
@@ -10,8 +10,10 @@
 <style>
 :root{--accent:#EA1C24;--bg:#0A0A0B;--vlak:#1b1b20;--vlak2:#26262c;--zacht:#9a9a9e}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-body{font-family:Outfit,system-ui,sans-serif;background:var(--bg);color:#f2f2f2;padding:18px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px;user-select:none;-webkit-user-select:none}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%}
+button,input{touch-action:manipulation}
+em{font-style:normal}
+body{font-family:Outfit,system-ui,sans-serif;background:var(--bg);color:#f2f2f2;height:100dvh;padding:calc(14px + env(safe-area-inset-top)) 18px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;user-select:none;-webkit-user-select:none}
 .kop{display:flex;align-items:center;gap:10px}
 .kop img{width:28px;height:28px}
 .kop b{font-size:20px;font-weight:600}
@@ -19,24 +21,25 @@ body{font-family:Outfit,system-ui,sans-serif;background:var(--bg);color:#f2f2f2;
 .status i{width:9px;height:9px;border-radius:50%;background:#555}
 .status.aan i{background:#22c55e}
 .nu{background:var(--vlak);border-radius:16px;padding:12px 16px;font-size:14px;color:var(--zacht);min-height:46px}
-.nu b{display:block;color:#fff;font-size:17px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.zoek{display:flex;gap:8px}
+.nu{flex:none}
+.nu b{display:block;color:#fff;font-size:17px;font-weight:500;line-height:1.45;padding-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zoek{display:flex;gap:8px;flex:none}
 .zoek input{flex:1;min-width:0;font:inherit;font-size:17px;color:#fff;background:var(--vlak);border:2px solid transparent;border-radius:14px;padding:13px 14px;outline:none}
 .zoek input:focus{border-color:var(--accent)}
 .zoek button,.mic{font:inherit;border:0;border-radius:14px;background:var(--vlak2);color:#fff;font-size:17px;padding:0 16px}
 .mic{width:52px;padding:0;display:grid;place-items:center}
 .mic.luistert{background:var(--accent);animation:puls 1s infinite}
 @keyframes puls{50%{opacity:.6}}
-.pad{position:relative;width:min(78vw,300px);aspect-ratio:1;margin:6px auto;border-radius:50%;background:var(--vlak)}
+.pad{position:relative;width:min(78vw,300px,calc(100dvh - 400px));min-width:160px;aspect-ratio:1;margin:auto;flex:none;border-radius:50%;background:var(--vlak)}
 .pad button{position:absolute;border:0;background:none;color:#ddd;font-size:30px;width:33%;height:33%;border-radius:50%}
-.pad button:active{background:var(--vlak2)}
+.pad button:active,.pad button.in{background:var(--vlak2)}
 .pad .op{left:33.5%;top:0}.pad .neer{left:33.5%;bottom:0}.pad .links{left:0;top:33.5%}.pad .rechts{right:0;top:33.5%}
 .pad .ok{left:30%;top:30%;width:40%;height:40%;background:var(--vlak2);font-size:22px;font-weight:600;color:#fff}
-.pad .ok:active{background:var(--accent)}
-.rij{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.rij button{font:inherit;border:0;border-radius:14px;background:var(--vlak);color:#fff;font-size:16px;padding:14px 6px;display:flex;flex-direction:column;align-items:center;gap:2px}
-.rij button span{font-size:22px}
-.rij button:active{background:var(--vlak2)}
+.pad .ok:active,.pad .ok.in{background:var(--accent)}
+.rij{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rij button{font:inherit;border:0;border-radius:14px;background:var(--vlak);color:#fff;font-size:16px;padding:11px 6px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.rij button span{font-size:22px;height:28px;line-height:28px;display:grid;place-items:center}
+.rij button:active,.rij button.in{background:var(--vlak2)}
 .melding{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#111;padding:10px 18px;border-radius:999px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none}
 .melding.aan{opacity:1}
 </style>
@@ -47,19 +50,20 @@ body{font-family:Outfit,system-ui,sans-serif;background:var(--bg);color:#f2f2f2;
 <form class="zoek" id="zoekForm"><input id="zoek" enterkeyhint="search" autocomplete="off" data-tp="Zoek of typ een zender"><button data-t="Zoek">Zoek</button><button type="button" class="mic" id="mic" aria-label="Inspreken">🎤</button></form>
 
 <div class="pad">
-  <button class="op" data-toets="op">▲</button><button class="links" data-toets="links">◀</button>
+  <button class="op" data-toets="op">▲︎</button><button class="links" data-toets="links">◀︎</button>
   <button class="ok" data-toets="ok">OK</button>
-  <button class="rechts" data-toets="rechts">▶</button><button class="neer" data-toets="neer">▼</button>
+  <button class="rechts" data-toets="rechts">▶︎</button><button class="neer" data-toets="neer">▼︎</button>
 </div>
 <div class="rij">
-  <button data-toets="terug"><span>↩</span><em data-t="Terug">Terug</em></button>
+  <button data-toets="terug"><span>↩︎</span><em data-t="Terug">Terug</em></button>
   <button data-cmd="home"><span>⌂</span><em data-t="Start">Start</em></button>
-  <button data-toets="pauze"><span>⏯</span><em data-t="Pauze">Pauze</em></button>
+  <button data-toets="pauze"><span>⏯︎</span><em data-t="Pauze">Pauze</em></button>
   <button data-toets="kanaalNeer"><span>−</span><em data-t="Vorige">Vorige</em></button>
-  <button data-toets="terugspoelen"><span>⏪</span><em>30 s</em></button>
+  <button data-toets="terugspoelen"><span>⏪︎</span><em>30 s</em></button>
   <button data-toets="kanaalOp"><span>+</span><em data-t="Volgende">Volgende</em></button>
 </div>
 <div class="melding" id="melding"></div>
+<input type="checkbox" switch id="tril" aria-hidden="true" tabindex="-1" style="position:fixed;left:-99px;opacity:0;pointer-events:none"><label for="tril" id="trilLabel" aria-hidden="true" style="position:fixed;left:-99px;opacity:0;pointer-events:none"></label>
 
 <script>
 const EN = { 'Verbinden…': 'Connecting…', 'Verbonden': 'Connected', 'Niet verbonden': 'Not connected', 'Nu op tv': 'Now on TV', 'Zoek': 'Search', 'Zoek of typ een zender': 'Search or type a channel', 'Terug': 'Back', 'Start': 'Home', 'Pauze': 'Pause', 'Vorige': 'Previous', 'Volgende': 'Next', 'Ik luister…': 'Listening…', 'Inspreken werkt niet in deze browser.': 'Voice input is not supported in this browser.', 'Verbinding verlopen. Scan de code op je tv opnieuw.': 'Connection expired. Scan the code on your TV again.', 'Gestuurd': 'Sent' }
@@ -98,18 +102,33 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && (!
 const melding = t => { const m = document.getElementById('melding'); m.textContent = t; m.classList.add('aan'); clearTimeout(melding.t); melding.t = setTimeout(() => m.classList.remove('aan'), 1800) }
 const status = (aan, tekst) => { const s = document.getElementById('status'); s.classList.toggle('aan', aan); s.querySelector('span').textContent = tr(tekst) }
 
+/* tikje: Android via vibrate; iPhone (iOS 18+) via een verborgen systeemschakelaar die bij omzetten zelf een tikje geeft */
+const trilLabel = document.getElementById('trilLabel')
+const tril = () => { if (navigator.vibrate) navigator.vibrate(12); else trilLabel.click() }
+
 function stuur(opdracht) {
   if (!klaar) { status(false, 'Niet verbonden'); return melding(tr('Niet verbonden')) }
   zend('cmd', opdracht)
-  if (navigator.vibrate) navigator.vibrate(12)
+  tril()
 }
-document.querySelectorAll('[data-toets]').forEach(b => b.addEventListener('click', () => stuur({ cmd: 'toets', toets: b.dataset.toets })))
-document.querySelectorAll('[data-cmd]').forEach(b => b.addEventListener('click', () => stuur({ cmd: b.dataset.cmd })))
+/* knoppen reageren op vinger-neer (sneller) en de tik gaat daarna niet door naar de browser: dubbel tikken kan nooit inzoomen */
+const knop = (b, opdracht) => {
+  b.addEventListener('touchstart', e => { e.preventDefault(); b.classList.add('in'); stuur(opdracht()) }, { passive: false })
+  b.addEventListener('touchend', e => { e.preventDefault(); b.classList.remove('in') }, { passive: false })
+  b.addEventListener('touchcancel', () => b.classList.remove('in'))
+  b.addEventListener('click', () => stuur(opdracht()))   /* muis/toetsenbord; na touchstart+preventDefault komt er geen click */
+}
+document.querySelectorAll('[data-toets]').forEach(b => knop(b, () => ({ cmd: 'toets', toets: b.dataset.toets })))
+document.querySelectorAll('[data-cmd]').forEach(b => knop(b, () => ({ cmd: b.dataset.cmd })))
+/* dubbel tikken op een lege plek: ook niet zoomen */
+document.addEventListener('dblclick', e => e.preventDefault())
+let vorigeTik = 0
+document.addEventListener('touchend', e => { if (e.target.closest('input,button,label')) return; const nu = Date.now(); if (nu - vorigeTik < 400) e.preventDefault(); vorigeTik = nu }, { passive: false })
 document.getElementById('zoekForm').addEventListener('submit', e => {
   e.preventDefault()
   const v = document.getElementById('zoek').value.trim()
   if (!v) return
-  stuur({ cmd: 'spraak', tekst: v }); melding(tr('Gestuurd')); document.getElementById('zoek').blur()
+  stuur({ cmd: 'spraak', tekst: v }); melding(tr('Gestuurd')); document.getElementById('zoek').blur(); setTimeout(() => window.scrollTo(0, 0), 60)
 })
 
 /* inspreken met de microfoon van de telefoon */
@@ -123,6 +142,10 @@ document.getElementById('mic').addEventListener('click', () => {
   h.onerror = () => knop.classList.remove('luistert')
   h.start()
 })
+
+/* toetsenbord dicht: pagina terug op zijn plek */
+document.getElementById('zoek').addEventListener('blur', () => setTimeout(() => window.scrollTo(0, 0), 60))
+document.addEventListener('gesturestart', e => e.preventDefault())
 
 if (sessie) verbind(); else status(false, 'Niet verbonden')
 </script>
