@@ -1,6 +1,87 @@
 {
  "video": [
   {
+   "id": "0PUWsdmKxwY",
+   "titel": "BRANDT RONDT AF na FRAAIE COMBINATIE met ASSISTKONING GLOUKH 🔥 | Samenvatting Ajax - SC Cambuur",
+   "kanaal": "ESPN NL",
+   "datum": "2026-12-13T22:45:23+00:00",
+   "thuis": "Ajax",
+   "uit": "SC Cambuur",
+   "duur": 360
+  },
+  {
+   "id": "IHyUlrWiW8A",
+   "titel": "Samenvatting Ajax - SC Cambuur | Vriendenloterij Eredivisie 26/27 ⚽️",
+   "kanaal": "NOS Sport",
+   "datum": "2026-12-13T21:59:39+00:00",
+   "thuis": "Ajax",
+   "uit": "SC Cambuur",
+   "duur": 355
+  },
+  {
+   "id": "Qkh_0JGDkKM",
+   "titel": "GOOD OLD BRYAN LINSSEN OPNIEUW BELANGRIJK 👏 | Samenvatting AZ - N.E.C.",
+   "kanaal": "ESPN NL",
+   "datum": "2026-12-13T19:45:15+00:00",
+   "thuis": "AZ",
+   "uit": "N.E.C.",
+   "duur": 359
+  },
+  {
+   "id": "SQccj4H9dfM",
+   "titel": "Samenvatting AZ - NEC | VriendenLoterij Eredivisie 26/27 ⚽️",
+   "kanaal": "NOS Sport",
+   "datum": "2026-12-13T18:17:27+00:00",
+   "thuis": "AZ",
+   "uit": "NEC",
+   "duur": 321
+  },
+  {
+   "id": "mpyUgpxMkkE",
+   "titel": "🍿 SPEKTAKELSTUK in GRONINGEN met MAAR LIEFST 1️⃣ 1️⃣ goals 🤯 | Samenvatting FC Groningen - Feyenoord",
+   "kanaal": "ESPN NL",
+   "datum": "2026-12-13T17:30:14+00:00",
+   "thuis": "FC Groningen",
+   "uit": "Feyenoord",
+   "duur": 359
+  },
+  {
+   "id": "0CEb4jbzOYo",
+   "titel": "WIE SLAAT zijn SLAG in DEGRADATIEKRAKER? ⚔️ | Samenvatting Willem II - ADO Den Haag",
+   "kanaal": "ESPN NL",
+   "datum": "2026-12-13T17:30:02+00:00",
+   "thuis": "Willem II",
+   "uit": "ADO Den Haag",
+   "duur": 358
+  },
+  {
+   "id": "Adq0FU-nfzo",
+   "titel": "Samenvatting FC Groningen - Feyenoord | Vriendenloterij Eredivisie ⚽️",
+   "kanaal": "NOS Sport",
+   "datum": "2026-12-13T16:21:21+00:00",
+   "thuis": "FC Groningen",
+   "uit": "Feyenoord",
+   "duur": 359
+  },
+  {
+   "id": "LM29HAzGvuI",
+   "titel": "Samenvatting Willem II - ADO Den Haag | Vriendenloterij Eredivisie 26/27 ⚽️",
+   "kanaal": "NOS Sport",
+   "datum": "2026-12-13T16:05:11+00:00",
+   "thuis": "Willem II",
+   "uit": "ADO Den Haag",
+   "duur": 297
+  },
+  {
+   "id": "i7LCtQJfWo4",
+   "titel": "Samenvatting PSV - Telstar",
+   "kanaal": "NOS Sport",
+   "datum": "2026-12-13T13:58:08+00:00",
+   "thuis": "PSV",
+   "uit": "Telstar",
+   "duur": 450
+  },
+  {
    "id": "7Zxgr_LZNmU",
    "titel": "RIVERA EINDSTATION VAN PRACHTIGE AANVAL HEERENVEEN 🤩 | Samenvatting sc Heerenveen - Go Ahead Eagles",
    "kanaal": "ESPN NL",
@@ -15,7 +96,8 @@
    "kanaal": "ESPN NL",
    "datum": "2026-12-12T23:00:16+00:00",
    "thuis": "PEC Zwolle",
-   "uit": "Excelsior"
+   "uit": "Excelsior",
+   "duur": 358
   },
   {
    "id": "seI8CtgyJ4U",
@@ -23,7 +105,8 @@
    "kanaal": "ESPN NL",
    "datum": "2026-12-12T23:00:08+00:00",
    "thuis": "FC Utrecht",
-   "uit": "Fortuna Sittard"
+   "uit": "Fortuna Sittard",
+   "duur": 360
   },
   {
    "id": "r7Wt5M2ecDE",
