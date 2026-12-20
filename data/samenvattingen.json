@@ -1,12 +1,31 @@
 {
  "video": [
   {
+   "id": "L3bIAmmnlSU",
+   "titel": "Samenvatting PSV - PEC Zwolle | VriendenLoterij Eredivisie 26/27 ⚽️",
+   "kanaal": "NOS Sport",
+   "datum": "2026-12-20T21:16:15+00:00",
+   "thuis": "PSV",
+   "uit": "PEC Zwolle",
+   "duur": 351
+  },
+  {
+   "id": "QmHmjlIQ_k4",
+   "titel": "🟥 ROOD voor YVES BISSOUMA, meer dan 40 (!) SCHOTEN 🫨 | Samenvatting Go Ahead Eagles - Ajax",
+   "kanaal": "ESPN NL",
+   "datum": "2026-12-20T20:00:30+00:00",
+   "thuis": "Go Ahead Eagles",
+   "uit": "Ajax",
+   "duur": 360
+  },
+  {
    "id": "CwQOhEJ1EJA",
    "titel": "Samenvatting Go Ahead Eagles - Ajax | VriendenLoterij Eredivisie 26/27 ⚽️",
    "kanaal": "NOS Sport",
    "datum": "2026-12-20T18:35:03+00:00",
    "thuis": "Go Ahead Eagles",
-   "uit": "Ajax"
+   "uit": "Ajax",
+   "duur": 364
   },
   {
    "id": "DVNfCL3yloU",
@@ -14,7 +33,8 @@
    "kanaal": "ESPN NL",
    "datum": "2026-12-20T17:15:39+00:00",
    "thuis": "Feyenoord",
-   "uit": "FC Twente"
+   "uit": "FC Twente",
+   "duur": 361
   },
   {
    "id": "L11xUub8D2Q",
@@ -22,7 +42,8 @@
    "kanaal": "ESPN NL",
    "datum": "2026-12-20T17:15:28+00:00",
    "thuis": "SC Cambuur",
-   "uit": "FC Groningen"
+   "uit": "FC Groningen",
+   "duur": 347
   },
   {
    "id": "6ukyleuACkw",
@@ -30,7 +51,8 @@
    "kanaal": "NOS Sport",
    "datum": "2026-12-20T16:19:20+00:00",
    "thuis": "SC Cambuur",
-   "uit": "FC Groningen"
+   "uit": "FC Groningen",
+   "duur": 352
   },
   {
    "id": "2y25RUQ6O-I",
@@ -38,7 +60,8 @@
    "kanaal": "NOS Sport",
    "datum": "2026-12-20T15:57:12+00:00",
    "thuis": "Feyenoord",
-   "uit": "FC Twente"
+   "uit": "FC Twente",
+   "duur": 360
   },
   {
    "id": "Oww03YsLvWI",
@@ -46,7 +69,8 @@
    "kanaal": "ESPN NL",
    "datum": "2026-12-20T15:15:23+00:00",
    "thuis": "N.E.C.",
-   "uit": "ADO"
+   "uit": "ADO",
+   "duur": 360
   },
   {
    "id": "QlhyEgWXHfE",
@@ -54,7 +78,8 @@
    "kanaal": "NOS Sport",
    "datum": "2026-12-20T14:43:12+00:00",
    "thuis": "NEC",
-   "uit": "ADO Den Haag"
+   "uit": "ADO Den Haag",
+   "duur": 366
   },
   {
    "id": "bvLM8VPvI7A",
@@ -825,42 +850,6 @@
    "thuis": "N.E.C.",
    "uit": "FC Twente",
    "duur": 350
-  },
-  {
-   "id": "HyLCjsaD-hY",
-   "titel": "Samenvatting NEC - FC Twente | VriendenLoterij Eredivisie 26/27 ⚽️",
-   "kanaal": "NOS Sport",
-   "datum": "2026-11-29T21:28:51+00:00",
-   "thuis": "NEC",
-   "uit": "FC Twente",
-   "duur": 353
-  },
-  {
-   "id": "cq2eErGtGbo",
-   "titel": "DE GRAAFSCHAP HAAKT aan bij DE SUBTOP 🚜📉 | Samenvatting Roda JC - De Graafschap",
-   "kanaal": "ESPN NL",
-   "datum": "2026-11-29T20:00:18+00:00",
-   "thuis": "Roda JC",
-   "uit": "De Graafschap",
-   "duur": 355
-  },
-  {
-   "id": "R9epluWiUS4",
-   "titel": "Sydney VAN HOOIJDONK TREFZEKER in PITTIGE STRIJD 🥵 | Samenvatting PEC Zwolle - AZ",
-   "kanaal": "ESPN NL",
-   "datum": "2026-11-29T19:30:28+00:00",
-   "thuis": "PEC Zwolle",
-   "uit": "AZ",
-   "duur": 357
-  },
-  {
-   "id": "e9FlsH66wVY",
-   "titel": "Samenvatting PEC Zwolle - AZ  | VriendenLoterij Eredivisie 26/27 ⚽️",
-   "kanaal": "NOS Sport",
-   "datum": "2026-11-29T18:50:44+00:00",
-   "thuis": "PEC Zwolle",
-   "uit": "AZ",
-   "duur": 360
   }
  ]
 }
