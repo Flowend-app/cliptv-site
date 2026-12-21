@@ -1,6 +1,15 @@
 {
  "video": [
   {
+   "id": "1MZyvs1VI4A",
+   "titel": "Ricardo PEPI SCOORT en wil PENALTY na VASTHOUDEN ‼️ | Samenvatting PSV - PEC Zwolle",
+   "kanaal": "ESPN NL",
+   "datum": "2026-12-20T22:45:31+00:00",
+   "thuis": "PSV",
+   "uit": "PEC Zwolle",
+   "duur": 357
+  },
+  {
    "id": "L3bIAmmnlSU",
    "titel": "Samenvatting PSV - PEC Zwolle | VriendenLoterij Eredivisie 26/27 ⚽️",
    "kanaal": "NOS Sport",
@@ -405,7 +414,8 @@
    "kanaal": "ESPN NL",
    "datum": "2026-12-11T22:59:38+00:00",
    "thuis": "Jong AZ",
-   "uit": "NAC Breda"
+   "uit": "NAC Breda",
+   "duur": 348
   },
   {
    "id": "JWxI-6VckPg",
@@ -841,15 +851,6 @@
    "thuis": "Slovenië",
    "uit": "Nederland",
    "duur": 504
-  },
-  {
-   "id": "Ms2IFH43QaQ",
-   "titel": "Bryan LINSSEN WOEST na TWEEDE GELE KAART 😡🟥 | Samenvatting N.E.C. - FC Twente",
-   "kanaal": "ESPN NL",
-   "datum": "2026-11-29T22:59:13+00:00",
-   "thuis": "N.E.C.",
-   "uit": "FC Twente",
-   "duur": 350
   }
  ]
 }
