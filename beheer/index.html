@@ -49,6 +49,7 @@ main.laadt .scherm{opacity:.55}
 .scherm{display:none}.scherm.aan{display:block}
 .kop{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 24px;margin-bottom:26px;flex-wrap:wrap}
 .kop h1{font-size:30px;font-weight:800;letter-spacing:-.5px;line-height:1.15}
+.kop>div:first-child{flex:1 1 300px;min-width:0}
 .kop p{color:var(--zacht);margin-top:6px;font-size:15px;max-width:62ch}
 .kop p b{color:var(--inkt);font-weight:700}
 .rechts{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -179,6 +180,29 @@ table.klanten{width:100%;border-collapse:collapse}
 .dagjes i{flex:1;background:#D8D8DE;border-radius:2px 2px 0 0;min-height:2px}
 .dagjes i.nul{background:var(--vlak2)}.dagjes i.op{background:var(--blauw)}
 
+/* eigen periode */
+input[type=date]{color-scheme:dark}
+.pvak{position:relative}
+.pvak .keuze button svg{width:14px;height:14px;vertical-align:-2px;margin-right:6px}
+.eigen{position:absolute;right:0;top:calc(100% + 8px);z-index:6;width:340px;max-width:calc(100vw - 32px);background:var(--vlak);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.snel{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}
+.snel button,.knop.grijs{border:1px solid var(--lijn);background:var(--vlak2);font-weight:600;cursor:pointer}
+.snel button{height:34px;border-radius:9px;font-size:12.5px}
+.snel button:hover,.knop.grijs:hover{border-color:rgba(255,255,255,.2)}
+.twee{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.twee .veld{min-width:0;padding:0 10px}
+.knop.klein{height:38px;padding:0 14px;border-radius:11px;font-size:13px;white-space:nowrap}
+.knop.gevaar{background:none;border:0;color:var(--neer);font-weight:600;font-size:13px;cursor:pointer;width:100%;height:40px;margin-top:6px}
+.keuze.vol{display:flex;margin-bottom:14px;flex-wrap:wrap}.keuze.vol button{flex:1}
+.paneel .knoppen{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.paneel form{margin-top:18px}
+.voor{position:relative}.voor span{position:absolute;left:14px;top:13px;color:var(--stil)}.voor .veld{padding-left:30px}
+.goed{color:var(--op);font-size:13px;margin:10px 0 0}
+#melding{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#fff;color:#111;font-weight:600;font-size:13.5px;padding:11px 16px;border-radius:12px;box-shadow:0 10px 36px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20;max-width:calc(100vw - 32px)}
+#melding.aan{opacity:1;transform:translate(-50%,0)}
+.klanten td small{color:var(--stil);font-size:12px;margin-left:7px}
+.label.loopt{background:rgba(83,197,86,.15);color:#7fd982}
+.leegvak{padding:38px 20px;text-align:center}.leegvak b{display:block;font-size:16px;margin-bottom:6px}.leegvak p{color:var(--zacht);max-width:46ch;margin:0 auto 18px}
+
 @media (max-width:1180px){.kern{grid-template-columns:repeat(2,minmax(0,1fr))}.r-2-1,.r-3{grid-template-columns:1fr}}
 @media (max-width:760px){
   #app{grid-template-columns:1fr}
@@ -193,6 +217,9 @@ table.klanten{width:100%;border-collapse:collapse}
   .naast td small+small{display:none!important}
   .naast th:first-child{width:auto}.naast td b{font-size:16px}.naast td small{display:block;margin:0}
   .grafiek{height:210px}
+  .eigen{left:0;right:auto}
+  .pvak{width:100%}.pvak .keuze button{flex:1;padding:7px 4px;font-size:12.5px}.pvak .lang{display:none}
+  #melding{bottom:calc(92px + env(safe-area-inset-bottom))}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
@@ -225,6 +252,7 @@ table.klanten{width:100%;border-collapse:collapse}
     <nav>
       <button class="aan" data-s="overzicht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Overzicht</button>
       <button data-s="gebruik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Gebruik</button>
+      <button data-s="advertenties"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5v3a1 1 0 0 0 1 1h2.5l5.5 4v-13l-5.5 4H4a1 1 0 0 0-1 1zM15.5 9a4.2 4.2 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>Advertenties</button>
       <button data-s="klanten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg>Klanten<em id="n-kansen" hidden></em></button>
     </nav>
     <div class="wie"><i id="letter">C</i><div><b id="ik"></b><button id="uit">Uitloggen</button></div></div>
@@ -234,7 +262,7 @@ table.klanten{width:100%;border-collapse:collapse}
       <div class="kop">
         <div><h1>Overzicht</h1><p id="zin"></p></div>
         <div class="rechts"><span class="stand" id="stand"></span>
-          <div class="keuze periode"><button data-d="7">7 dagen</button><button class="aan" data-d="30">30 dagen</button><button data-d="90">90 dagen</button></div>
+          <div class="pvak"></div>
           <button class="rond" id="ververs" aria-label="Verversen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button></div>
       </div>
 
@@ -270,7 +298,7 @@ table.klanten{width:100%;border-collapse:collapse}
     <section class="scherm" id="gebruik">
       <div class="kop">
         <div><h1>Gebruik</h1><p id="gb-zin"></p></div>
-        <div class="rechts"><div class="keuze periode"><button data-d="7">7 dagen</button><button class="aan" data-d="30">30 dagen</button><button data-d="90">90 dagen</button></div></div>
+        <div class="rechts"><div class="pvak"></div></div>
       </div>
       <div class="blok" style="margin-bottom:14px">
         <div class="blokkop"><div><h2>Gratis naast betalend</h2><p class="sub" id="nb-sub"></p></div><div class="legenda" id="nb-legenda"></div></div>
@@ -290,11 +318,29 @@ table.klanten{width:100%;border-collapse:collapse}
       </div>
     </section>
 
+    <section class="scherm" id="advertenties">
+      <div class="kop">
+        <div><h1>Advertenties</h1><p id="ad-zin"></p></div>
+        <div class="rechts"><div class="pvak"></div><button class="knop klein" id="ad-nieuw">Advertentie toevoegen</button></div>
+      </div>
+      <div class="kern" id="ad-kern"></div>
+      <div class="blok" style="margin-bottom:14px">
+        <div class="blokkop"><div><h2 id="ad-gr-titel">Downloads per dag</h2><p class="sub" id="ad-gr-sub"></p></div></div>
+        <div class="grafiek" id="g-adv"></div>
+      </div>
+      <div class="blok tabelblok">
+        <div class="blokkop" style="padding:14px 14px 0;margin-bottom:6px"><div><h2>Per advertentie</h2><p class="sub" id="ad-sub"></p></div></div>
+        <table class="klanten"><thead><tr id="ad-kolommen"></tr></thead><tbody id="ad-tabel"></tbody></table>
+        <div class="leegvak" id="ad-leeg" hidden></div>
+      </div>
+    </section>
+
     <section class="scherm" id="klanten">
-      <div class="kop"><div><h1>Klanten</h1><p id="k-aantal"></p></div></div>
+      <div class="kop"><div><h1>Klanten</h1><p id="k-aantal"></p></div>
+        <div class="rechts"><button class="knop klein grijs" id="mailknop"></button><button class="knop klein grijs" id="geefknop">Abonnement geven</button></div></div>
       <div class="filters">
         <input class="zoek" id="zoek" placeholder="Zoek op e-mail" type="search">
-        <div class="keuze" id="groep"><button class="aan" data-g="">Alle</button><button data-g="betalend">Betalend</button><button data-g="gratis">Gratis</button><button data-g="kansen">Warme kansen</button><button data-g="stil">Niet meer actief</button></div>
+        <div class="keuze" id="groep"><button class="aan" data-g="">Alle</button><button data-g="betalend">Betalend</button><button data-g="gratis">Gratis</button><button data-g="gekregen">Gekregen</button><button data-g="kansen">Warme kansen</button><button data-g="stil">Niet meer actief</button></div>
       </div>
       <div class="blok tabelblok">
         <table class="klanten"><thead><tr id="kolommen"></tr></thead><tbody id="tabel"></tbody></table>
@@ -306,6 +352,7 @@ table.klanten{width:100%;border-collapse:collapse}
 
 <div id="venster"><div class="paneel" id="paneel"></div></div>
 <div class="tip" id="tip"></div>
+<div id="melding" role="status"></div>
 
 <script>
 const SB='https://xmafsrpncfdijcqamjmo.supabase.co',KEY='sb_publishable_ZDTuWeK38fycWxDd5lIW1g_llErvJDk',OPSLAG='cliptv.beheer'
@@ -316,6 +363,8 @@ const INLOG={email:'E-mail',apple:'Apple',google:'Google'}
 const WINKEL={APP_STORE:'App Store',PLAY_STORE:'Google Play',STRIPE:'Website'}
 const SCHERM={home:'Home',live:'Live tv',films:'Films',series:'Series',sport:'Sport',gids:'Tv-gids',zoeken:'Zoeken',instellingen:'Instellingen'}
 const REDEN={tijd:'Gratis kijktijd op',opnemen:'Wilde opnemen',downloaden:'Wilde downloaden',playlists:'Wilde een tweede afspeellijst',multiview:'Wilde multiview',apparaten:'Wilde een extra toestel',upgrade:'Opende het zelf'}
+const KANAAL={apple:'Apple Ads',google:'Google Ads',meta:'Meta',tiktok:'TikTok',anders:'Anders'}
+const LOOPTIJD=[[1,'1 maand'],[3,'3 maanden'],[12,'1 jaar'],[null,'Altijd']]
 const KIJK=[['live','Live tv','var(--live)'],['film','Films','var(--film)'],['serie','Series','var(--serie)'],['terug','Terugkijken','var(--terug)']]
 const getal=n=>Math.round(Number(n||0)).toLocaleString('nl-NL')
 const euro=n=>'€ '+Number(n||0).toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2})
@@ -326,6 +375,17 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const datum=d=>new Date(String(d).slice(0,10)+'T12:00').toLocaleDateString('nl-NL',{day:'numeric',month:'short'})
 const sinds=d=>d?new Date(d).toLocaleDateString('nl-NL',{day:'numeric',month:'short',year:'numeric'}):'–'
 const landNaam=(()=>{let n;try{n=new Intl.DisplayNames(['nl'],{type:'region'})}catch{};return c=>{try{return n?.of(c)||c}catch{return c}}})()
+/* datums als jjjj-mm-dd in de eigen tijdzone */
+const iso=d=>{d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const dagVan=s=>new Date(String(s).slice(0,10)+'T12:00')
+const erbij=(s,n)=>{const d=dagVan(s);d.setDate(d.getDate()+n);return iso(d)}
+const dagenTussen=(a,b)=>Math.round((dagVan(b)-dagVan(a))/864e5)
+/** "3 t/m 17 dec", "28 nov t/m 4 dec", met jaartal zodra het niet dit jaar is */
+function bereik(a,b){
+  const A=dagVan(a),B=dagVan(b),jaar=A.getFullYear()!==B.getFullYear()||B.getFullYear()!==new Date().getFullYear()
+  const f=(d,maand)=>d.toLocaleDateString('nl-NL',{day:'numeric',...(maand?{month:'short'}:{}),...(maand&&jaar?{year:'numeric'}:{})})
+  return iso(A)===iso(B)?f(A,1):(A.getMonth()===B.getMonth()&&!jaar?f(A,0):f(A,1))+' t/m '+f(B,1)
+}
 const som=(l,f=x=>x.n)=>l.reduce((a,x)=>a+Number(f(x)||0),0)
 const ic={telefoon:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/>',tablet:'<rect x="4" y="2.5" width="16" height="19" rx="2.5"/>',tv:'<rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8"/>',computer:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/>'}
 const icoon=s=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-label="${SOORT[s]||s}">${ic[s]||ic.computer}</svg>`
@@ -334,7 +394,7 @@ function verschil(nu,toen,eenheid=getal){
   nu=Number(nu||0);toen=Number(toen||0)
   if(!nu&&!toen)return '<span>gelijk aan de periode ervoor</span>'
   const d=nu-toen,k=d>0?'op':d<0?'neer':'',p=toen?Math.round(Math.abs(d)/toen*100)+'%':eenheid(Math.abs(d))
-  return d===0?'<span>gelijk aan de periode ervoor</span>':`<span class="${k}">${d>0?'▲':'▼'} ${p}</span> t.o.v. de ${periode} dagen ervoor`
+  return d===0?'<span>gelijk aan de periode ervoor</span>':`<span class="${k}">${d>0?'▲':'▼'} ${p}</span> t.o.v. ${ervoor()}`
 }
 /** ranglijst met staven: [naam, waarde, tekst, klein] */
 function staven(l,leeg,rood){
@@ -411,7 +471,7 @@ async function start(){
   const mail=sessie.user?.email||''
   $('ik').textContent=mail;$('letter').textContent=(mail[0]||'C').toUpperCase()
   $('inlog').hidden=true;$('app').hidden=false
-  laad();laadKlanten();haalWinkel()
+  tekenPeriode();laad();laadKlanten();laadAdv();haalWinkel()
 }
 
 /* ---------- navigatie ---------- */
@@ -423,11 +483,49 @@ function naar(s){
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>naar(b.dataset.s))
 
 /* ---------- gegevens ---------- */
-let periode=30,overzicht=null,cijfers=null,reeks='downloads'
-document.querySelectorAll('.periode button').forEach(b=>b.onclick=()=>{
-  periode=+b.dataset.d
-  document.querySelectorAll('.periode button').forEach(x=>x.classList.toggle('aan',+x.dataset.d===periode));laad()})
-$('ververs').onclick=()=>{laad();laadKlanten();haalWinkel()}
+/* periode: de laatste `dagen` dagen tot en met `tot` (leeg = vandaag); `periode` is het aantal dagen */
+let per={dagen:30,tot:null},periode=30,overzicht=null,cijfers=null,reeks='downloads',kanEigen=false
+const perVan=()=>erbij(per.tot||iso(new Date()),1-per.dagen)
+const perKop=()=>per.tot?bereik(perVan(),per.tot):`Laatste ${periode} dagen`
+const perIn=()=>per.tot?(periode===1?'Op ':'Van ')+bereik(perVan(),per.tot):`In ${periode} dagen`
+const perDeze=()=>per.tot?bereik(perVan(),per.tot):`Deze ${periode} dagen`
+const ervoor=()=>periode===1?'de dag ervoor':`de ${periode} dagen ervoor`
+const KALENDER='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>'
+function tekenPeriode(){
+  document.querySelectorAll('.pvak').forEach(v=>{
+    v.innerHTML=`<div class="keuze">${[7,30,90].map(d=>`<button data-d="${d}" class="${!per.tot&&per.dagen===d?'aan':''}">${d} dagen</button>`).join('')}<button data-d="eigen" class="${per.tot?'aan':''}" aria-haspopup="dialog"${kanEigen?'':' hidden'}>${KALENDER}${per.tot?bereik(perVan(),per.tot):'Eigen<span class="lang">&nbsp;periode</span>'}</button></div>`
+    v.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation()
+      if(b.dataset.d==='eigen')return document.querySelector('.eigen')?.parentNode===v?sluitEigen():openEigen(v)
+      kiesPeriode(+b.dataset.d,null)})
+  })
+}
+function kiesPeriode(dagen,tot){per={dagen,tot};periode=dagen;sluitEigen();tekenPeriode();laad()}
+function sluitEigen(){document.querySelector('.eigen')?.remove()}
+function openEigen(vak){
+  sluitEigen()
+  const nu=iso(new Date()),start=cijfers?.start||erbij(nu,-729),el=document.createElement('div')
+  el.className='eigen';el.setAttribute('role','dialog');el.setAttribute('aria-label','Eigen periode')
+  const maand=new Date();maand.setDate(1);const vorigEind=erbij(iso(maand),-1),vorigBegin=iso(new Date(maand.getFullYear(),maand.getMonth()-1,1))
+  const snel=[['Deze maand',iso(maand),nu],['Vorige maand',vorigBegin,vorigEind],['Dit jaar',iso(new Date(new Date().getFullYear(),0,1)),nu],['Sinds de start',start,nu]]
+  el.innerHTML=`<div class="snel">${snel.map(([n],i)=>`<button data-i="${i}">${n}</button>`).join('')}</div>
+    <div class="twee"><div><label for="e-van">Van</label><input class="veld" type="date" id="e-van" max="${nu}" value="${perVan()}"></div>
+    <div><label for="e-tot">Tot en met</label><input class="veld" type="date" id="e-tot" max="${nu}" value="${per.tot||nu}"></div></div>
+    <p class="fout" id="e-fout" hidden></p><button class="knop vol" id="e-ok">Toon deze periode</button>`
+  vak.appendChild(el);el.onclick=e=>e.stopPropagation()
+  const kies=(van,tot)=>{
+    if(!van||!tot)return toon('e-fout','Kies een begin- en einddatum.')
+    if(tot>nu)tot=nu
+    if(van>tot)return toon('e-fout','De begindatum ligt na de einddatum.')
+    const n=dagenTussen(van,tot)+1
+    if(n>730)return toon('e-fout','Kies een periode van hooguit twee jaar.')
+    kiesPeriode(n,tot)}
+  el.querySelectorAll('.snel button').forEach(b=>b.onclick=()=>{const [,van,tot]=snel[+b.dataset.i];kies(van<start&&start<=tot?start:van,tot)})
+  $('e-ok').onclick=()=>kies($('e-van').value,$('e-tot').value)
+  el.onkeydown=e=>{if(e.key==='Enter')$('e-ok').click()}
+  $('e-van').focus()
+}
+addEventListener('click',sluitEigen)
+$('ververs').onclick=()=>{laad();laadKlanten();laadAdv();haalWinkel()}
 /* downloads bij de winkels ophalen (hooguit eens per half uur; de server houdt dat bij) en daarna de cijfers verversen */
 async function haalWinkel(){
   try{const t=await token();if(!t)return
@@ -436,12 +534,19 @@ async function haalWinkel(){
 }
 async function laad(){
   $('main').classList.add('laadt') // vorige stand blijft staan tot de nieuwe er is
-  let o,c
-  try{[o,c]=await Promise.all([rpc('beheer_overzicht',{dagen:periode}),rpc('beheer_cijfers',{dagen:periode}).catch(e=>{if(e.message==='uit')throw e;return null})])}
-  catch(e){$('main').classList.remove('laadt');if(e.message==='uit')return naarInlog();return}
+  let o,c=null
+  try{c=await rpc('beheer_cijfers',{dagen:per.dagen,p_tot:per.tot})}catch(e){if(e.message==='uit')return naarInlog()}
+  if(c){ // alles komt uit één bron, zodat een eigen periode overal hetzelfde betekent
+    const [nu,toen]=helften(c.accounts_per_dag)
+    o={accounts:c.accounts,nieuw:som(nu),nieuw_vorige:som(toen),plannen:c.plannen,per_dag:nu}
+  }else{ // database-stap 021 staat nog niet live: alleen de accounts, zonder eigen periode
+    if(per.tot){per={dagen:30,tot:null};periode=30}
+    try{o=await rpc('beheer_overzicht',{dagen:per.dagen})}catch(e){$('main').classList.remove('laadt');if(e.message==='uit')naarInlog();return}
+  }
   overzicht=o;cijfers=c;$('main').classList.remove('laadt')
+  if(kanEigen!==!!c){kanEigen=!!c;tekenPeriode()}
   $('stand').textContent='Bijgewerkt '+new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})
-  toonOverzicht();toonGebruik();teken()
+  toonOverzicht();toonGebruik();toonAdv();teken()
 }
 /** reeks over twee periodes → [deze periode, periode ervoor] */
 const helften=l=>l&&l.length>=2*periode?[l.slice(-periode),l.slice(-2*periode,-periode)]:[l||[],[]]
@@ -451,7 +556,7 @@ function toonOverzicht(){
   const o=overzicht,c=cijfers,d=c?.downloads||{},g=c?.geld||{},gb=c?.gebruik||{},tr=c?.trechter||{}
   const nieuw=c?tr.accounts:o.nieuw
   /* de kop zegt in gewone woorden wat er gebeurd is */
-  $('zin').innerHTML=`In ${periode} dagen: `+[d.gekoppeld?`<b>${getal(d.periode)}</b> downloads`:null,`<b>${getal(nieuw)}</b> nieuwe ${nieuw===1?'account':'accounts'}`,c?`<b>${getal(g.nieuw_betalend)}</b> nieuwe betalende ${g.nieuw_betalend===1?'klant':'klanten'}`:null,c?`<b>${euro(g.ontvangen)}</b> ontvangen`:null].filter(Boolean).join(', ')+'.'
+  $('zin').innerHTML=`${perIn()}: `+[d.gekoppeld?`<b>${getal(d.periode)}</b> downloads`:null,`<b>${getal(nieuw)}</b> nieuwe ${nieuw===1?'account':'accounts'}`,c?`<b>${getal(g.nieuw_betalend)}</b> nieuwe betalende ${g.nieuw_betalend===1?'klant':'klanten'}`:null,c?`<b>${euro(g.ontvangen)}</b> ontvangen`:null].filter(Boolean).join(', ')+'.'
 
   /* trechter */
   const stappen=[]
@@ -459,7 +564,7 @@ function toonOverzicht(){
   stappen.push(['Account gemaakt',nieuw,''],['Afspeellijst toegevoegd',c?tr.playlist:o.nieuw_met_playlist,''])
   if(gb.sinds)stappen.push(['Gekeken',tr.gekeken,''])
   if(c)stappen.push(['Betalend',tr.betalend,'','geld'])
-  $('tr-sub').textContent=`Iedereen die in de laatste ${periode} dagen begon`+(d.gekoppeld?'':' · downloads nog niet gekoppeld')+(gb.sinds?'':' · kijken wordt gemeten vanaf de volgende app-versie')
+  $('tr-sub').textContent=(per.tot?`Iedereen die ${periode===1?'op':'van'} ${bereik(perVan(),per.tot)} begon`:`Iedereen die in de laatste ${periode} dagen begon`)+(d.gekoppeld?'':' · downloads nog niet gekoppeld')+(gb.sinds?'':' · kijken wordt gemeten vanaf de volgende app-versie')
   trechter(stappen)
 
   /* kerncijfers */
@@ -480,7 +585,7 @@ function toonOverzicht(){
   const pt=[]
   if(gb.kansen)pt.push([`${getal(gb.kansen)} gratis ${gb.kansen===1?'account liep':'accounts liepen'} vaker tegen de gratis kijktijd aan`,'De warmste kansen om betalend te worden.','Bekijk',()=>{groep='kansen';kiesGroep();naar('klanten')}])
   if(c&&g.opgezegd)pt.push([`${getal(g.opgezegd)} ${g.opgezegd===1?'abonnement is':'abonnementen zijn'} opgezegd of heeft een betaalprobleem`,'Loopt nog tot de einddatum.','Bekijk',()=>{groep='betalend';kiesGroep();naar('klanten')}])
-  if(c&&g.terugbetaald)pt.push([`${getal(g.terugbetaald)} ${g.terugbetaald===1?'terugbetaling':'terugbetalingen'}`,`In de laatste ${periode} dagen.`])
+  if(c&&g.terugbetaald)pt.push([`${getal(g.terugbetaald)} ${g.terugbetaald===1?'terugbetaling':'terugbetalingen'}`,perKop()+'.'])
   const zonder=nieuw-(c?tr.playlist:o.nieuw_met_playlist)
   if(nieuw>=5&&zonder/nieuw>=.3)pt.push([`${pct(zonder,nieuw)} van de nieuwe accounts heeft nog geen afspeellijst`,`${getal(zonder)} van ${getal(nieuw)} kwam niet verder dan inloggen.`])
   if(d.fout)pt.push(['Downloads ophalen bij de winkel lukte niet',String(d.fout).slice(0,140)])
@@ -500,10 +605,11 @@ function toonOverzicht(){
     +`<div class="lijst" style="margin-top:14px">${rijen([['Pro per maand',pp['premium:maand']],['Pro per jaar',pp['premium:jaar']],['Familie per maand',pp['plus:maand']],['Familie per jaar',pp['plus:jaar']],['Gekregen, niet betaald',g.gekregen],['Proefaankopen',g.proef]].filter(x=>x[1]).map(([a,b])=>[a,getal(b)]),c?'Nog geen betaalde abonnementen':'')}</div>`
 
   /* landen + geld */
-  $('land-sub').textContent=d.gekoppeld?`Laatste ${periode} dagen`+(d.tot?' · t/m '+datum(d.tot):''):'Nog niet gekoppeld'
+  $('land-sub').textContent=d.gekoppeld?perKop()+(d.tot&&!per.tot?' · t/m '+datum(d.tot):''):'Nog niet gekoppeld'
   $('landen').innerHTML=staven((d.per_land||[]).map(l=>[esc(landNaam(l.land)),l.n,getal(l.n),pct(l.n,d.periode)]),d.gekoppeld?'Nog geen downloads in deze periode':'Komt zodra de App Store gekoppeld is')
-  $('geld-sub').textContent=`Laatste ${periode} dagen`
-  $('geld').innerHTML=c?rijen([['Ontvangen, inclusief btw',euro(g.ontvangen)],['Blijft over na winkel en btw',euro(g.netto)],['Verlengingen',getal(g.verlengd)],
+  $('geld-sub').textContent=perKop()
+  const uit=Number(c?.advertenties?.uitgegeven||0)
+  $('geld').innerHTML=c?rijen([['Ontvangen, inclusief btw',euro(g.ontvangen)],['Blijft over na winkel en btw',euro(g.netto)],['Verlengingen',getal(g.verlengd)],...(uit?[['Uitgegeven aan advertenties',euro(uit)]]:[]),
     ...Object.entries(g.per_winkel||{}).filter(x=>x[1]).map(([w,s])=>['Via '+(WINKEL[w]||esc(w)),euro(s)]),...(g.usd_los?[['Andere munten, nog niet omgerekend','$ '+getal(g.usd_los)]]:[]),['Ontvangen sinds de start',euro(g.ontvangen_totaal)]],''):'<p class="leeg">Nog niet beschikbaar</p>'
 }
 
@@ -550,15 +656,29 @@ function teken(){
   const [nu,toen]=helften(bron[0])
   $('gr-titel').textContent=bron[1]
   const totNu=som(nu),totToen=som(toen)
-  $('gr-sub').innerHTML=`${bron[3](totNu)} in ${periode} dagen`+(toen.length?' · '+verschil(totNu,totToen,bron[3]):'')
+  $('gr-sub').innerHTML=`${bron[3](totNu)} ${perIn().toLowerCase()}`+(toen.length?' · '+verschil(totNu,totToen,bron[3]):'')
   const metToen=toen.length&&reeks!=='geld'
-  $('gr-legenda').innerHTML=reeks==='geld'?'':`<span style="color:#F2F2F5"><i></i><span style="color:var(--zacht)">Deze ${periode} dagen</span></span>`+(metToen?`<span style="color:#6E6E76"><i></i><span style="color:var(--zacht)">De ${periode} dagen ervoor</span></span>`:'')
+  $('gr-legenda').innerHTML=reeks==='geld'?'':`<span style="color:#F2F2F5"><i></i><span style="color:var(--zacht)">${perDeze()}</span></span>`+(metToen?`<span style="color:#6E6E76"><i></i><span style="color:var(--zacht)">${ervoor().replace(/^d/,'D')}</span></span>`:'')+(banden(nu).length?`<span><i class="vak" style="background:#3d3d44"></i>Advertentie liep</span>`:'')
   if(reeks==='geld')kolommen('g-groei',nu,[['n','#E30613','Ontvangen']],euro,euroKort)
-  else lijn('g-groei',nu,metToen?toen:[],bron[3])
+  else lijn('g-groei',nu,metToen?toen:[],bron[3],banden(nu))
   $('gr-tabel').innerHTML=`<div class="lijst">${rijen([...nu].reverse().map(r=>[datum(r.dag),bron[3](r.n)]),'Geen gegevens')}</div>`
   const pd=c?.gebruik?.per_dag||[]
   kolommen('g-actief',pd,[['gratis','#338ced','Gratis'],['betaald','#E30613','Betalend']],getal,getal)
-  $('ga-sub').textContent=c?.gebruik?.sinds?`Laatste ${periode} dagen`:'Wordt gemeten vanaf de volgende app-versie'
+  $('ga-sub').textContent=c?.gebruik?.sinds?perKop():'Wordt gemeten vanaf de volgende app-versie'
+  /* advertenties: dezelfde lijn, met de dagen waarop een advertentie liep */
+  const [ad]=helften(d.gekoppeld?d.per_dag:c?.accounts_per_dag||o?.per_dag)
+  $('ad-gr-titel').textContent=d.gekoppeld?'Downloads per dag':'Nieuwe accounts per dag'
+  $('ad-gr-sub').textContent=banden(ad).length?'De grijze vlakken zijn de dagen waarop een advertentie liep':perKop()
+  lijn('g-adv',ad,[],getal,banden(ad),true)
+}
+/** advertenties in beeld als [eerste index, laatste index, naam, baan]; banen zodat namen elkaar niet raken */
+function banden(reeks){
+  const l=cijfers?.advertenties?.lijst||[];if(!l.length||!reeks.length)return []
+  const eerste=String(reeks[0].dag).slice(0,10),laatste=String(reeks.at(-1).dag).slice(0,10),vrij=[]
+  return l.filter(a=>a.van<=laatste&&a.tot>=eerste).map(a=>{
+    const i0=Math.max(0,dagenTussen(eerste,a.van)),i1=Math.min(reeks.length-1,dagenTussen(eerste,a.tot))
+    let baan=vrij.findIndex(tot=>tot<i0);if(baan<0)baan=vrij.length;vrij[baan]=i1
+    return [i0,i1,(KANAAL[a.kanaal]||a.kanaal)+(a.naam?' · '+a.naam:''),baan]})
 }
 $('gr-tabelknop').onclick=()=>{const t=$('gr-tabel');t.hidden=!t.hidden;$('gr-tabelknop').textContent=t.hidden?'Toon als tabel':'Verberg tabel'}
 document.querySelectorAll('#reeks button').forEach(b=>b.onclick=()=>{reeks=b.dataset.r;document.querySelectorAll('#reeks button').forEach(x=>x.classList.toggle('aan',x===b));teken()})
@@ -579,12 +699,16 @@ function tip(el,x,y,dag,regels){
 }
 const tipWeg=()=>{$('tip').style.opacity=0}
 /** lijn met de periode ervoor als dunne grijze lijn; kruisdraad zoekt de dag */
-function lijn(id,nu,toen,fmt){
+function lijn(id,nu,toen,fmt,band=[],namen=false){
   const el=$(id),n=nu.length;if(!el||!el.clientWidth)return
   if(!n){el.innerHTML='<p class="leeg">Nog geen gegevens</p>';return}
   const [top,ticks]=as(Math.max(0,...nu.map(r=>r.n),...toen.map(r=>r.n))),k=kader(el,nu,top,ticks,fmt),{w,h,L,R,B,y}=k
   const x=i=>n>1?L+i*(w-L-R)/(n-1):w/2,pad=l=>l.map((r,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(r.n).toFixed(1)).join('')
   let s=k.s
+  const half=n>1?(w-L-R)/(n-1)/2:20
+  band.forEach(([i0,i1,naam,baan])=>{const x0=Math.max(L,x(i0)-half),x1=Math.min(w-R,x(i1)+half),bw=Math.max(3,x1-x0)
+    s+=`<rect x="${x0}" y="${k.T}" width="${bw}" height="${h-B-k.T}" fill="rgba(255,255,255,.055)"/><rect x="${x0}" y="${k.T}" width="${bw}" height="2" fill="#8E8E96"/>`
+    if(namen&&bw>naam.length*6.2+12)s+=`<text x="${x0+7}" y="${k.T+16+baan*15}" style="fill:rgba(235,235,245,.72)">${esc(naam)}</text>`})
   if(toen.length===n)s+=`<path d="${pad(toen)}" fill="none" stroke="#6E6E76" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>`
   s+=`<path d="${pad(nu)}L${x(n-1)},${h-B}L${x(0)},${h-B}Z" fill="rgba(242,242,245,.08)"/><path d="${pad(nu)}" fill="none" stroke="#F2F2F5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`
   s+=`<circle cx="${x(n-1)}" cy="${y(nu[n-1].n)}" r="4.5" fill="#F2F2F5" stroke="#141416" stroke-width="2"/>`
@@ -594,7 +718,7 @@ function lijn(id,nu,toen,fmt){
   const draad=$(id+'-draad'),stip=$(id+'-stip'),vlak=el.querySelector('rect');let op=n-1
   const wijs=i=>{op=Math.max(0,Math.min(n-1,i));draad.setAttribute('x1',x(op));draad.setAttribute('x2',x(op));draad.setAttribute('visibility','visible')
     stip.setAttribute('cx',x(op));stip.setAttribute('cy',y(nu[op].n));stip.setAttribute('visibility','visible')
-    tip(el,x(op),Math.min(y(nu[op].n),toen.length===n?y(toen[op].n):1e9),datum(nu[op].dag),[['#F2F2F5','Deze periode',fmt(nu[op].n)],...(toen.length===n?[['#6E6E76','Periode ervoor',fmt(toen[op].n)]]:[])])}
+    tip(el,x(op),Math.min(y(nu[op].n),toen.length===n?y(toen[op].n):1e9),datum(nu[op].dag),[['#F2F2F5',toen.length===n?'Deze periode':'Aantal',fmt(nu[op].n)],...(toen.length===n?[['#6E6E76','Periode ervoor',fmt(toen[op].n)]]:[]),...band.filter(b=>op>=b[0]&&op<=b[1]).map(b=>['#8E8E96',b[2],''])])}
   const weg=()=>{draad.setAttribute('visibility','hidden');stip.setAttribute('visibility','hidden');tipWeg()}
   vlak.onpointermove=e=>{const b=el.getBoundingClientRect();wijs(Math.round((e.clientX-b.left-L)/((w-L-R)/Math.max(1,n-1))))}
   vlak.onpointerleave=weg;vlak.onblur=weg;vlak.onfocus=()=>wijs(op)
@@ -617,7 +741,7 @@ function kolommen(id,reeks,delen,fmt,fmtAs){
   el.innerHTML=s+'</svg>'
   el.querySelectorAll('.hit').forEach(r=>{r.onpointerenter=()=>{const i=+r.dataset.i;tip(el,x(i)+bw/2,y(tot(reeks[i])),datum(reeks[i].dag),delen.map(([sl,kleur,naam])=>[kleur,naam,fmt(reeks[i][sl])]))};r.onpointerleave=tipWeg})
 }
-let herteken;addEventListener('resize',()=>{clearTimeout(herteken);herteken=setTimeout(()=>{if(!$('app').hidden&&overzicht){toonOverzicht();teken()}},120)})
+let herteken;addEventListener('resize',()=>{clearTimeout(herteken);herteken=setTimeout(()=>{if(!$('app').hidden&&overzicht){toonOverzicht();toonAdv();teken()}},120)})
 
 /* ---------- gebruik ---------- */
 function toonGebruik(){
@@ -626,7 +750,7 @@ function toonGebruik(){
   $('gb-zin').innerHTML=!gb.sinds?'Nog geen metingen. Dit vult zich vanaf de volgende app-versie.'
     :a&&b&&perDag(a)>0?`Betalende accounts kijken <b>${(perDag(b)/perDag(a)).toLocaleString('nl-NL',{maximumFractionDigits:1})}× zo lang</b> per dag als gratis accounts. Gemeten sinds ${datum(gb.sinds)}.`
     :`Hoe gratis en betalende accounts ClipTV gebruiken. Gemeten sinds ${datum(gb.sinds)}.`
-  $('nb-sub').textContent=`Accounts die de app openden in de laatste ${periode} dagen`
+  $('nb-sub').textContent=per.tot?`Accounts die de app openden, ${bereik(perVan(),per.tot)}`:`Accounts die de app openden in de laatste ${periode} dagen`
   $('nb-legenda').innerHTML=KIJK.map(([,n,k])=>`<span><i class="vak" style="background:${k}"></i>${n}</span>`).join('')
   const cel=(x,f)=>x?f(x):'<span style="color:var(--stil)">–</span>'
   const balk=x=>{const tot=x.live+x.film+x.serie+x.terug;return tot?`<div class="delen">${KIJK.filter(([s])=>x[s]>0).map(([s,n,k])=>`<i style="background:${k};width:${x[s]/tot*100}%" title="${n} ${Math.round(x[s]/tot*100)}%"></i>`).join('')}</div>`:'–'}
@@ -658,6 +782,9 @@ function geleden(d){
   const dg=Math.floor(m/1440);if(dg<2)return 'gisteren';if(dg<14)return dg+' dagen';if(dg<60)return Math.floor(dg/7)+' weken';return Math.floor(dg/30)+' maanden'
 }
 const isKans=k=>k.plan==='gratis'&&k.grens_dagen>=2
+const isGekocht=k=>k.gekocht??k.plan!=='gratis'
+const GROEP={'':['alle accounts',()=>true],betalend:['betalende klanten',k=>isGekocht(k)],gratis:['gratis accounts',k=>k.plan==='gratis'],gekregen:['accounts met een gekregen abonnement',k=>!!k.gegeven],kansen:['warme kansen',k=>isKans(k)],stil:['niet meer actieve accounts',k=>isStil(k)]}
+let getoond=[]
 const isStil=k=>!k.laatst_actief||Date.now()-new Date(k.laatst_actief)>14*864e5
 async function laadKlanten(){
   const zoek=$('zoek').value.trim()
@@ -673,11 +800,12 @@ function lijst(){
   $('kolommen').innerHTML=kol.map(([s,n,r])=>`<th class="${r||''}${sorteer===s?' aan':''}">${s==='toestellen'?`<button disabled>${n}</button>`:`<button data-s="${s}">${n}${sorteer===s?(omlaag?' ↓':' ↑'):''}</button>`}</th>`).join('')
   $('kolommen').querySelectorAll('button[data-s]').forEach(b=>b.onclick=()=>{if(sorteer===b.dataset.s)omlaag=!omlaag;else{sorteer=b.dataset.s;omlaag=!['email','plan'].includes(sorteer)};lijst()})
   const rang={gratis:0,premium:1,plus:2},w=k=>sorteer==='plan'?rang[k.plan]??0:['aangemaakt','laatst_actief'].includes(sorteer)?+new Date(k[sorteer]||0):sorteer==='email'?k.email:Number(k[sorteer]||0)
-  const rijen=klanten.filter(k=>!groep||(groep==='betalend'?k.plan!=='gratis':groep==='gratis'?k.plan==='gratis':groep==='kansen'?isKans(k):isStil(k)))
+  const rijen=getoond=klanten.filter(GROEP[groep][1])
     .sort((p,q)=>{const a=w(p),b=w(q);return (a<b?-1:a>b?1:0)*(omlaag?-1:1)})
   $('k-aantal').textContent=getal(rijen.length)+(rijen.length===1?' account':' accounts')+({kansen:' · gratis, en op 2 of meer dagen de gratis kijktijd op',stil:' · 14 dagen of langer niet gezien'}[groep]||'')
   $('k-leeg').hidden=rijen.length>0
-  const cel={email:k=>`<b>${esc(k.email)}</b>`,plan:k=>`<span class="label ${k.plan}">${PLAN[k.plan]||esc(k.plan)}</span>${isKans(k)?'<span class="label kans">Warme kans</span>':''}`,aangemaakt:k=>sinds(k.aangemaakt),laatst_actief:k=>geleden(k.laatst_actief),
+  $('mailknop').textContent=groep||$('zoek').value.trim()?`Mail deze ${getal(rijen.length)}`:'Mail alle accounts';$('mailknop').disabled=!rijen.length
+  const cel={email:k=>`<b>${esc(k.email)}</b>`,plan:k=>planLabels(k),aangemaakt:k=>sinds(k.aangemaakt),laatst_actief:k=>geleden(k.laatst_actief),
     kijk_sec:k=>k.kijk_sec?tijd(k.kijk_sec):'–',dagen_actief:k=>k.dagen_actief||'–',grens_dagen:k=>k.grens_dagen?k.grens_dagen+(k.grens_dagen===1?' dag':' dagen'):'–',betaald:k=>Number(k.betaald)?euro(k.betaald):'–',
     toestellen:k=>`<span class="toestel">${[...new Set(k.toestellen)].map(icoon).join('')||'–'}</span>`}
   $('tabel').innerHTML=rijen.map(k=>`<tr data-id="${k.id}">${kol.map(([s,,r])=>`<td class="${r?'r cijfer':''}">${cel[s](k)}</td>`).join('')}</tr>`).join('')
@@ -685,14 +813,13 @@ function lijst(){
 }
 $('zoek').oninput=()=>{clearTimeout(zoekTimer);zoekTimer=setTimeout(laadKlanten,300)}
 async function klant(k){
-  const sl='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
-  $('paneel').innerHTML=`<button class="sluit" id="sluit" aria-label="Sluiten">${sl}</button><h2>${esc(k.email)}</h2>
-  <p style="margin-top:10px"><span class="label ${k.plan}">${PLAN[k.plan]||esc(k.plan)}</span>${isKans(k)?'<span class="label kans">Warme kans</span>':''}</p>
+  openPaneel(`<h2>${esc(k.email)}</h2>
+  <p style="margin-top:10px">${planLabels(k)}</p>
+  <h3>Abonnement</h3><div class="lijst" id="p-abo"><p class="leeg">Laden…</p></div><div id="p-geef"></div>
   <h3>Gebruik, laatste 30 dagen</h3><div id="p-gebruik"><p class="leeg">Laden…</p></div>
   <h3>Betalingen</h3><div class="lijst" id="p-betalingen"><p class="leeg">Laden…</p></div>
   <h3>Gegevens</h3><div class="lijst">${rijen([['Klant sinds',sinds(k.aangemaakt)],['Laatst actief',geleden(k.laatst_actief)],['Inloggen met',INLOG[k.inlog]||esc(k.inlog)],['Afspeellijsten',k.playlists]],'')}</div>
-  <h3>Toestellen</h3><div class="lijst" id="p-toestellen"><p class="leeg">Laden…</p></div>`
-  $('venster').classList.add('aan');$('sluit').onclick=sluit
+  <h3>Toestellen</h3><div class="lijst" id="p-toestellen"><p class="leeg">Laden…</p></div>`)
   rpc('beheer_klant_toestellen',{klant:k.id}).then(t=>$('p-toestellen').innerHTML=rijen(t.map(a=>[esc(a.naam),geleden(a.laatst_gezien)]),'Geen toestellen'),()=>$('p-toestellen').innerHTML='<p class="leeg">Laden lukte niet</p>')
   try{const c=await rpc('beheer_klant_cijfers',{klant:k.id}),s=c.soorten||{},dg=c.dagen||[],tot=som(dg,d=>d.sec),ab=c.abonnement
     // 30 dagen als staafjes: blauw = dag waarop de gratis tijd opraakte
@@ -700,14 +827,162 @@ async function klant(k){
     const staafjes=Array.from({length:30},(_,i)=>{const d=perDag[new Date(Date.now()-(29-i)*864e5).toISOString().slice(0,10)];return d?`<i class="${d.grens?'op':''}" style="height:${Math.max(6,d.sec/max*100)}%" title="${tijd(d.sec)}"></i>`:'<i class="nul" style="height:2px"></i>'}).join('')
     $('p-gebruik').innerHTML=dg.length?`<div class="dagjes">${staafjes}</div><p class="sub" style="margin-bottom:8px">Kijktijd per dag${dg.some(d=>d.grens)?' · blauw = gratis tijd raakte op':''}</p>
       <div class="lijst">${rijen([['Dagen actief',getal(dg.length)+' van 30'],['Kijktijd',tijd(tot)],['Per actieve dag',tijd(tot/dg.length)]],'')}</div>${delen(KIJK.map(([x,n,kl])=>[n,s[x]||0,kl]))}`:'<p class="leeg">Nog geen metingen</p>'
-    $('p-betalingen').innerHTML=rijen([...(ab?.product?[[esc(WINKEL[ab.winkel]||ab.winkel||'Abonnement')+(ab.sandbox?' · proefaankoop':'')+(/CANCEL|BILLING/.test(ab.laatste||'')?' · opgezegd':''),ab.verloopt?'tot '+sinds(ab.verloopt):'–']]:[]),
-      ...(ab?.gegeven?[['Gekregen: '+(PLAN[ab.gegeven]||esc(ab.gegeven)),ab.gegeven_tot?'tot '+sinds(ab.gegeven_tot):'zonder einddatum']]:[]),
-      ...(c.betalingen||[]).map(b=>[sinds(b.op)+(b.soort==='terugbetaling'?' · terugbetaald':'')+(b.sandbox?' · proefaankoop':''),b.munt==='EUR'?euro(b.bedrag):esc(b.munt||'')+' '+Number(b.bedrag).toLocaleString('nl-NL',{minimumFractionDigits:2})])],'Nog geen betalingen')}
-  catch{$('p-gebruik').innerHTML=$('p-betalingen').innerHTML='<p class="leeg">Nog niet beschikbaar</p>'}
+    const loopt=ab?.gegeven&&(!ab.gegeven_tot||new Date(ab.gegeven_tot)>new Date())
+    $('p-abo').innerHTML=rijen([...(ab?.product?[['Gekocht via '+esc(WINKEL[ab.winkel]||ab.winkel||'de winkel')+(ab.sandbox?' · proefaankoop':'')+(/CANCEL|BILLING/.test(ab.laatste||'')?' · opgezegd':''),ab.verloopt?'tot '+sinds(ab.verloopt):'–']]:[]),
+      ...(loopt?[['Gekregen: '+(PLAN[ab.gegeven]||esc(ab.gegeven)),ab.gegeven_tot?'tot '+sinds(ab.gegeven_tot):'zonder einddatum']]:[])],'Gratis, geen abonnement')
+    geefKnoppen(k,loopt?ab:null)
+    $('p-betalingen').innerHTML=rijen([...(c.betalingen||[]).map(b=>[sinds(b.op)+(b.soort==='terugbetaling'?' · terugbetaald':'')+(b.sandbox?' · proefaankoop':''),b.munt==='EUR'?euro(b.bedrag):esc(b.munt||'')+' '+Number(b.bedrag).toLocaleString('nl-NL',{minimumFractionDigits:2})])],'Nog geen betalingen')}
+  catch{$('p-gebruik').innerHTML=$('p-betalingen').innerHTML=$('p-abo').innerHTML='<p class="leeg">Nog niet beschikbaar</p>'}
+}
+const planLabels=k=>`<span class="label ${k.plan}">${PLAN[k.plan]||esc(k.plan)}</span>${k.gegeven&&!isGekocht(k)?'<span class="label" style="margin-left:6px">Gekregen</span>':''}${isKans(k)?'<span class="label kans">Warme kans</span>':''}`
+const KRUIS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+function openPaneel(html){$('paneel').innerHTML=`<button class="sluit" id="sluit" aria-label="Sluiten">${KRUIS}</button>`+html;$('venster').classList.add('aan');$('sluit').onclick=sluit}
+let meldTimer
+function meld(t){const m=$('melding');m.textContent=t;m.classList.add('aan');clearTimeout(meldTimer);meldTimer=setTimeout(()=>m.classList.remove('aan'),4200)}
+/** rij knoppen waarvan er één aan staat; geeft een functie terug die de keuze leest */
+function keuzeRij(el,opties,start){
+  let nu=start;el.innerHTML=opties.map(([w,n],i)=>`<button type="button" data-i="${i}" class="${w===start?'aan':''}">${n}</button>`).join('')
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{nu=opties[+b.dataset.i][0];el.querySelectorAll('button').forEach(x=>x.classList.toggle('aan',x===b))})
+  return ()=>nu
+}
+
+/* ---------- abonnement geven ---------- */
+const totTekst=m=>m==null?'zonder einddatum':'tot '+sinds(new Date(new Date().setMonth(new Date().getMonth()+m)))
+/** formulier: abonnement + looptijd (+ e-mailadres als het niet vanuit een klant komt); klaar(resultaat, e-mail, plan, maanden) */
+function geefFormulier(el,email,plan,klaar){
+  el.innerHTML=`<form>${email?'':'<label for="g-mail">E-mailadres</label><input class="veld" id="g-mail" type="email" autocapitalize="off" autocomplete="off">'}
+    <label>Abonnement</label><div class="keuze vol" id="g-plan"></div><label>Looptijd</label><div class="keuze vol" id="g-tijd"></div>
+    <p class="fout" id="g-fout" hidden></p><button class="knop vol" id="g-ok">Geven</button></form>`
+  const kiesPlan=keuzeRij($('g-plan'),[['premium','Pro'],['plus','Familie']],plan||'premium'),kiesTijd=keuzeRij($('g-tijd'),LOOPTIJD,12)
+  el.querySelector('form').onsubmit=async e=>{e.preventDefault()
+    const adres=email||$('g-mail').value.trim()
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(adres))return toon('g-fout','Vul een geldig e-mailadres in.')
+    $('g-ok').disabled=true;toon('g-fout','')
+    try{const r=await rpc('beheer_geef_plan',{p_email:adres,p_plan:kiesPlan(),p_maanden:kiesTijd()})
+      if(!r?.ok){toon('g-fout',r?.melding||'Geven lukte niet.');$('g-ok').disabled=false;return}
+      klaar(r,adres,kiesPlan(),kiesTijd())}
+    catch(f){if(f.message==='uit')return naarInlog();toon('g-fout','Geven lukte niet. Probeer het opnieuw.');$('g-ok').disabled=false}}
+  if(email){const b=document.createElement('button');b.type='button';b.className='link';b.textContent='Annuleren';b.style.cssText='display:block;margin:12px auto 0';b.onclick=()=>klant(klanten.find(k=>k.email===email)||{email});el.querySelector('form').appendChild(b)}
+  else $('g-mail').oninput=()=>toon('g-fout','')
+  ;(email?el.querySelector('#g-plan button.aan'):$('g-mail')).focus()
+}
+async function ververs(id){await laadKlanten();laad();const k=klanten.find(x=>x.id===id);if(k&&$('venster').classList.contains('aan'))klant(k)}
+function geefKnoppen(k,gekregen){
+  const el=$('p-geef')
+  el.innerHTML=`<div class="knoppen"><button class="knop klein grijs" id="p-geven">${gekregen?'Wijzigen':'Abonnement geven'}</button>${gekregen?'<button class="knop klein grijs" id="p-weg">Weghalen</button>':''}</div>`
+  $('p-geven').onclick=()=>geefFormulier(el,k.email,gekregen?.gegeven,(r,_,plan,m)=>{meld(`${PLAN[plan]} gegeven aan ${k.email}, ${totTekst(m)}`);ververs(k.id)})
+  if(gekregen)$('p-weg').onclick=async()=>{const b=$('p-weg')
+    if(b.dataset.zeker!=='1'){b.dataset.zeker='1';b.textContent='Zeker weten? Haal weg';return}
+    b.disabled=true
+    try{await rpc('beheer_geef_plan',{p_email:k.email,p_plan:null,p_maanden:null});meld(`Gekregen abonnement weggehaald bij ${k.email}`);ververs(k.id)}catch(f){if(f.message==='uit')return naarInlog();b.disabled=false;b.textContent='Weghalen lukte niet'}}
+}
+/* vanaf het klantenscherm: aan elk adres, ook als er nog geen account is */
+$('geefknop').onclick=()=>{
+  openPaneel(`<h2>Abonnement geven</h2><div id="g-vorm"></div><div id="g-klaar"></div>`)
+  const vorm=()=>geefFormulier($('g-vorm'),null,null,(r,adres,plan,m)=>{
+    meld(r.stand==='klaargezet'?`Staat klaar voor ${adres}`:`${PLAN[plan]} gegeven aan ${adres}, ${totTekst(m)}`)
+    if(r.stand==='gegeven'){laadKlanten();laad()}
+    vorm();klaargezet()})
+  vorm();klaargezet()
+}
+async function klaargezet(){
+  const el=$('g-klaar');if(!el)return
+  let l=[];try{l=await rpc('beheer_toezeggingen')}catch(e){if(e.message==='uit')return naarInlog();return}
+  if(!$('g-klaar'))return
+  el.innerHTML=l.length?`<h3>Staat klaar tot het account er is</h3><div class="lijst">${l.map((t,i)=>`<div><span>${esc(t.email)}</span><b>${PLAN[t.plan]||esc(t.plan)}<small>${t.maanden==null?'altijd':t.maanden===12?'1 jaar':t.maanden+(t.maanden===1?' maand':' maanden')}</small></b><button class="tabelknop" data-i="${i}" style="grid-column:1/-1;margin:0;text-align:left">Intrekken</button></div>`).join('')}</div>`:''
+  el.querySelectorAll('button').forEach(b=>b.onclick=async()=>{b.disabled=true
+    try{await rpc('beheer_geef_plan',{p_email:l[+b.dataset.i].email,p_plan:null,p_maanden:null});meld('Ingetrokken')}catch(e){if(e.message==='uit')return naarInlog()}
+    klaargezet()})
+}
+
+/* ---------- groep mailen: de ontvangers gaan naar de Mailer, daar schrijf en verstuur je ---------- */
+const MAILER='http://localhost:5320'
+$('mailknop').onclick=()=>{
+  const adressen=[...new Set(getoond.map(k=>String(k.email||'').trim().toLowerCase()).filter(e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)))]
+  const aan=adressen.filter(e=>!e.endsWith('@privaterelay.appleid.com')),verborgen=adressen.length-aan.length,zoek=$('zoek').value.trim()
+  const naam=GROEP[groep][0]+(zoek?` met "${zoek}"`:'')
+  openPaneel(`<h2>Mail naar ${esc(naam)}</h2>
+    <div class="lijst" style="margin-top:16px">${rijen([['Ontvangers',getal(aan.length)],...(verborgen?[['Verborgen Apple-adres, doet niet mee',getal(verborgen)]]:[])],'')}</div>
+    <form><label>Taal van de mail</label><div class="keuze vol" id="m-taal"></div>
+    <p class="fout" id="m-fout" hidden></p><button class="knop vol" id="m-ok"${aan.length?'':' disabled'}>Zet klaar in de Mailer</button></form><div id="m-klaar"></div>`)
+  const taal=keuzeRij($('m-taal'),[['nl','Nederlands'],['en','Engels']],'nl')
+  $('paneel').querySelector('form').onsubmit=async e=>{e.preventDefault();$('m-ok').disabled=true;toon('m-fout','')
+    try{const r=await fetch(MAILER+'/api/mail',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({afzender:'cliptv',taal:taal(),aan,cc:[],onderwerp:'',tekst:'',groep:{naam:naam[0].toUpperCase()+naam.slice(1),aantal:aan.length,op:new Date().toISOString()}})})
+      const d=await r.json();if(!r.ok||!d.id)throw new Error(d.fout||'fout')
+      $('paneel').querySelector('form').hidden=true
+      $('m-klaar').innerHTML=`<p class="goed">Staat klaar. Schrijf de mail in de Mailer; versturen doe je daar.</p><div class="knoppen"><a class="knop klein" style="display:inline-grid;place-items:center;text-decoration:none;color:#fff" href="${MAILER}/?mail=${encodeURIComponent(d.id)}" target="_blank" rel="noopener">Open in de Mailer</a></div>`}
+    catch{toon('m-fout','De Mailer is op deze computer niet bereikbaar. Start hem en probeer het opnieuw.');$('m-ok').disabled=false
+      $('m-klaar').innerHTML='<div class="knoppen"><button class="knop klein grijs" id="m-kopie">Kopieer de adressen</button></div>'
+      $('m-kopie').onclick=async()=>{try{await navigator.clipboard.writeText(aan.join(', '));meld(`${getal(aan.length)} adressen gekopieerd`)}catch{}}}}
+}
+
+/* ---------- advertenties ---------- */
+let adv=null
+async function laadAdv(){try{adv=await rpc('beheer_advertenties')}catch(e){if(e.message==='uit')return naarInlog();adv=null};toonAdv()}
+const deel=(a,b,f=euro)=>a>0&&b>0?f(a/b):'–'
+function toonAdv(){
+  if(!overzicht)return
+  const c=cijfers,a=c?.advertenties,d=c?.downloads||{},g=c?.geld||{},u=Number(a?.uitgegeven||0),toen=Number(a?.uitgegeven_vorige||0),nieuw=overzicht.nieuw
+  const basis=d.gekoppeld?['download',d.periode,'downloads']:['nieuw account',nieuw,'nieuwe accounts']
+  $('ad-zin').innerHTML=!c?'Nog niet beschikbaar: database-stap 021 staat nog niet live.'
+    :u?`${perIn()} <b>${euro(u)}</b> uitgegeven`+(basis[1]?`. Dat is <b>${euro(u/basis[1])}</b> per ${basis[0]}`:'')+(g.nieuw_betalend?` en <b>${euro(u/g.nieuw_betalend)}</b> per nieuwe betalende klant`:'')+'.'
+    :adv?.length?`${perIn().replace(/^In /,'In de laatste ')} liep er geen advertentie.`:'Zet hier neer wat je aan advertenties uitgeeft. Dan zie je wat een download en een betalende klant je kosten.'
+  $('ad-nieuw').hidden=!c
+  $('ad-kern').innerHTML=[
+    ['Uitgegeven',c?euro(u):'–',c?(toen?`${euro(toen)} in ${ervoor()}`:u?`Niets in ${ervoor()}`:''):''],
+    ['Per '+basis[0],deel(u,basis[1]),u&&basis[1]?`over alle ${getal(basis[1])} ${basis[2]}`:''],
+    ['Per nieuwe betalende klant',deel(u,g.nieuw_betalend),u&&g.nieuw_betalend?`over alle ${getal(g.nieuw_betalend)} nieuwe ${g.nieuw_betalend===1?'klant':'klanten'}`:''],
+    ['Ontvangen per uitgegeven euro',deel(Number(g.ontvangen),u),u?`${euro(g.ontvangen)} ontvangen`:''],
+  ].map(([n,w,k])=>`<div class="tegel"><span>${n}</span><b class="cijfer">${w}</b><svg></svg><small>${k}</small></div>`).join('')
+
+  /* per advertentie: tijdens de looptijd naast de even lange tijd vlak ervoor */
+  const l=adv||[],nu=iso(new Date()),dl=d.gekoppeld,wat=dl?'downloads':'accounts'
+  $('ad-sub').textContent=l.length?'De pijl vergelijkt met de even lange tijd vlak voor de advertentie':''
+  $('ad-kolommen').innerHTML=l.length?[['Advertentie'],['Looptijd'],['Uitgegeven','r'],[dl?'Downloads':'Nieuwe accounts','r'],[dl?'Per extra download':'Per extra account','r'],['Nieuwe betalende klanten','r']].map(([n,k])=>`<th class="${k||''}"><button disabled>${n}</button></th>`).join(''):''
+  const pijl=(n,toen)=>{const v=n-toen;return !v||x_gepland?'':`<small class="${v>0?'op':'neer'}" title="${getal(toen)} in de even lange tijd ervoor">${v>0?'▲':'▼'} ${toen?Math.round(Math.abs(v)/toen*100)+'%':getal(Math.abs(v))}</small>`}
+  let x_gepland=false
+  $('ad-tabel').innerHTML=l.map((x,i)=>{x_gepland=x.van>nu
+    const stand=x_gepland?'<span class="label" style="margin-left:8px">Gepland</span>':x.tot>=nu?'<span class="label loopt" style="margin-left:8px">Loopt</span>':'',n=Number(x[wat]),extra=n-Number(x[wat+'_ervoor']),uitg=Number(x.uitgegeven)
+    return `<tr data-i="${i}"><td><b>${esc(x.naam||KANAAL[x.kanaal]||x.kanaal)}</b>${x.naam?`<small>${esc(KANAAL[x.kanaal]||x.kanaal)}</small>`:''}</td><td>${bereik(x.van,x.tot)}${stand}</td>
+      <td class="r cijfer">${euro(uitg)}${uitg<Number(x.bedrag)?`<small>van ${euro(x.bedrag)}</small>`:''}</td>
+      <td class="r cijfer">${x_gepland?'–':getal(n)+pijl(n,Number(x[wat+'_ervoor']))}</td><td class="r cijfer">${deel(uitg,extra)}</td>
+      <td class="r cijfer">${x_gepland?'–':getal(x.betalend)+pijl(Number(x.betalend),Number(x.betalend_ervoor))}</td></tr>`}).join('')
+  document.querySelectorAll('#ad-tabel tr').forEach(r=>r.onclick=()=>advFormulier(l[+r.dataset.i]))
+  const leeg=$('ad-leeg');leeg.hidden=l.length>0
+  leeg.innerHTML=!c||adv===null?'<p>Nog niet beschikbaar</p>':'<b>Nog geen advertenties</b><p>Voeg toe wat je bij Apple, Google of Meta uitgeeft, met de dagen waarop de advertentie liep.</p><button class="knop klein" id="ad-eerste">Advertentie toevoegen</button>'
+  if($('ad-eerste'))$('ad-eerste').onclick=()=>advFormulier()
+}
+$('ad-nieuw').onclick=()=>advFormulier()
+function advFormulier(x){
+  const nu=iso(new Date())
+  openPaneel(`<h2>${x?'Advertentie wijzigen':'Advertentie toevoegen'}</h2><form>
+    <label>Kanaal</label><div class="keuze vol" id="a-kanaal"></div>
+    <label for="a-naam">Naam</label><input class="veld" id="a-naam" maxlength="80" value="${esc(x?.naam||'')}" placeholder="Bijvoorbeeld: zoekwoorden Nederland">
+    <div class="twee"><div><label for="a-van">Eerste dag</label><input class="veld" type="date" id="a-van" value="${x?.van||nu}"></div><div><label for="a-tot">Laatste dag</label><input class="veld" type="date" id="a-tot" value="${x?.tot||erbij(nu,6)}"></div></div>
+    <label for="a-bedrag">Uitgegeven over de hele looptijd</label><div class="voor"><span>€</span><input class="veld" id="a-bedrag" inputmode="decimal" value="${x?Number(x.bedrag).toLocaleString('nl-NL',{minimumFractionDigits:Number(x.bedrag)%1?2:0,maximumFractionDigits:2,useGrouping:false}):''}"></div>
+    <p class="fout" id="a-fout" hidden></p><button class="knop vol" id="a-ok">Bewaren</button>${x?'<button type="button" class="knop gevaar" id="a-weg">Verwijderen</button>':''}</form>`)
+  const kanaal=keuzeRij($('a-kanaal'),Object.entries(KANAAL),x?.kanaal||'apple')
+  $('paneel').querySelector('form').oninput=()=>toon('a-fout','')
+  const klaar=t=>{sluit();meld(t);laadAdv();laad()}
+  $('paneel').querySelector('form').onsubmit=async e=>{e.preventDefault()
+    const bedrag=Number($('a-bedrag').value.replace(/[€\s]/g,'').replace(/\.(?=\d{3}\b)/g,'').replace(',','.'))
+    if(!$('a-van').value||!$('a-tot').value)return toon('a-fout','Vul de eerste en laatste dag in.')
+    if($('a-tot').value<$('a-van').value)return toon('a-fout','De laatste dag ligt voor de eerste dag.')
+    if($('a-bedrag').value.trim()===''||!isFinite(bedrag)||bedrag<0)return toon('a-fout','Vul het uitgegeven bedrag in.')
+    $('a-ok').disabled=true;toon('a-fout','')
+    try{const r=await rpc('beheer_advertentie_bewaar',{p_id:x?.id||null,p_kanaal:kanaal(),p_naam:$('a-naam').value,p_van:$('a-van').value,p_tot:$('a-tot').value,p_bedrag:bedrag})
+      if(!r?.ok){toon('a-fout',r?.melding||'Bewaren lukte niet.');$('a-ok').disabled=false;return}
+      klaar(x?'Advertentie bijgewerkt':'Advertentie toegevoegd')}
+    catch(f){if(f.message==='uit')return naarInlog();toon('a-fout','Bewaren lukte niet. Probeer het opnieuw.');$('a-ok').disabled=false}}
+  if(x)$('a-weg').onclick=async()=>{const b=$('a-weg')
+    if(b.dataset.zeker!=='1'){b.dataset.zeker='1';b.textContent='Zeker weten? Verwijder';return}
+    b.disabled=true
+    try{await rpc('beheer_advertentie_weg',{p_id:x.id});klaar('Advertentie verwijderd')}catch(f){if(f.message==='uit')return naarInlog();b.disabled=false}}
+  $('a-naam').focus()
 }
 function sluit(){$('venster').classList.remove('aan')}
 $('venster').onclick=e=>{if(e.target===$('venster'))sluit()}
-addEventListener('keydown',e=>{if(e.key==='Escape')sluit()})
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.querySelector('.eigen'))sluitEigen();else sluit()}})
 
 sessie?start():naarInlog()
 </script>
