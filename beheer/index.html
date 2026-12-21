@@ -3,6 +3,11 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Beheer · ClipTV</title>
 <link rel="icon" type="image/png" href="../img/cliptv-icoon-64.png">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="manifest" href="app.webmanifest">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Beheer">
+<link rel="apple-touch-icon" href="icoon-180.png">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--rood:#E30613;--blauw:#338ced;--zwart:#0A0A0B;--vlak:#141416;--vlak2:#1C1C1F;--lijn:rgba(255,255,255,.07);--raster:#26262A;--inkt:#F2F2F5;--zacht:rgba(235,235,245,.62);--stil:rgba(235,235,245,.4);--op:#53c556;--neer:#eb6263;
@@ -15,7 +20,7 @@ button,input,select{font:inherit;color:inherit}
 .cijfer{font-variant-numeric:tabular-nums}
 
 /* inloggen */
-#inlog{min-height:100vh;display:grid;place-items:center;padding:16px;background:radial-gradient(900px 500px at 80% 110%,rgba(227,6,19,.22),transparent 60%),var(--zwart)}
+#inlog{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:calc(16px + env(safe-area-inset-top)) 16px 16px;background:radial-gradient(900px 500px at 80% 110%,rgba(227,6,19,.22),transparent 60%),var(--zwart)}
 .inlogkaart{width:100%;max-width:380px;background:var(--vlak);border:1px solid var(--lijn);border-radius:22px;padding:34px 28px}
 .inlogkaart img{height:32px;display:block;margin-bottom:28px}
 .inlogkaart h1{font-size:22px;font-weight:800;margin-bottom:6px}
@@ -203,17 +208,35 @@ input[type=date]{color-scheme:dark}
 .label.loopt{background:rgba(83,197,86,.15);color:#7fd982}
 .leegvak{padding:38px 20px;text-align:center}.leegvak b{display:block;font-size:16px;margin-bottom:6px}.leegvak p{color:var(--zacht);max-width:46ch;margin:0 auto 18px}
 
+/* recensies */
+.recensie{background:var(--vlak);border:1px solid var(--lijn);border-radius:18px;padding:18px 20px;margin-bottom:10px}
+.recensie header{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.recensie header span{font-size:12.5px;color:var(--stil)}
+.recensie>b{display:block;margin-bottom:4px;font-size:15px}
+.recensie p{color:var(--zacht);white-space:pre-line;max-width:84ch;overflow-wrap:anywhere}
+.recensie .antwoord{margin-top:14px;padding-left:14px;border-left:2px solid var(--raster)}
+.recensie .antwoord small{display:block;color:var(--stil);font-size:12px;margin-bottom:2px}
+.recensie a{display:inline-block;margin-top:12px;color:var(--inkt);font-weight:600;font-size:13px}
+.sterren{letter-spacing:2px;font-size:16px;color:#fff;white-space:nowrap}.sterren i{font-style:normal;color:#3d3d44}
+/* op het beginscherm zetten (alleen telefoon, alleen in de browser) */
+#zetop{display:none;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;margin-top:14px}
+#zetop p{color:var(--zacht);font-size:13.5px}#zetop p b{color:var(--inkt)}
+#zetop .sluit{float:none;grid-row:1/3;grid-column:2}
+#zetop .knop{grid-column:1;justify-self:start;margin-top:8px}
+
 @media (max-width:1180px){.kern{grid-template-columns:repeat(2,minmax(0,1fr))}.r-2-1,.r-3{grid-template-columns:1fr}}
 @media (max-width:760px){
   #app{grid-template-columns:1fr}
   aside{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;flex-direction:row;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(10,10,11,.94);backdrop-filter:blur(12px);border-right:0;border-top:1px solid var(--lijn);z-index:4}
   aside>img,.wie,nav button em{display:none}
   nav{display:flex;width:100%}nav button{flex-direction:column;gap:4px;font-size:11px;padding:8px 4px;justify-content:center}
-  main{padding:20px 16px 110px}
+  main{padding:calc(20px + env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom))}
+  nav button{min-width:0}nav button svg{width:21px;height:21px}
+  #zetop.aan{display:grid}
   .kop h1{font-size:24px}.r-2{grid-template-columns:1fr}
   .tegel{padding:16px 14px 12px}.tegel b{font-size:22px;white-space:nowrap}.tegel svg{display:none}
   .filters .keuze{max-width:100%;overflow-x:auto;scrollbar-width:none}
-  .kop .rechts{width:100%}
+  .kop .rechts{width:100%}.kop .rechts .pvak{order:1}.kop .rechts .stand{order:2;flex:1}.kop .rechts .rond{order:3}
   .naast td small+small{display:none!important}
   .naast th:first-child{width:auto}.naast td b{font-size:16px}.naast td small{display:block;margin:0}
   .grafiek{height:210px}
@@ -253,6 +276,7 @@ input[type=date]{color-scheme:dark}
       <button class="aan" data-s="overzicht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Overzicht</button>
       <button data-s="gebruik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Gebruik</button>
       <button data-s="advertenties"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5v3a1 1 0 0 0 1 1h2.5l5.5 4v-13l-5.5 4H4a1 1 0 0 0-1 1zM15.5 9a4.2 4.2 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>Advertenties</button>
+      <button data-s="recensies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>Recensies</button>
       <button data-s="klanten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg>Klanten<em id="n-kansen" hidden></em></button>
     </nav>
     <div class="wie"><i id="letter">C</i><div><b id="ik"></b><button id="uit">Uitloggen</button></div></div>
@@ -293,6 +317,7 @@ input[type=date]{color-scheme:dark}
         <div class="blok"><h2>Downloads per land</h2><p class="sub" id="land-sub"></p><div class="lijst" id="landen" style="margin-top:10px"></div></div>
         <div class="blok"><h2>Geld</h2><p class="sub" id="geld-sub"></p><div class="lijst" id="geld" style="margin-top:10px"></div></div>
       </div>
+      <div class="blok" id="zetop"><p id="zetop-tekst"></p><button class="sluit" id="zetop-sluit" aria-label="Sluiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     </section>
 
     <section class="scherm" id="gebruik">
@@ -333,6 +358,17 @@ input[type=date]{color-scheme:dark}
         <table class="klanten"><thead><tr id="ad-kolommen"></tr></thead><tbody id="ad-tabel"></tbody></table>
         <div class="leegvak" id="ad-leeg" hidden></div>
       </div>
+    </section>
+
+    <section class="scherm" id="recensies">
+      <div class="kop"><div><h1>Recensies</h1><p id="rc-zin"></p></div><div class="rechts"><div class="pvak"></div></div></div>
+      <div class="kern" id="rc-kern"></div>
+      <div class="rij r-2">
+        <div class="blok"><h2>Verdeling</h2><p class="sub" id="rc-vd-sub"></p><div class="lijst" id="rc-verdeling" style="margin-top:10px"></div></div>
+        <div class="blok"><h2>Sterren per land</h2><p class="sub">App Store, ook sterren zonder tekst</p><div class="lijst" id="rc-landen" style="margin-top:10px"></div></div>
+      </div>
+      <div class="filters"><div class="keuze" id="rc-filter"><button data-f="">Alle</button><button data-f="laag">1 of 2 sterren</button><button data-f="open">Zonder antwoord</button></div></div>
+      <div id="rc-lijst"></div>
     </section>
 
     <section class="scherm" id="klanten">
@@ -413,7 +449,7 @@ function delen(stukken){
 /* ---------- sessie ---------- */
 let sessie=null
 try{sessie=JSON.parse(localStorage.getItem(OPSLAG)||'null')}catch{}
-function bewaar(s){sessie=s;try{s?localStorage.setItem(OPSLAG,JSON.stringify(s)):localStorage.removeItem(OPSLAG)}catch{}}
+function bewaar(s){sessie=s;try{if(s)localStorage.setItem(OPSLAG,JSON.stringify(s));else{localStorage.removeItem(OPSLAG);localStorage.removeItem(OPSLAG+'.stand')}}catch{}}
 async function auth(pad,body){
   const r=await fetch(SB+'/auth/v1/'+pad,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)})
   const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.msg||d.error_description||'fout'),{status:r.status});return d
@@ -422,7 +458,7 @@ function metVerloop(d){return{...d,verloopt:Date.now()+(d.expires_in||3600)*1000
 async function token(){
   if(!sessie)return null
   if(Date.now()>sessie.verloopt-60000){
-    try{bewaar(metVerloop(await auth('token?grant_type=refresh_token',{refresh_token:sessie.refresh_token})))}catch{bewaar(null);return null}
+    try{bewaar(metVerloop(await auth('token?grant_type=refresh_token',{refresh_token:sessie.refresh_token})))}catch(e){if(e instanceof TypeError)throw e;bewaar(null);return null}   // geen verbinding is geen reden om uit te loggen
   }
   return sessie.access_token
 }
@@ -435,7 +471,15 @@ async function rpc(naam,args={}){
 
 /* ---------- inloggen ---------- */
 function toon(id,t){$(id).textContent=t;$(id).hidden=!t}
-function naarInlog(){$('app').hidden=true;$('inlog').hidden=false;$('stap1').hidden=false;$('stap2').hidden=true;$('mail').focus()}
+const WACHT=OPSLAG+'.wacht'
+function naarInlog(){
+  overzicht=cijfers=null;$('app').hidden=true;$('inlog').hidden=false
+  // als app op de telefoon: je gaat naar je mail voor de code en komt terug; dan staat het codeveld er nog
+  let w;try{w=JSON.parse(localStorage.getItem(WACHT)||'null')}catch{}
+  if(w?.mail&&Date.now()-w.op<15*60e3){$('mail').value=w.mail;naarCode()}
+  else{$('stap1').hidden=false;$('stap2').hidden=true;$('mail').focus()}
+}
+function naarCode(){$('naar').textContent='Als dit adres toegang heeft, staat de code in je mail.';$('stap1').hidden=true;$('stap2').hidden=false;$('code').value='';$('code').focus()}
 $('stuur').onclick=async()=>{
   const mail=$('mail').value.trim()
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))return toon('fout1','Vul een geldig e-mailadres in.')
@@ -443,15 +487,15 @@ $('stuur').onclick=async()=>{
   try{await auth('otp',{email:mail,create_user:false})}
   catch(e){if(/rate|seconds/i.test(e.message)){toon('fout1','Even wachten, je kunt zo opnieuw een code vragen.');$('stuur').disabled=false;return}}
   // ook bij een onbekend adres naar stap 2: de pagina verraadt niet welke adressen een account hebben
-  $('naar').textContent='Als dit adres toegang heeft, staat de code in je mail.';$('stap1').hidden=true;$('stap2').hidden=false;$('code').value='';$('code').focus()
-  $('stuur').disabled=false
+  try{localStorage.setItem(WACHT,JSON.stringify({mail,op:Date.now()}))}catch{}
+  naarCode();$('stuur').disabled=false
 }
 $('mail').onkeydown=e=>{if(e.key==='Enter')$('stuur').click()}
-$('terug').onclick=()=>{$('stap2').hidden=true;$('stap1').hidden=false;toon('fout2','')}
+$('terug').onclick=()=>{try{localStorage.removeItem(WACHT)}catch{};$('stap2').hidden=true;$('stap1').hidden=false;toon('fout2','')}
 $('ga').onclick=async()=>{
   const c=$('code').value.replace(/\D/g,'');if(c.length<6)return
   $('ga').disabled=true;toon('fout2','')
-  try{bewaar(metVerloop(await auth('verify',{type:'email',email:$('mail').value.trim(),token:c})));await start()}
+  try{bewaar(metVerloop(await auth('verify',{type:'email',email:$('mail').value.trim(),token:c})));try{localStorage.removeItem(WACHT)}catch{};await start()}
   catch{toon('fout2','Die code klopt niet of is verlopen.')}
   $('ga').disabled=false
 }
@@ -460,8 +504,9 @@ $('code').onkeydown=e=>{if(e.key==='Enter')$('ga').click()}
 $('uit').onclick=async()=>{const t=sessie?.access_token;bewaar(null);if(t)fetch(SB+'/auth/v1/logout',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+t}}).catch(()=>{});naarInlog()}
 
 async function start(){
-  let ok=false
-  try{ok=await rpc('is_beheerder')}catch{}
+  let ok=false,zonderNet=false
+  try{ok=await rpc('is_beheerder')}catch(e){zonderNet=e instanceof TypeError&&!!sessie&&!!localStorage.getItem(OPSLAG+'.stand')}
+  if(zonderNet)ok=true
   if(ok!==true){
     if(sessie){const t=sessie.access_token;bewaar(null);fetch(SB+'/auth/v1/logout',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+t}}).catch(()=>{})
       naarInlog();toon('fout1','Dit account heeft geen toegang tot beheer.')}
@@ -471,7 +516,7 @@ async function start(){
   const mail=sessie.user?.email||''
   $('ik').textContent=mail;$('letter').textContent=(mail[0]||'C').toUpperCase()
   $('inlog').hidden=true;$('app').hidden=false
-  tekenPeriode();laad();laadKlanten();laadAdv();haalWinkel()
+  tekenPeriode();toonBewaard();laad();laadKlanten();laadAdv();laadRecensies();haalWinkel();zetOp()
 }
 
 /* ---------- navigatie ---------- */
@@ -525,28 +570,46 @@ function openEigen(vak){
   $('e-van').focus()
 }
 addEventListener('click',sluitEigen)
-$('ververs').onclick=()=>{laad();laadKlanten();laadAdv();haalWinkel()}
+const allesOpnieuw=()=>{laad();laadKlanten();laadAdv();laadRecensies();haalWinkel()}
+$('ververs').onclick=allesOpnieuw
+/* als app: bij terugkomen na een tijdje vanzelf verversen */
+let geladenOp=0
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('app').hidden&&Date.now()-geladenOp>5*60e3)allesOpnieuw()})
+/* de laatste stand blijft op het toestel staan, zodat de app meteen cijfers toont en ook zonder verbinding opent */
+const STAND=OPSLAG+'.stand'
+const uur=t=>new Date(t).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})
+const standTekst=t=>new Date(t).toDateString()===new Date().toDateString()?uur(t):new Date(t).toLocaleDateString('nl-NL',{day:'numeric',month:'short'})+' '+uur(t)
+function toonBewaard(){
+  let b;try{b=JSON.parse(localStorage.getItem(STAND)||'null')}catch{}
+  if(!b?.overzicht||overzicht)return
+  per=b.per||per;periode=per.dagen;overzicht=b.overzicht;cijfers=b.cijfers;kanEigen=!!cijfers;geladenOp=0
+  tekenPeriode();$('stand').textContent='Stand van '+standTekst(b.op);toonOverzicht();toonGebruik();toonAdv();toonRecensies();teken()
+}
 /* downloads bij de winkels ophalen (hooguit eens per half uur; de server houdt dat bij) en daarna de cijfers verversen */
 async function haalWinkel(){
   try{const t=await token();if(!t)return
     const r=await fetch(SB+'/functions/v1/winkelcijfers',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:'{}'})
-    const d=await r.json().catch(()=>null);if(d?.opgehaald)laad()}catch{}
+    const d=await r.json().catch(()=>null);if(d?.opgehaald||d?.recensies?.bijgewerkt){laad();laadRecensies()}}catch{}
 }
 async function laad(){
   $('main').classList.add('laadt') // vorige stand blijft staan tot de nieuwe er is
   let o,c=null
-  try{c=await rpc('beheer_cijfers',{dagen:per.dagen,p_tot:per.tot})}catch(e){if(e.message==='uit')return naarInlog()}
+  const geenNet=e=>{if(!(e instanceof TypeError))return false   // geen verbinding: de bewaarde stand blijft staan
+    $('main').classList.remove('laadt');let b;try{b=JSON.parse(localStorage.getItem(STAND)||'null')}catch{}
+    $('stand').textContent='Geen verbinding'+(b?.op&&overzicht?' · stand van '+standTekst(b.op):'');return true}
+  try{c=await rpc('beheer_cijfers',{dagen:per.dagen,p_tot:per.tot})}catch(e){if(e.message==='uit')return naarInlog();if(geenNet(e))return}
   if(c){ // alles komt uit één bron, zodat een eigen periode overal hetzelfde betekent
     const [nu,toen]=helften(c.accounts_per_dag)
     o={accounts:c.accounts,nieuw:som(nu),nieuw_vorige:som(toen),plannen:c.plannen,per_dag:nu}
   }else{ // database-stap 021 staat nog niet live: alleen de accounts, zonder eigen periode
     if(per.tot){per={dagen:30,tot:null};periode=30}
-    try{o=await rpc('beheer_overzicht',{dagen:per.dagen})}catch(e){$('main').classList.remove('laadt');if(e.message==='uit')naarInlog();return}
+    try{o=await rpc('beheer_overzicht',{dagen:per.dagen})}catch(e){$('main').classList.remove('laadt');if(e.message==='uit')naarInlog();else geenNet(e);return}
   }
-  overzicht=o;cijfers=c;$('main').classList.remove('laadt')
+  overzicht=o;cijfers=c;$('main').classList.remove('laadt');geladenOp=Date.now()
+  try{localStorage.setItem(STAND,JSON.stringify({per,overzicht:o,cijfers:c,op:geladenOp}))}catch{}
   if(kanEigen!==!!c){kanEigen=!!c;tekenPeriode()}
   $('stand').textContent='Bijgewerkt '+new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})
-  toonOverzicht();toonGebruik();toonAdv();teken()
+  toonOverzicht();toonGebruik();toonAdv();toonRecensies();teken()
 }
 /** reeks over twee periodes → [deze periode, periode ervoor] */
 const helften=l=>l&&l.length>=2*periode?[l.slice(-periode),l.slice(-2*periode,-periode)]:[l||[],[]]
@@ -588,7 +651,10 @@ function toonOverzicht(){
   if(c&&g.terugbetaald)pt.push([`${getal(g.terugbetaald)} ${g.terugbetaald===1?'terugbetaling':'terugbetalingen'}`,perKop()+'.'])
   const zonder=nieuw-(c?tr.playlist:o.nieuw_met_playlist)
   if(nieuw>=5&&zonder/nieuw>=.3)pt.push([`${pct(zonder,nieuw)} van de nieuwe accounts heeft nog geen afspeellijst`,`${getal(zonder)} van ${getal(nieuw)} kwam niet verder dan inloggen.`])
+  const rc=c?.recensies
+  if(rc?.laag_open)pt.push([`${getal(rc.laag_open)} ${rc.laag_open===1?'recensie':'recensies'} met 1 of 2 sterren zonder antwoord`,'Je antwoord komt er openbaar onder te staan.','Bekijk',()=>{rcFilter='open';naar('recensies');toonRecensies()}])
   if(d.fout)pt.push(['Downloads ophalen bij de winkel lukte niet',String(d.fout).slice(0,140)])
+  if(rc?.fout)pt.push(['Recensies ophalen bij de winkel lukte niet',String(rc.fout).slice(0,140)])
   const rustig=[]
   if(!c)rustig.push(['Downloads, geld en gebruik staan nog uit','Database-stap 021 is nog niet live.'])
   else{if(!d.gekoppeld)rustig.push(['Downloads zijn nog niet gekoppeld','Het leveranciersnummer van Apple ontbreekt.'])
@@ -916,9 +982,60 @@ $('mailknop').onclick=()=>{
       $('m-kopie').onclick=async()=>{try{await navigator.clipboard.writeText(aan.join(', '));meld(`${getal(aan.length)} adressen gekopieerd`)}catch{}}}}
 }
 
+/* ---------- recensies ---------- */
+let recs=null,rcFilter=''
+async function laadRecensies(){try{recs=await rpc('beheer_recensies',{aantal:300})}catch(e){if(e.message==='uit')return naarInlog();if(e instanceof TypeError)return;recs=null};toonRecensies()}
+const sterren=n=>`<span class="sterren" role="img" aria-label="${n} van 5 sterren">${'★'.repeat(n)}<i>${'★'.repeat(5-n)}</i></span>`
+const komma=n=>Number(n).toLocaleString('nl-NL',{minimumFractionDigits:1,maximumFractionDigits:1})
+const BEANTWOORD={APP_STORE:['https://appstoreconnect.apple.com/apps/6841397318','Beantwoord in App Store Connect'],PLAY_STORE:['https://play.google.com/console','Beantwoord in de Play Console']}
+function toonRecensies(){
+  if(!overzicht)return
+  const r=cijfers?.recensies,n=Number(r?.aantal||0),g=Number(r?.geschreven||0),nieuw=Number(r?.nieuw||0)
+  const nieuwZin=`${perIn()} <b>${getal(nieuw)}</b> nieuwe ${nieuw===1?'recensie':'recensies'}.`
+  $('rc-zin').innerHTML=!r?'Nog niet beschikbaar: database-stap 021 staat nog niet live.'
+    :n?`<b>${komma(r.gemiddeld)}</b> sterren uit <b>${getal(n)}</b> ${n===1?'beoordeling':'beoordelingen'} in de App Store. `+nieuwZin
+    :g?`<b>${getal(g)}</b> geschreven ${g===1?'recensie':'recensies'}, gemiddeld <b>${komma(r.geschreven_gemiddeld)}</b> sterren. `+nieuwZin
+    :r.gekoppeld?'Nog geen beoordelingen in de App Store of Google Play. De eerste staat hier zodra hij binnen is.':'Beoordelingen komen binnen zodra de winkelkoppeling live staat.'
+  $('rc-kern').innerHTML=[
+    ['Sterren in de App Store',n?komma(r.gemiddeld):'–',n?`${getal(n)} ${n===1?'beoordeling':'beoordelingen'}, ook zonder tekst`:''],
+    ['Geschreven recensies',r?getal(g):'–',g?`gemiddeld ${komma(r.geschreven_gemiddeld)} sterren`:''],
+    ['Nieuwe recensies',r?getal(nieuw):'–',r?verschil(nieuw,r.nieuw_vorige):''],
+    ['Lage recensies zonder antwoord',r?getal(r.laag_open):'–',r?'1 of 2 sterren':''],
+  ].map(([naam,w,k])=>`<div class="tegel"><span>${naam}</span><b class="cijfer">${w}</b><svg></svg><small>${k}</small></div>`).join('')
+  const vd=r?.verdeling||{}
+  $('rc-vd-sub').textContent=g?`${getal(g)} geschreven ${g===1?'recensie':'recensies'}, App Store en Google Play`:'Geschreven recensies, App Store en Google Play'
+  $('rc-verdeling').innerHTML=g?staven([5,4,3,2,1].map(s=>[s===1?'1 ster':s+' sterren',vd[s]||0,getal(vd[s]||0),pct(vd[s]||0,g)]),''):'<p class="leeg">Nog geen recensies</p>'
+  $('rc-landen').innerHTML=staven((r?.per_land||[]).map(l=>[esc(landNaam(l.land)),l.aantal,komma(l.gemiddeld)+' ★',getal(l.aantal)]),'Nog geen sterren')
+  /* lijst */
+  document.querySelectorAll('#rc-filter button').forEach(b=>b.classList.toggle('aan',b.dataset.f===rcFilter))
+  const l=(recs||[]).filter(x=>rcFilter==='laag'?x.sterren<=2:rcFilter==='open'?!x.antwoord:true)
+  $('rc-filter').parentNode.hidden=!(recs||[]).length
+  $('rc-lijst').innerHTML=l.map(x=>`<article class="recensie"><header>${sterren(x.sterren)}<span>${[esc(landNaam(x.land)||''),WINKEL[x.winkel]||esc(x.winkel),x.versie?'versie '+esc(x.versie):'',sinds(x.op),esc(x.naam)].filter(Boolean).join(' · ')}</span></header>
+    ${x.titel?`<b>${esc(x.titel)}</b>`:''}<p>${esc(x.tekst)}</p>
+    ${x.antwoord?`<div class="antwoord"><small>Jouw antwoord${x.antwoord_op?' · '+sinds(x.antwoord_op):''}</small><p>${esc(x.antwoord)}</p></div>`:x.sterren<=3&&BEANTWOORD[x.winkel]?`<a href="${BEANTWOORD[x.winkel][0]}" target="_blank" rel="noopener">${BEANTWOORD[x.winkel][1]}</a>`:''}</article>`).join('')
+    ||((recs||[]).length?'<p class="leegtekst">Geen recensies in deze keuze</p>':'')
+}
+document.querySelectorAll('#rc-filter button').forEach(b=>b.onclick=()=>{rcFilter=b.dataset.f;toonRecensies()})
+
+/* ---------- als app op het beginscherm ---------- */
+let installeer=null
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installeer=e;zetOp()})
+function zetOp(){
+  const el=$('zetop'),alApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true
+  let weg=false;try{weg=localStorage.getItem(OPSLAG+'.zetop')==='nee'}catch{}
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+  if(alApp||weg||(!ios&&!installeer)){el.classList.remove('aan');return}
+  $('zetop-tekst').innerHTML=ios?'<b>Beheer als app op je telefoon.</b> Tik in Safari op het deel-icoon en kies "Zet op beginscherm".':'<b>Beheer als app op je telefoon.</b>'
+  el.querySelector('.knop')?.remove()
+  if(installeer){const b=document.createElement('button');b.className='knop klein';b.textContent='Installeer';b.onclick=async()=>{installeer.prompt();await installeer.userChoice.catch(()=>{});installeer=null;zetOp()};el.appendChild(b)}
+  el.classList.add('aan')
+}
+$('zetop-sluit').onclick=()=>{try{localStorage.setItem(OPSLAG+'.zetop','nee')}catch{};$('zetop').classList.remove('aan')}
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})
+
 /* ---------- advertenties ---------- */
 let adv=null
-async function laadAdv(){try{adv=await rpc('beheer_advertenties')}catch(e){if(e.message==='uit')return naarInlog();adv=null};toonAdv()}
+async function laadAdv(){try{adv=await rpc('beheer_advertenties')}catch(e){if(e.message==='uit')return naarInlog();if(e instanceof TypeError)return;adv=null};toonAdv()}
 const deel=(a,b,f=euro)=>a>0&&b>0?f(a/b):'–'
 function toonAdv(){
   if(!overzicht)return
