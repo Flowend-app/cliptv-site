@@ -1049,14 +1049,15 @@ $('mailknop').onclick=()=>{
   const naam=GROEP[groep][0]+(zoek?` met "${zoek}"`:'')
   openPaneel(`<h2>Mail naar ${esc(naam)}</h2>
     <div class="lijst" style="margin-top:16px">${rijen([['Ontvangers',getal(aan.length)],...(verborgen?[['Verborgen Apple-adres, doet niet mee',getal(verborgen)]]:[])],'')}</div>
-    <form><label>Taal van de mail</label><div class="keuze vol" id="m-taal"></div>
+    <form>${groep==='kansen'?`<p>De vaste mail "Je gratis kijktijd is op" wordt klaargezet. Iedereen krijgt hem in zijn eigen taal.</p><div id="m-taal" hidden></div>`:`<label>Je schrijft in het</label><div class="keuze vol" id="m-taal"></div>`}
     <p class="fout" id="m-fout" hidden></p><button class="knop vol" id="m-ok"${aan.length?'':' disabled'}>Zet klaar in de Mailer</button></form><div id="m-klaar"></div>`)
   const taal=keuzeRij($('m-taal'),[['nl','Nederlands'],['en','Engels']],'nl')
   $('paneel').querySelector('form').onsubmit=async e=>{e.preventDefault();$('m-ok').disabled=true;toon('m-fout','')
-    try{const r=await fetch(MAILER+'/api/mail',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({afzender:'cliptv',taal:taal(),aan,cc:[],onderwerp:'',tekst:'',groep:{naam:naam[0].toUpperCase()+naam.slice(1),aantal:aan.length,op:new Date().toISOString()}})})
+    try{const talen=await rpc('mail_talen',{p_emails:aan}).catch(()=>({}))   // SQL 024; zonder antwoord kiest de Mailer Nederlands
+      const r=await fetch(MAILER+'/api/mail',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({afzender:'cliptv',taal:taal(),aan,cc:[],talen,...(groep==='kansen'?{sjabloon:'limiet',onderwerp:'Je gratis kijktijd is op'}:{onderwerp:''}),tekst:'',groep:{naam:naam[0].toUpperCase()+naam.slice(1),aantal:aan.length,op:new Date().toISOString()}})})
       const d=await r.json();if(!r.ok||!d.id)throw new Error(d.fout||'fout')
       $('paneel').querySelector('form').hidden=true
-      $('m-klaar').innerHTML=`<p class="goed">Staat klaar. Schrijf de mail in de Mailer; versturen doe je daar.</p><div class="knoppen"><a class="knop klein" style="display:inline-grid;place-items:center;text-decoration:none;color:#fff" href="${MAILER}/?mail=${encodeURIComponent(d.id)}" target="_blank" rel="noopener">Open in de Mailer</a></div>`}
+      $('m-klaar').innerHTML=`<p class="goed">Staat klaar. ${groep==='kansen'?'Nakijken en versturen doe je in de Mailer.':'Schrijf de mail in de Mailer; versturen doe je daar.'}</p><div class="knoppen"><a class="knop klein" style="display:inline-grid;place-items:center;text-decoration:none;color:#fff" href="${MAILER}/?mail=${encodeURIComponent(d.id)}" target="_blank" rel="noopener">Open in de Mailer</a></div>`}
     catch{toon('m-fout','De Mailer is op deze computer niet bereikbaar. Start hem en probeer het opnieuw.');$('m-ok').disabled=false
       $('m-klaar').innerHTML='<div class="knoppen"><button class="knop klein grijs" id="m-kopie">Kopieer de adressen</button></div>'
       $('m-kopie').onclick=async()=>{try{await navigator.clipboard.writeText(aan.join(', '));meld(`${getal(aan.length)} adressen gekopieerd`)}catch{}}}}
