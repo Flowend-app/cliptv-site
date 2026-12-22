@@ -38,7 +38,7 @@ button.hoofd:disabled{opacity:.6}
   <p class="lead"><span data-t>Code</span> <span class="code" id="toonCode">······</span>. <span data-t>Vul de gegevens van je tv-aanbieder in.</span></p>
   <div class="soort"><button type="button" class="aan" data-s="xtream">Xtream Codes</button><button type="button" data-s="m3u" data-t>M3U-link</button></div>
   <form id="f" autocomplete="off">
-    <label id="codeVeld" class="verborgen"><span data-t>Code van je tv</span><input name="code" inputmode="numeric" maxlength="7" placeholder="123 456"></label>
+    <label id="codeVeld" class="verborgen"><span data-t>Code van je tv</span><input name="code" inputmode="numeric" autocomplete="off" placeholder="123 456"></label>
     <label><span data-t>Naam (mag leeg)</span><input name="naam" placeholder="Bijv. Woonkamer" data-tp></label>
     <div id="xtream">
       <label><span data-t>Serveradres</span><input name="server" inputmode="url" autocapitalize="off" placeholder="http://voorbeeld.nl:8080" data-tp></label>
@@ -59,6 +59,7 @@ button.hoofd:disabled{opacity:.6}
   <p class="lead" data-t>Kijk op je tv: je zenders worden geladen.</p>
 </main>
 
+<script src="./codevakjes.js"></script>
 <script>
   // online dienst (Supabase, project iptvq); ?lokaal=1 = dienst van de dev-server (ontwikkelen)
   const KOPPEL_API = new URLSearchParams(location.search).has('lokaal') ? './api/koppel' : 'https://xmafsrpncfdijcqamjmo.supabase.co/functions/v1/koppel'
@@ -85,6 +86,7 @@ if (en) {
 let code = new URLSearchParams(location.search).get('c') || ''
 document.getElementById('toonCode').textContent = code || t('staat op je tv')
 if (!code) document.getElementById('codeVeld').classList.remove('verborgen')
+if (window.codeVakjes) codeVakjes(document.querySelector('#codeVeld input'))
 let soort = 'xtream'
 document.querySelectorAll('.soort button').forEach(b => b.onclick = () => {
   soort = b.dataset.s

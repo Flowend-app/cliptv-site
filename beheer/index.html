@@ -261,7 +261,7 @@ input[type=date]{color-scheme:dark}
     <div id="stap2" hidden>
       <h1>Vul je code in</h1>
       <p id="naar"></p>
-      <input id="code" class="veld cijfers" inputmode="numeric" autocomplete="one-time-code" maxlength="8">
+      <input id="code" class="veld cijfers" inputmode="numeric" autocomplete="one-time-code">
       <p class="fout" id="fout2" hidden></p>
       <button class="knop vol" id="ga">Inloggen</button>
       <button class="link" id="terug">Ander e-mailadres</button>
@@ -390,6 +390,7 @@ input[type=date]{color-scheme:dark}
 <div class="tip" id="tip"></div>
 <div id="melding" role="status"></div>
 
+<script src="../codevakjes.js"></script>
 <script>
 const SB='https://xmafsrpncfdijcqamjmo.supabase.co',KEY='sb_publishable_ZDTuWeK38fycWxDd5lIW1g_llErvJDk',OPSLAG='cliptv.beheer'
 const $=id=>document.getElementById(id)
@@ -479,7 +480,7 @@ function naarInlog(){
   if(w?.mail&&Date.now()-w.op<15*60e3){$('mail').value=w.mail;naarCode()}
   else{$('stap1').hidden=false;$('stap2').hidden=true;$('mail').focus()}
 }
-function naarCode(){$('naar').textContent='Als dit adres toegang heeft, staat de code in je mail.';$('stap1').hidden=true;$('stap2').hidden=false;$('code').value='';$('code').focus()}
+function naarCode(){$('naar').textContent='Als dit adres toegang heeft, staat de code in je mail.';$('stap1').hidden=true;$('stap2').hidden=false;$('code').leeg?.();$('code').focus()}
 $('stuur').onclick=async()=>{
   const mail=$('mail').value.trim()
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))return toon('fout1','Vul een geldig e-mailadres in.')
@@ -496,10 +497,10 @@ $('ga').onclick=async()=>{
   const c=$('code').value.replace(/\D/g,'');if(c.length<6)return
   $('ga').disabled=true;toon('fout2','')
   try{bewaar(metVerloop(await auth('verify',{type:'email',email:$('mail').value.trim(),token:c})));try{localStorage.removeItem(WACHT)}catch{};await start()}
-  catch{toon('fout2','Die code klopt niet of is verlopen.')}
+  catch{toon('fout2','Die code klopt niet of is verlopen.');$('code').leeg?.(true);$('code').focus()}
   $('ga').disabled=false
 }
-$('code').oninput=()=>{if($('code').value.replace(/\D/g,'').length>=8)$('ga').click()}
+if(window.codeVakjes)codeVakjes($('code'),{vol:()=>$('ga').click()})
 $('code').onkeydown=e=>{if(e.key==='Enter')$('ga').click()}
 $('uit').onclick=async()=>{const t=sessie?.access_token;bewaar(null);if(t)fetch(SB+'/auth/v1/logout',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+t}}).catch(()=>{});naarInlog()}
 

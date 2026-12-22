@@ -22,6 +22,7 @@ p{color:var(--zacht);margin:0 0 18px}
 input{width:100%;height:54px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-size:18px;padding:0 16px;margin-bottom:12px;outline:none;text-align:center}
 input:focus{border-color:var(--rood)}
 input.cijfers{font-size:26px;letter-spacing:6px}
+.cvk{margin-bottom:18px}
 button,.knop{display:flex;align-items:center;justify-content:center;width:100%;height:52px;border-radius:26px;border:0;background:var(--rood);color:#fff;font:inherit;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer}
 button:disabled{opacity:.45}
 .tweede{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);margin-top:10px}
@@ -42,7 +43,7 @@ button:disabled{opacity:.45}
     <h1>Inloggen op je tv</h1>
     <p id="uitleg">Met deze code log je je tv in op je ClipTV-account.</p>
     <div class="code" id="code" hidden></div>
-    <input id="codeVeld" class="cijfers" inputmode="numeric" maxlength="7" placeholder="123 456" autocomplete="off" hidden>
+    <div id="codeVak" hidden><input id="codeVeld" class="cijfers" inputmode="numeric" placeholder="123 456" autocomplete="off"></div>
     <a class="knop" id="app" href="#">Open in de ClipTV-app</a>
     <div class="of">of inloggen met e-mail</div>
     <input id="mail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="Je e-mailadres">
@@ -53,7 +54,7 @@ button:disabled{opacity:.45}
   <section id="s-mailcode" hidden>
     <h1>Vul je code in</h1>
     <p id="naar"></p>
-    <input id="mailcode" class="cijfers" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="••••••••">
+    <input id="mailcode" class="cijfers" inputmode="numeric" autocomplete="one-time-code">
     <p class="fout" id="fout2" hidden></p>
     <button id="inlog">Inloggen op tv</button>
   </section>
@@ -65,12 +66,13 @@ button:disabled{opacity:.45}
 
   <p class="klein">Door in te loggen ga je akkoord met de <a href="../voorwaarden/">voorwaarden</a> en het <a href="../privacy/">privacybeleid</a>.</p>
 </main>
+<script src="../codevakjes.js"></script>
 <script>
 const SB = 'https://xmafsrpncfdijcqamjmo.supabase.co', KEY = 'sb_publishable_ZDTuWeK38fycWxDd5lIW1g_llErvJDk'
 const $ = id => document.getElementById(id)
 let code = (new URLSearchParams(location.search).get('c') || '').replace(/\D/g, '').slice(0, 6)
 if (code.length === 6) { $('code').textContent = code.slice(0, 3) + ' ' + code.slice(3); $('code').hidden = false }
-else { $('codeVeld').hidden = false; $('uitleg').textContent = 'Vul de code in die op je tv staat.' }
+else { $('codeVak').hidden = false; $('uitleg').textContent = 'Vul de code in die op je tv staat.' }
 const huidigeCode = () => code.length === 6 ? code : $('codeVeld').value.replace(/\D/g, '').slice(0, 6)
 $('app').onclick = e => { e.preventDefault(); const c = huidigeCode(); if (c.length !== 6) return toon('fout1', 'Vul eerst de code van je tv in.'); location.href = 'cliptv://tv?c=' + c }
 function toon(id, t) { $(id).textContent = t; $(id).hidden = !t }
@@ -92,16 +94,16 @@ $('inlog').onclick = async () => {
   if (mc.length < 6) return
   $('inlog').disabled = true; toon('fout2', '')
   try {
-    const s = await auth('verify', { type: 'email', email: $('mail').value.trim(), token: mc })
+    const s = await auth('verify', { type: 'email', email: $('mail').value.trim(), token: mc }).catch(() => { throw new Error('fout') })
     const r = await fetch(SB + '/functions/v1/tv-inlog/' + huidigeCode(), { method: 'PUT', headers: { apikey: KEY, Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'application/json' }, body: '{}' })
     const d = await r.json().catch(() => ({}))
     fetch(SB + '/auth/v1/logout', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + s.access_token } }).catch(() => {})
     if (!r.ok) throw new Error(d.fout || 'Dat lukte niet.')
     $('s-mailcode').hidden = true; $('s-klaar').hidden = false
-  } catch (e) { toon('fout2', e.message === 'fout' ? 'Die code klopt niet of is verlopen.' : e.message) }
+  } catch (e) { toon('fout2', e.message === 'fout' ? 'Die code klopt niet of is verlopen.' : e.message); $('mailcode').leeg?.(true); $('mailcode').focus() }
   $('inlog').disabled = false
 }
-$('mailcode').oninput = () => { if ($('mailcode').value.replace(/\D/g, '').length >= 8) $('inlog').click() }
+if (window.codeVakjes) { codeVakjes($('codeVeld')); codeVakjes($('mailcode'), { vol: () => $('inlog').click() }) }
 </script>
 </body>
 </html>
