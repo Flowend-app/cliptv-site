@@ -100,7 +100,9 @@ main.laadt .scherm{opacity:.55}
 .tegel b{font-size:28px;font-weight:800;letter-spacing:-.6px;margin-top:6px;line-height:1.2;white-space:nowrap}
 .tegel svg{width:84px;height:30px;margin-bottom:4px}
 .tegel small{grid-column:1/-1;font-size:12.5px;color:var(--stil);margin-top:6px;min-height:18px}
-.op,.neer{font-weight:700;white-space:nowrap}.op{color:var(--op)}.neer{color:var(--neer)}
+.op,.neer{font-weight:700;white-space:nowrap}.op,.tegel .op,.stap .op,.staafstap .op,.klanten td .op{color:var(--op)}.neer,.tegel .neer,.stap .neer,.staafstap .neer,.klanten td .neer{color:var(--neer)}
+.staafstap small i{font-style:normal}
+.tegel .op,.tegel .neer,.stap .op,.stap .neer{display:inline;font-size:inherit;font-weight:700}
 
 /* grafiek */
 .grafiek{position:relative;height:250px}
@@ -218,6 +220,32 @@ input[type=date]{color-scheme:dark}
 .recensie .antwoord small{display:block;color:var(--stil);font-size:12px;margin-bottom:2px}
 .recensie a{display:inline-block;margin-top:12px;color:var(--inkt);font-weight:600;font-size:13px}
 .sterren{letter-spacing:2px;font-size:16px;color:#fff;white-space:nowrap}.sterren i{font-style:normal;color:#3d3d44}
+/* campagnes, inzicht, berichten, koppelingen */
+nav hr{border:0;border-top:1px solid var(--lijn);margin:12px 12px}
+.paneel.breed{width:540px}
+.klanten td .spoor{margin-top:7px;min-width:150px}
+.klanten.vast tbody tr{cursor:default}.klanten.vast tbody tr:hover td{background:none}
+.voet{font-size:12.5px;color:var(--stil);margin:12px 2px 0;max-width:80ch}
+.laadt{opacity:.55}
+.linkvak{display:flex;gap:8px;align-items:center;background:var(--vlak2);border-radius:12px;padding:6px 6px 6px 14px}
+.linkvak span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;user-select:all}
+.linkvak .knop{background:var(--raster)}
+.let{background:none;border:0;padding:0;margin-top:10px;color:#e8ab3f;font-size:13px;font-weight:600;cursor:pointer;text-align:left}
+.punt>i.goed{background:var(--op)}.punt>i.fout{margin-top:7px;background:var(--neer)}
+.voorlink{display:flex;align-items:center;margin-bottom:6px}.voorlink span{height:46px;display:flex;align-items:center;padding:0 0 0 14px;border-radius:12px 0 0 12px;background:var(--vlak2);border:1px solid var(--lijn);border-right:0;color:var(--stil);white-space:nowrap}
+.voorlink .veld{margin:0;border-radius:0 12px 12px 0;border-left:0;padding-left:1px;min-width:0}
+.uitleg{color:var(--stil);font-size:12.5px;margin-bottom:14px}
+textarea.veld{height:86px;padding:12px 14px;resize:vertical;font:inherit;color:inherit;display:block}
+select.veld{appearance:none;background:var(--vlak2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239a9aa2' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center/16px}
+.telveld{position:relative}.telveld small{position:absolute;right:12px;bottom:22px;font-size:11.5px;color:var(--stil);background:var(--vlak2);padding-left:6px}
+.zoziet{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.1);border-radius:18px;padding:12px 14px;margin-bottom:18px}
+.zoziet img{width:38px;height:38px;border-radius:9px;flex:none}.zoziet div{min-width:0}.zoziet b{display:block;font-size:14px}.zoziet p{font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.bericht{background:var(--vlak);border:1px solid var(--lijn);border-radius:18px;padding:16px 20px;margin-bottom:10px}
+.bericht header{display:flex;justify-content:space-between;gap:14px;align-items:baseline}.bericht header b{font-size:15px}.bericht header span{color:var(--stil);font-size:12.5px;white-space:nowrap}
+.bericht p{color:var(--zacht);margin:3px 0 12px;max-width:84ch;overflow-wrap:anywhere}.bericht .label{margin-right:6px}
+.label.let-op{background:rgba(210,142,5,.18);color:#e8ab3f}
+.kopje{font-size:18px;font-weight:800;margin:26px 2px 12px}
+
 /* op het beginscherm zetten (alleen telefoon, alleen in de browser) */
 #zetop{display:none;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;margin-top:14px}
 #zetop p{color:var(--zacht);font-size:13.5px}#zetop p b{color:var(--inkt)}
@@ -229,9 +257,9 @@ input[type=date]{color-scheme:dark}
   #app{grid-template-columns:1fr}
   aside{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;flex-direction:row;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(10,10,11,.94);backdrop-filter:blur(12px);border-right:0;border-top:1px solid var(--lijn);z-index:4}
   aside>img,.wie,nav button em{display:none}
-  nav{display:flex;width:100%}nav button{flex-direction:column;gap:4px;font-size:11px;padding:8px 4px;justify-content:center}
+  nav{display:flex;width:100%;overflow-x:auto;scrollbar-width:none}nav hr{display:none}nav button{flex:0 0 74px;flex-direction:column;gap:4px;font-size:11px;padding:8px 2px;justify-content:center;white-space:nowrap}
   main{padding:calc(20px + env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom))}
-  nav button{min-width:0}nav button svg{width:21px;height:21px}
+  nav button svg{width:21px;height:21px}
   #zetop.aan{display:grid}
   .kop h1{font-size:24px}.r-2{grid-template-columns:1fr}
   .tegel{padding:16px 14px 12px}.tegel b{font-size:22px;white-space:nowrap}.tegel svg{display:none}
@@ -274,10 +302,17 @@ input[type=date]{color-scheme:dark}
     <img src="../img/cliptv-logo-wit.png" alt="ClipTV">
     <nav>
       <button class="aan" data-s="overzicht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Overzicht</button>
-      <button data-s="gebruik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Gebruik</button>
-      <button data-s="advertenties"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5v3a1 1 0 0 0 1 1h2.5l5.5 4v-13l-5.5 4H4a1 1 0 0 0-1 1zM15.5 9a4.2 4.2 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>Advertenties</button>
-      <button data-s="recensies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>Recensies</button>
       <button data-s="klanten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg>Klanten<em id="n-kansen" hidden></em></button>
+      <button data-s="campagnes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5v3a1 1 0 0 0 1 1h2.5l5.5 4v-13l-5.5 4H4a1 1 0 0 0-1 1zM15.5 9a4.2 4.2 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>Campagnes</button>
+      <button data-s="berichten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4s2-1.5 2-6.5M10 19.5a2.2 2.2 0 0 0 4 0"/></svg>Berichten</button>
+      <button data-s="recensies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>Recensies</button>
+      <hr>
+      <button data-s="splits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M12 3.5v17M3.5 12h17"/></svg>Opsplitsen</button>
+      <button data-s="blijven"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 0 1 14-4.5L20 8.5M20 4v4.5h-4.5M20 13a8 8 0 0 1-14 4.5L4 15.5M4 20v-4.5h4.5"/></svg>Blijven</button>
+      <button data-s="winkel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l1 12.5H4zM8.5 8V7a3.5 3.5 0 0 1 7 0v1"/></svg>App Store</button>
+      <button data-s="gebruik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Gebruik</button>
+      <hr>
+      <button data-s="koppelingen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7L12 6.3M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Koppelingen</button>
     </nav>
     <div class="wie"><i id="letter">C</i><div><b id="ik"></b><button id="uit">Uitloggen</button></div></div>
   </aside>
@@ -343,10 +378,10 @@ input[type=date]{color-scheme:dark}
       </div>
     </section>
 
-    <section class="scherm" id="advertenties">
+    <section class="scherm" id="campagnes">
       <div class="kop">
-        <div><h1>Advertenties</h1><p id="ad-zin"></p></div>
-        <div class="rechts"><div class="pvak"></div><button class="knop klein" id="ad-nieuw">Advertentie toevoegen</button></div>
+        <div><h1>Campagnes</h1><p id="ad-zin"></p></div>
+        <div class="rechts"><div class="pvak"></div><button class="knop klein" id="ad-nieuw">Campagne toevoegen</button></div>
       </div>
       <div class="kern" id="ad-kern"></div>
       <div class="blok" style="margin-bottom:14px">
@@ -354,10 +389,36 @@ input[type=date]{color-scheme:dark}
         <div class="grafiek" id="g-adv"></div>
       </div>
       <div class="blok tabelblok">
-        <div class="blokkop" style="padding:14px 14px 0;margin-bottom:6px"><div><h2>Per advertentie</h2><p class="sub" id="ad-sub"></p></div></div>
+        <div class="blokkop" style="padding:14px 14px 0;margin-bottom:6px"><div><h2>Per campagne</h2><p class="sub" id="ad-sub"></p></div></div>
         <table class="klanten"><thead><tr id="ad-kolommen"></tr></thead><tbody id="ad-tabel"></tbody></table>
         <div class="leegvak" id="ad-leeg" hidden></div>
       </div>
+    </section>
+
+    <section class="scherm" id="berichten">
+      <div class="kop"><div><h1>Berichten</h1><p id="br-zin"></p></div><div class="rechts"><button class="knop klein" id="br-nieuw" hidden>Bericht maken</button></div></div>
+      <div id="br-in"></div>
+    </section>
+
+    <section class="scherm" id="splits">
+      <div class="kop"><div><h1>Opsplitsen</h1><p id="sp-zin"></p></div><div class="rechts"><div class="pvak"></div></div></div>
+      <div class="filters"><div class="keuze" id="sp-op"></div></div>
+      <div id="splits-in"></div>
+    </section>
+
+    <section class="scherm" id="blijven">
+      <div class="kop"><div><h1>Blijven en opzeggen</h1><p id="bl-zin"></p></div></div>
+      <div id="blijven-in"></div>
+    </section>
+
+    <section class="scherm" id="winkel">
+      <div class="kop"><div><h1>App Store</h1><p id="wi-zin"></p></div><div class="rechts"><div class="pvak"></div></div></div>
+      <div id="winkel-in"></div>
+    </section>
+
+    <section class="scherm" id="koppelingen">
+      <div class="kop"><div><h1>Koppelingen</h1><p id="ko-zin"></p></div></div>
+      <div id="ko-in"></div>
     </section>
 
     <section class="scherm" id="recensies">
@@ -401,11 +462,14 @@ const WINKEL={APP_STORE:'App Store',PLAY_STORE:'Google Play',STRIPE:'Website'}
 const SCHERM={home:'Home',live:'Live tv',films:'Films',series:'Series',sport:'Sport',gids:'Tv-gids',zoeken:'Zoeken',instellingen:'Instellingen'}
 const REDEN={tijd:'Gratis kijktijd op',opnemen:'Wilde opnemen',downloaden:'Wilde downloaden',playlists:'Wilde een tweede afspeellijst',multiview:'Wilde multiview',apparaten:'Wilde een extra toestel',upgrade:'Opende het zelf'}
 const KANAAL={apple:'Apple Ads',google:'Google Ads',meta:'Meta',tiktok:'TikTok',anders:'Anders'}
+const BRON={'App Store search':'Gezocht in de App Store','App Store browse':'Gebladerd in de App Store','Web referrer':'Via een website of link','App referrer':'Via een andere app','App Clip':'App-fragment',Notification:'Melding van de App Store',Unavailable:'Onbekend'}
+const MAILGROEP={alle:'Iedereen',gratis:'Gratis',betalend:'Betalend',kansen:'Warme kansen',stil:'Niet meer actief'}
+const OPZEG={UNSUBSCRIBE:'Zelf opgezegd',BILLING_ERROR:'Betaling mislukt',PRICE_INCREASE:'Prijsverhoging',CUSTOMER_SUPPORT:'Geld terug',DEVELOPER_INITIATED:'Door ons beëindigd',SUBSCRIPTION_PAUSED:'Gepauzeerd'}
 const LOOPTIJD=[[1,'1 maand'],[3,'3 maanden'],[12,'1 jaar'],[null,'Altijd']]
 const KIJK=[['live','Live tv','var(--live)'],['film','Films','var(--film)'],['serie','Series','var(--serie)'],['terug','Terugkijken','var(--terug)']]
 const getal=n=>Math.round(Number(n||0)).toLocaleString('nl-NL')
-const euro=n=>'€ '+Number(n||0).toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2})
-const euroKort=n=>'€ '+Number(n||0).toLocaleString('nl-NL',{maximumFractionDigits:n<10&&n%1?2:0})
+const euro=n=>'€\u00a0'+Number(n||0).toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2})
+const euroKort=n=>'€\u00a0'+Number(n||0).toLocaleString('nl-NL',{maximumFractionDigits:n<10&&n%1?2:0})
 const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–'
 const tijd=s=>{s=Math.round(Number(s||0)/60);return s<60?s+' min':Math.floor(s/60)+' u '+(s%60?(s%60)+' min':'')}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
@@ -434,10 +498,10 @@ function verschil(nu,toen,eenheid=getal){
   return d===0?'<span>gelijk aan de periode ervoor</span>':`<span class="${k}">${d>0?'▲':'▼'} ${p}</span> t.o.v. ${ervoor()}`
 }
 /** ranglijst met staven: [naam, waarde, tekst, klein] */
-function staven(l,leeg,rood){
+function staven(l,leeg,rood,top){
   if(!l.length)return `<p class="leeg">${leeg}</p>`
-  const max=Math.max(1,...l.map(x=>x[1]))
-  return l.map(([n,v,tk,kl])=>`<div><span>${n}</span><b class="cijfer">${tk}${kl?`<small>${kl}</small>`:''}</b><div class="spoor"><i${rood?' class="rood"':''} style="width:${v/max*100}%"></i></div></div>`).join('')
+  const max=top||Math.max(1,...l.map(x=>x[1]))
+  return l.map(([n,v,tk,kl,rd])=>`<div><span>${n}</span><b class="cijfer">${tk}${kl?`<small>${kl}</small>`:''}</b><div class="spoor"><i${rood||rd?' class="rood"':''} style="width:${v/max*100}%"></i></div></div>`).join('')
 }
 const rijen=(l,leeg)=>l.length?l.map(([a,b])=>`<div><span>${a}</span><b class="cijfer">${b}</b></div>`).join(''):`<p class="leeg">${leeg}</p>`
 /** verdeling als één balk met 2px tussenruimte + legenda met percentages */
@@ -448,7 +512,7 @@ function delen(stukken){
 }
 
 /* ---------- sessie ---------- */
-let sessie=null
+let sessie=null,hart=null,koppel=null   // hart: true = de server heeft SQL 023, false = nog niet
 try{sessie=JSON.parse(localStorage.getItem(OPSLAG)||'null')}catch{}
 function bewaar(s){sessie=s;try{if(s)localStorage.setItem(OPSLAG,JSON.stringify(s));else{localStorage.removeItem(OPSLAG);localStorage.removeItem(OPSLAG+'.stand')}}catch{}}
 async function auth(pad,body){
@@ -467,6 +531,7 @@ async function rpc(naam,args={}){
   const t=await token();if(!t)throw new Error('uit')
   const r=await fetch(SB+'/rest/v1/rpc/'+naam,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(args)})
   if(r.status===401){bewaar(null);throw new Error('uit')}
+  if(r.status===404)throw new Error('nogniet')   // deze functie staat nog niet op de server
   const d=await r.json().catch(()=>null);if(!r.ok)throw new Error(d?.message||'fout');return d
 }
 
@@ -517,14 +582,16 @@ async function start(){
   const mail=sessie.user?.email||''
   $('ik').textContent=mail;$('letter').textContent=(mail[0]||'C').toUpperCase()
   $('inlog').hidden=true;$('app').hidden=false
-  tekenPeriode();toonBewaard();laad();laadKlanten();laadAdv();laadRecensies();haalWinkel();zetOp()
+  tekenPeriode();toonBewaard();allesOpnieuw();zetOp()
 }
 
 /* ---------- navigatie ---------- */
 function naar(s){
   document.querySelectorAll('nav button,.scherm').forEach(x=>x.classList.remove('aan'))
-  document.querySelector(`nav button[data-s="${s}"]`).classList.add('aan');$(s).classList.add('aan');scrollTo(0,0)
+  const knop=document.querySelector(`nav button[data-s="${s}"]`);knop.classList.add('aan');$(s).classList.add('aan');scrollTo(0,0)
+  if(innerWidth<=760)knop.scrollIntoView({inline:'center',block:'nearest'})   // op de telefoon schuift het menu
   if(overzicht)teken()
+  laadInzicht()
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>naar(b.dataset.s))
 
@@ -545,7 +612,7 @@ function tekenPeriode(){
       kiesPeriode(+b.dataset.d,null)})
   })
 }
-function kiesPeriode(dagen,tot){per={dagen,tot};periode=dagen;sluitEigen();tekenPeriode();laad()}
+function kiesPeriode(dagen,tot){per={dagen,tot};periode=dagen;sluitEigen();tekenPeriode();laad();laadInzicht()}
 function sluitEigen(){document.querySelector('.eigen')?.remove()}
 function openEigen(vak){
   sluitEigen()
@@ -571,7 +638,7 @@ function openEigen(vak){
   $('e-van').focus()
 }
 addEventListener('click',sluitEigen)
-const allesOpnieuw=()=>{laad();laadKlanten();laadAdv();laadRecensies();haalWinkel()}
+const allesOpnieuw=()=>{laad();laadKlanten();laadAdv();laadRecensies();laadKoppel();laadBerichten();laadInzicht();haalWinkel()}
 $('ververs').onclick=allesOpnieuw
 /* als app: bij terugkomen na een tijdje vanzelf verversen */
 let geladenOp=0
@@ -583,14 +650,14 @@ const standTekst=t=>new Date(t).toDateString()===new Date().toDateString()?uur(t
 function toonBewaard(){
   let b;try{b=JSON.parse(localStorage.getItem(STAND)||'null')}catch{}
   if(!b?.overzicht||overzicht)return
-  per=b.per||per;periode=per.dagen;overzicht=b.overzicht;cijfers=b.cijfers;kanEigen=!!cijfers;geladenOp=0
+  per=b.per||per;periode=per.dagen;overzicht=b.overzicht;cijfers=b.cijfers;koppel=b.koppel||null;kanEigen=!!cijfers;geladenOp=0
   tekenPeriode();$('stand').textContent='Stand van '+standTekst(b.op);toonOverzicht();toonGebruik();toonAdv();toonRecensies();teken()
 }
 /* downloads bij de winkels ophalen (hooguit eens per half uur; de server houdt dat bij) en daarna de cijfers verversen */
 async function haalWinkel(){
   try{const t=await token();if(!t)return
     const r=await fetch(SB+'/functions/v1/winkelcijfers',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:'{}'})
-    const d=await r.json().catch(()=>null);if(d?.opgehaald||d?.recensies?.bijgewerkt){laad();laadRecensies()}}catch{}
+    const d=await r.json().catch(()=>null);if(d?.opgehaald||d?.recensies?.bijgewerkt||d?.analyse?.verwerkt||Object.keys(d?.kosten||{}).length){laad();laadRecensies();laadAdv()}laadKoppel()}catch{}
 }
 async function laad(){
   $('main').classList.add('laadt') // vorige stand blijft staan tot de nieuwe er is
@@ -607,7 +674,7 @@ async function laad(){
     try{o=await rpc('beheer_overzicht',{dagen:per.dagen})}catch(e){$('main').classList.remove('laadt');if(e.message==='uit')naarInlog();else geenNet(e);return}
   }
   overzicht=o;cijfers=c;$('main').classList.remove('laadt');geladenOp=Date.now()
-  try{localStorage.setItem(STAND,JSON.stringify({per,overzicht:o,cijfers:c,op:geladenOp}))}catch{}
+  try{localStorage.setItem(STAND,JSON.stringify({per,overzicht:o,cijfers:c,koppel,op:geladenOp}))}catch{}
   if(kanEigen!==!!c){kanEigen=!!c;tekenPeriode()}
   $('stand').textContent='Bijgewerkt '+new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})
   toonOverzicht();toonGebruik();toonAdv();toonRecensies();teken()
@@ -617,7 +684,7 @@ const helften=l=>l&&l.length>=2*periode?[l.slice(-periode),l.slice(-2*periode,-p
 
 /* ---------- overzicht ---------- */
 function toonOverzicht(){
-  const o=overzicht,c=cijfers,d=c?.downloads||{},g=c?.geld||{},gb=c?.gebruik||{},tr=c?.trechter||{}
+  const o=overzicht,c=cijfers,d=c?.downloads||{},g=c?.geld||{},gb=gebruikNu(),tr=c?.trechter||{}
   const nieuw=c?tr.accounts:o.nieuw
   /* de kop zegt in gewone woorden wat er gebeurd is */
   $('zin').innerHTML=`${perIn()}: `+[d.gekoppeld?`<b>${getal(d.periode)}</b> downloads`:null,`<b>${getal(nieuw)}</b> nieuwe ${nieuw===1?'account':'accounts'}`,c?`<b>${getal(g.nieuw_betalend)}</b> nieuwe betalende ${g.nieuw_betalend===1?'klant':'klanten'}`:null,c?`<b>${euro(g.ontvangen)}</b> ontvangen`:null].filter(Boolean).join(', ')+'.'
@@ -628,7 +695,7 @@ function toonOverzicht(){
   stappen.push(['Account gemaakt',nieuw,''],['Afspeellijst toegevoegd',c?tr.playlist:o.nieuw_met_playlist,''])
   if(gb.sinds)stappen.push(['Gekeken',tr.gekeken,''])
   if(c)stappen.push(['Betalend',tr.betalend,'','geld'])
-  $('tr-sub').textContent=(per.tot?`Iedereen die ${periode===1?'op':'van'} ${bereik(perVan(),per.tot)} begon`:`Iedereen die in de laatste ${periode} dagen begon`)+(d.gekoppeld?'':' · downloads nog niet gekoppeld')+(gb.sinds?'':' · kijken wordt gemeten vanaf de volgende app-versie')
+  $('tr-sub').textContent=(per.tot?`Iedereen die ${periode===1?'op':'van'} ${bereik(perVan(),per.tot)} begon`:`Iedereen die in de laatste ${periode} dagen begon`)+(d.gekoppeld?'':' · downloads nog niet gekoppeld')+(gb.sinds?'':' · kijken telt mee vanaf versie 1.0.3')
   trechter(stappen)
 
   /* kerncijfers */
@@ -656,13 +723,17 @@ function toonOverzicht(){
   if(rc?.laag_open)pt.push([`${getal(rc.laag_open)} ${rc.laag_open===1?'recensie':'recensies'} met 1 of 2 sterren zonder antwoord`,'Je antwoord komt er openbaar onder te staan.','Bekijk',()=>{rcFilter='open';naar('recensies');toonRecensies()}])
   if(d.fout)pt.push(['Downloads ophalen bij de winkel lukte niet',String(d.fout).slice(0,140)])
   if(rc?.fout)pt.push(['Recensies ophalen bij de winkel lukte niet',String(rc.fout).slice(0,140)])
+  const naarKop=()=>naar('koppelingen')
+  for(const [w,n] of [['ANALYSE','App Store-cijfers'],['ADS_APPLE','Apple Ads'],['ADS_META','Meta'],['ADS_GOOGLE','Google Ads']]){const f=koppel?.stand?.[w]?.fout;if(f)pt.push([`${n} ophalen lukte niet`,String(f).slice(0,140),'Bekijk',naarKop])}
+  if(koppel?.betaalfouten)pt.push([`${getal(koppel.betaalfouten)} ${koppel.betaalfouten===1?'betaalmelding':'betaalmeldingen'} niet verwerkt`,'In de laatste 7 dagen.','Bekijk',naarKop])
   const rustig=[]
   if(!c)rustig.push(['Downloads, geld en gebruik staan nog uit','Database-stap 021 is nog niet live.'])
-  else{if(!d.gekoppeld)rustig.push(['Downloads zijn nog niet gekoppeld','Het leveranciersnummer van Apple ontbreekt.'])
-    if(!gb.sinds)rustig.push(['Gebruik wordt nog niet gemeten','Komt binnen vanaf de volgende app-versie.'])}
+  else{if(!d.gekoppeld)rustig.push(['Downloads zijn nog niet gekoppeld','De sleutel en het leveranciersnummer van Apple ontbreken.',...(hart?['Bekijk',naarKop]:[])])
+    if(!gb.sinds)rustig.push(['Gebruik wordt nog niet gemeten','Telt alleen klanten die daar ja op zeggen. Die vraag zit in versie 1.0.3.'])}
   $('aa-sub').textContent=pt.length?'Waar je nu iets mee kunt':'Niets dat nu actie vraagt'
-  $('aandacht').innerHTML=[...pt.map(x=>[...x,0]),...rustig.map(x=>[x[0],x[1],null,null,1])].map(([kop,uitleg,knop,_,stil],i)=>`<div class="punt"><i${stil?' class="rustig"':''}></i><b>${esc(kop)}</b>${knop?`<button data-i="${i}">${knop}</button>`:''}<p>${esc(uitleg)}</p></div>`).join('')||'<p class="leeg">Alles loopt.</p>'
-  $('aandacht').querySelectorAll('button').forEach(b=>b.onclick=pt[+b.dataset.i][3])
+  const punten=[...pt,...rustig]
+  $('aandacht').innerHTML=punten.map(([kop,uitleg,knop],i)=>[kop,uitleg,knop,i>=pt.length]).map(([kop,uitleg,knop,stil],i)=>`<div class="punt"><i${stil?' class="rustig"':''}></i><b>${esc(kop)}</b>${knop?`<button data-i="${i}">${knop}</button>`:''}<p>${esc(uitleg)}</p></div>`).join('')||'<p class="leeg">Alles loopt.</p>'
+  $('aandacht').querySelectorAll('button').forEach(b=>b.onclick=punten[+b.dataset.i][3])
   const badge=$('n-kansen');badge.hidden=!gb.kansen;badge.textContent=gb.kansen||''
 
   /* abonnementen */
@@ -681,11 +752,11 @@ function toonOverzicht(){
 }
 
 /* trechter: breed = één doorlopende band die smaller wordt; smal = staven onder elkaar */
-function trechter(st){
-  const el=$('trechter'),n=st.length,start=Math.max(1,st[0][1]||0)
+function trechter(st,id='trechter'){
+  const el=$(id),n=st.length,start=Math.max(1,st[0][1]||0)
   const door=i=>i===0?'':`<b>${pct(st[i][1],st[i-1][1])}</b> gaat door <i>· ${getal(Math.max(0,st[i-1][1]-st[i][1]))} haken af</i>`
   if(innerWidth<=760){
-    el.innerHTML=st.map(([naam,v,kl,geld],i)=>`<div class="staafstap"><span>${naam}</span><b class="cijfer">${getal(v)}</b><div class="spoor"><i${geld?' class="rood"':''} style="width:${(v||0)/start*100}%"></i></div><small>${i?door(i):kl}</small></div>`).join('');return}
+    el.innerHTML=st.map(([naam,v,kl,geld,bij],i)=>`<div class="staafstap"><span>${naam}</span><b class="cijfer">${getal(v)}</b><div class="spoor"><i${geld?' class="rood"':''} style="width:${(v||0)/start*100}%"></i></div><small>${i?door(i):kl}${bij?(i||kl?'<br>':'')+bij:''}</small></div>`).join('');return}
   const W=1000,H=112,m=H/2,kol=W/n,h=v=>Math.max(3,(v||0)/start*(H-8))
   // vloeiende band door het midden van elke kolom; begin en eind lopen vlak door
   const x=i=>i*kol+kol/2,pt=[[0,h(st[0][1])],...st.map((s,i)=>[x(i),h(s[1])]),[W,h(st[n-1][1])]]
@@ -694,10 +765,10 @@ function trechter(st){
   for(let i=pt.length-1;i>0;i--){const [x1,h1]=pt[i],[x0,h0]=pt[i-1],c=(x0+x1)/2;onder+=`C${c},${m+h1/2} ${c},${m+h0/2} ${x0},${m+h0/2}`}
   const pad=`${boven}L${W},${m+pt.at(-1)[1]/2}${onder}Z`,geld=st[n-1][3]
   el.style.setProperty('--n',n)
-  el.innerHTML=`<div class="stappen">${st.map(([naam,v,kl,g])=>`<div class="stap${g?' geld':''}"><span>${naam}</span><b class="cijfer">${getal(v)}</b></div>`).join('')}</div>
+  el.innerHTML=`<div class="stappen">${st.map(([naam,v,kl,g,bij])=>`<div class="stap${g?' geld':''}"><span>${naam}</span><b class="cijfer">${getal(v)}</b>${bij?`<small>${bij}</small>`:''}</div>`).join('')}</div>
     <div class="band"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Trechter van ${esc(st[0][0])} tot ${esc(st[n-1][0])}">
-      <defs><clipPath id="geldstuk"><rect x="${W-kol}" y="0" width="${kol}" height="${H}"/></clipPath></defs>
-      <path d="${pad}" fill="#34343A"/>${geld?`<path d="${pad}" fill="#E30613" clip-path="url(#geldstuk)"/>`:''}
+      <defs><clipPath id="${id}-geld"><rect x="${W-kol}" y="0" width="${kol}" height="${H}"/></clipPath></defs>
+      <path d="${pad}" fill="#34343A"/>${geld?`<path d="${pad}" fill="#E30613" clip-path="url(#${id}-geld)"/>`:''}
       ${st.slice(1).map((_,i)=>`<line x1="${(i+1)*kol}" x2="${(i+1)*kol}" y1="0" y2="${H}" stroke="#141416" stroke-width="2" vector-effect="non-scaling-stroke"/>`).join('')}</svg></div>
     <div class="door">${st.map(([,,kl],i)=>`<div>${i?door(i):`<i>${kl}</i>`}</div>`).join('')}</div>`
 }
@@ -729,13 +800,13 @@ function teken(){
   if(reeks==='geld')kolommen('g-groei',nu,[['n','#E30613','Ontvangen']],euro,euroKort)
   else lijn('g-groei',nu,metToen?toen:[],bron[3],banden(nu))
   $('gr-tabel').innerHTML=`<div class="lijst">${rijen([...nu].reverse().map(r=>[datum(r.dag),bron[3](r.n)]),'Geen gegevens')}</div>`
-  const pd=c?.gebruik?.per_dag||[]
+  const pd=gebruikNu().sinds?c.gebruik.per_dag||[]:[]
   kolommen('g-actief',pd,[['gratis','#338ced','Gratis'],['betaald','#E30613','Betalend']],getal,getal)
-  $('ga-sub').textContent=c?.gebruik?.sinds?perKop():'Wordt gemeten vanaf de volgende app-versie'
+  $('ga-sub').textContent=gebruikNu().sinds?perKop():'Telt mee vanaf versie 1.0.3'
   /* advertenties: dezelfde lijn, met de dagen waarop een advertentie liep */
   const [ad]=helften(d.gekoppeld?d.per_dag:c?.accounts_per_dag||o?.per_dag)
   $('ad-gr-titel').textContent=d.gekoppeld?'Downloads per dag':'Nieuwe accounts per dag'
-  $('ad-gr-sub').textContent=banden(ad).length?'De grijze vlakken zijn de dagen waarop een advertentie liep':perKop()
+  $('ad-gr-sub').textContent=banden(ad).length?'De grijze vlakken zijn de dagen waarop een campagne liep':perKop()
   lijn('g-adv',ad,[],getal,banden(ad),true)
 }
 /** advertenties in beeld als [eerste index, laatste index, naam, baan]; banen zodat namen elkaar niet raken */
@@ -808,16 +879,16 @@ function kolommen(id,reeks,delen,fmt,fmtAs){
   el.innerHTML=s+'</svg>'
   el.querySelectorAll('.hit').forEach(r=>{r.onpointerenter=()=>{const i=+r.dataset.i;tip(el,x(i)+bw/2,y(tot(reeks[i])),datum(reeks[i].dag),delen.map(([sl,kleur,naam])=>[kleur,naam,fmt(reeks[i][sl])]))};r.onpointerleave=tipWeg})
 }
-let herteken;addEventListener('resize',()=>{clearTimeout(herteken);herteken=setTimeout(()=>{if(!$('app').hidden&&overzicht){toonOverzicht();toonAdv();teken()}},120)})
+let herteken;addEventListener('resize',()=>{clearTimeout(herteken);herteken=setTimeout(()=>{if(!$('app').hidden&&overzicht){toonOverzicht();toonAdv();teken();inzTeken?.()}},120)})
 
 /* ---------- gebruik ---------- */
 function toonGebruik(){
-  const gb=cijfers?.gebruik||{},gr=gb.groepen||{},a=gr.gratis,b=gr.betaald
+  const gb=gebruikNu(),gr=gb.groepen||{},a=gr.gratis,b=gr.betaald
   const perDag=x=>x?x.sec/Math.max(1,x.dagen):0
-  $('gb-zin').innerHTML=!gb.sinds?'Nog geen metingen. Dit vult zich vanaf de volgende app-versie.'
+  $('gb-zin').innerHTML=!gb.sinds?'ClipTV telt alleen bij klanten die daar ja op zeggen. Die vraag zit in versie 1.0.3.'
     :a&&b&&perDag(a)>0?`Betalende accounts kijken <b>${(perDag(b)/perDag(a)).toLocaleString('nl-NL',{maximumFractionDigits:1})}× zo lang</b> per dag als gratis accounts. Gemeten sinds ${datum(gb.sinds)}.`
     :`Hoe gratis en betalende accounts ClipTV gebruiken. Gemeten sinds ${datum(gb.sinds)}.`
-  $('nb-sub').textContent=per.tot?`Accounts die de app openden, ${bereik(perVan(),per.tot)}`:`Accounts die de app openden in de laatste ${periode} dagen`
+  $('nb-sub').textContent=(per.tot?`Accounts die de app openden, ${bereik(perVan(),per.tot)}`:`Accounts die de app openden in de laatste ${periode} dagen`)+(gb.sinds&&koppel?` · alleen wie ja zei: ${getal(koppel.toestemming_ja)} van ${getal(koppel.toestemming_ja+koppel.toestemming_nee)}`:'')
   $('nb-legenda').innerHTML=KIJK.map(([,n,k])=>`<span><i class="vak" style="background:${k}"></i>${n}</span>`).join('')
   const cel=(x,f)=>x?f(x):'<span style="color:var(--stil)">–</span>'
   const balk=x=>{const tot=x.live+x.film+x.serie+x.terug;return tot?`<div class="delen">${KIJK.filter(([s])=>x[s]>0).map(([s,n,k])=>`<i style="background:${k};width:${x[s]/tot*100}%" title="${n} ${Math.round(x[s]/tot*100)}%"></i>`).join('')}</div>`:'–'}
@@ -830,13 +901,13 @@ function toonGebruik(){
     ['Komen ze terug',terug],
     ['Gratis kijktijd raakte op',(x,gratis)=>gratis?`<b class="cijfer">${getal(x.grens)}</b><small>${pct(x.grens,x.accounts)} van de gratis accounts</small>`:'<span style="color:var(--stil)">Geen grens</span>'],
   ]
-  $('naast').innerHTML=!gb.sinds?'<p class="leeg">De app-versie die dit meet staat nog niet in de winkel.</p>'
+  $('naast').innerHTML=!gb.sinds?'<p class="leeg">Nog geen metingen</p>'
     :`<table class="naast"><thead><tr><th></th><th><i style="background:var(--blauw)"></i>Gratis</th><th><i style="background:var(--rood)"></i>Betalend</th></tr></thead><tbody>${R.map(([n,f])=>`<tr><td>${n}</td><td>${cel(a,x=>f(x,true))}</td><td>${cel(b,x=>f(x,false))}</td></tr>`).join('')}</tbody></table>`
-  const tel=gb.tellers||[],groep=(voor,betaald)=>{const m={};tel.filter(x=>x.k.startsWith(voor)&&(betaald==null||x.betaald===betaald)).forEach(x=>m[x.k.slice(voor.length)]=(m[x.k.slice(voor.length)]||0)+x.n);return Object.entries(m).sort((p,q)=>q[1]-p[1])}
+  const tel=gb.sinds?gb.tellers||[]:[],groep=(voor,betaald)=>{const m={};tel.filter(x=>x.k.startsWith(voor)&&(betaald==null||x.betaald===betaald)).forEach(x=>m[x.k.slice(voor.length)]=(m[x.k.slice(voor.length)]||0)+x.n);return Object.entries(m).sort((p,q)=>q[1]-p[1])}
   const metDeel=(l,namen)=>{const tot=som(l,x=>x[1]);return l.map(([k,n])=>[namen[k]||esc(k),n,pct(n,tot),getal(n)+' keer'])}
   $('gb-betaal').innerHTML=staven(metDeel(groep('betaal:',false),REDEN),'Nog geen metingen',true)
   $('gb-schermen').innerHTML=staven(metDeel(groep('scherm:'),SCHERM),'Nog geen metingen')
-  const ts=gb.toestel||{},tt=som(Object.values(ts),x=>x)
+  const ts=gb.sinds?gb.toestel||{}:{},tt=som(Object.values(ts),x=>x)
   $('gb-toestel').innerHTML=staven(['tv','telefoon','tablet','computer'].filter(k=>ts[k]).sort((p,q)=>ts[q]-ts[p]).map(k=>[SOORT[k],ts[k],pct(ts[k],tt),tijd(ts[k])]),'Nog geen metingen')
 }
 
@@ -884,10 +955,17 @@ async function klant(k){
   <p style="margin-top:10px">${planLabels(k)}</p>
   <h3>Abonnement</h3><div class="lijst" id="p-abo"><p class="leeg">Laden…</p></div><div id="p-geef"></div>
   <h3>Gebruik, laatste 30 dagen</h3><div id="p-gebruik"><p class="leeg">Laden…</p></div>
+  <div id="p-herkomst"></div>
   <h3>Betalingen</h3><div class="lijst" id="p-betalingen"><p class="leeg">Laden…</p></div>
-  <h3>Gegevens</h3><div class="lijst">${rijen([['Klant sinds',sinds(k.aangemaakt)],['Laatst actief',geleden(k.laatst_actief)],['Inloggen met',INLOG[k.inlog]||esc(k.inlog)],['Afspeellijsten',k.playlists]],'')}</div>
+  <h3>Gegevens</h3><div class="lijst" id="p-gegevens">${rijen([['Klant sinds',sinds(k.aangemaakt)],['Laatst actief',geleden(k.laatst_actief)],['Inloggen met',INLOG[k.inlog]||esc(k.inlog)],['Afspeellijsten',k.playlists]],'')}</div>
   <h3>Toestellen</h3><div class="lijst" id="p-toestellen"><p class="leeg">Laden…</p></div>`)
   rpc('beheer_klant_toestellen',{klant:k.id}).then(t=>$('p-toestellen').innerHTML=rijen(t.map(a=>[esc(a.naam),geleden(a.laatst_gezien)]),'Geen toestellen'),()=>$('p-toestellen').innerHTML='<p class="leeg">Laden lukte niet</p>')
+  const extra=hart?rpc('beheer_klant_extra',{klant:k.id}).catch(()=>null):Promise.resolve(null)
+  extra.then(x=>{if(!x||!$('p-herkomst'))return
+    const h=x.herkomst,ja=w=>w?'Ja':'Nee'
+    if(h)$('p-herkomst').innerHTML=`<h3>Kwam via</h3><div class="lijst">${rijen([[h.bron==='apple_ads'?'Apple Ads':h.bron==='link'?'Campagnelink':'Herkomst',h.bron==='organisch'?'Geen campagne herkend':h.bron==='onbekend'?'Onbekend':esc(h.naam||h.campagne||'–')],...(h.woord?[['Zoekwoord',esc(h.woord)]]:[]),...(h.land?[['Land',esc(landNaam(h.land))]]:[])],'')}</div>`
+    const g=[...(x.meten==null?[]:[['Kijkgedrag meten',ja(x.meten)]]),...(x.nieuws==null?[]:[['Berichten ontvangen',ja(x.nieuws)]])]
+    if(g.length)$('p-gegevens').insertAdjacentHTML('beforeend',rijen(g,''))})
   try{const c=await rpc('beheer_klant_cijfers',{klant:k.id}),s=c.soorten||{},dg=c.dagen||[],tot=som(dg,d=>d.sec),ab=c.abonnement
     // 30 dagen als staafjes: blauw = dag waarop de gratis tijd opraakte
     const perDag={};dg.forEach(d=>perDag[String(d.dag).slice(0,10)]=d);const max=Math.max(1,...dg.map(d=>d.sec))
@@ -898,12 +976,13 @@ async function klant(k){
     $('p-abo').innerHTML=rijen([...(ab?.product?[['Gekocht via '+esc(WINKEL[ab.winkel]||ab.winkel||'de winkel')+(ab.sandbox?' · proefaankoop':'')+(/CANCEL|BILLING/.test(ab.laatste||'')?' · opgezegd':''),ab.verloopt?'tot '+sinds(ab.verloopt):'–']]:[]),
       ...(loopt?[['Gekregen: '+(PLAN[ab.gegeven]||esc(ab.gegeven)),ab.gegeven_tot?'tot '+sinds(ab.gegeven_tot):'zonder einddatum']]:[])],'Gratis, geen abonnement')
     geefKnoppen(k,loopt?ab:null)
+    if(ab?.product)extra.then(x=>{const op=x?.meldingen?.find(m=>m.soort==='CANCELLATION');if(op&&$('p-abo'))$('p-abo').insertAdjacentHTML('beforeend',rijen([['Opgezegd op '+sinds(op.op),OPZEG[op.reden]||'Onbekend']],''))})
     $('p-betalingen').innerHTML=rijen([...(c.betalingen||[]).map(b=>[sinds(b.op)+(b.soort==='terugbetaling'?' · terugbetaald':'')+(b.sandbox?' · proefaankoop':''),b.munt==='EUR'?euro(b.bedrag):esc(b.munt||'')+' '+Number(b.bedrag).toLocaleString('nl-NL',{minimumFractionDigits:2})])],'Nog geen betalingen')}
   catch{$('p-gebruik').innerHTML=$('p-betalingen').innerHTML=$('p-abo').innerHTML='<p class="leeg">Nog niet beschikbaar</p>'}
 }
 const planLabels=k=>`<span class="label ${k.plan}">${PLAN[k.plan]||esc(k.plan)}</span>${k.gegeven&&!isGekocht(k)?'<span class="label" style="margin-left:6px">Gekregen</span>':''}${isKans(k)?'<span class="label kans">Warme kans</span>':''}`
 const KRUIS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
-function openPaneel(html){$('paneel').innerHTML=`<button class="sluit" id="sluit" aria-label="Sluiten">${KRUIS}</button>`+html;$('venster').classList.add('aan');$('sluit').onclick=sluit}
+function openPaneel(html,breed){$('paneel').classList.toggle('breed',!!breed);$('paneel').innerHTML=`<button class="sluit" id="sluit" aria-label="Sluiten">${KRUIS}</button>`+html;$('venster').classList.add('aan');$('sluit').onclick=sluit}
 let meldTimer
 function meld(t){const m=$('melding');m.textContent=t;m.classList.add('aan');clearTimeout(meldTimer);meldTimer=setTimeout(()=>m.classList.remove('aan'),4200)}
 /** rij knoppen waarvan er één aan staat; geeft een functie terug die de keuze leest */
@@ -1036,7 +1115,13 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 
 /* ---------- advertenties ---------- */
 let adv=null
-async function laadAdv(){try{adv=await rpc('beheer_advertenties')}catch(e){if(e.message==='uit')return naarInlog();if(e instanceof TypeError)return;adv=null};toonAdv()}
+async function laadAdv(){
+  try{adv=await rpc('beheer_campagnes');hart=true}
+  catch(e){if(e.message==='uit')return naarInlog();if(e instanceof TypeError)return
+    adv=null
+    if(e.message==='nogniet'){hart=false;try{adv=await rpc('beheer_advertenties')}catch(f){if(f.message==='uit')return naarInlog()}}}
+  toonAdv()
+}
 const deel=(a,b,f=euro)=>a>0&&b>0?f(a/b):'–'
 function toonAdv(){
   if(!overzicht)return
@@ -1044,7 +1129,7 @@ function toonAdv(){
   const basis=d.gekoppeld?['download',d.periode,'downloads']:['nieuw account',nieuw,'nieuwe accounts']
   $('ad-zin').innerHTML=!c?'Nog niet beschikbaar: database-stap 021 staat nog niet live.'
     :u?`${perIn()} <b>${euro(u)}</b> uitgegeven`+(basis[1]?`. Dat is <b>${euro(u/basis[1])}</b> per ${basis[0]}`:'')+(g.nieuw_betalend?` en <b>${euro(u/g.nieuw_betalend)}</b> per nieuwe betalende klant`:'')+'.'
-    :adv?.length?`${perIn().replace(/^In /,'In de laatste ')} liep er geen advertentie.`:'Zet hier neer wat je aan advertenties uitgeeft. Dan zie je wat een download en een betalende klant je kosten.'
+    :adv?.length?`${perIn().replace(/^In /,'In de laatste ')} liep er geen betaalde campagne.`:'Maak er één per advertentie, filmpje of post. Je krijgt een eigen link en ziet wat hij oplevert.'
   $('ad-nieuw').hidden=!c
   $('ad-kern').innerHTML=[
     ['Uitgegeven',c?euro(u):'–',c?(toen?`${euro(toen)} in ${ervoor()}`:u?`Niets in ${ervoor()}`:''):''],
@@ -1055,8 +1140,8 @@ function toonAdv(){
 
   /* per advertentie: tijdens de looptijd naast de even lange tijd vlak ervoor */
   const l=adv||[],nu=iso(new Date()),dl=d.gekoppeld,wat=dl?'downloads':'accounts'
-  $('ad-sub').textContent=l.length?'De pijl vergelijkt met de even lange tijd vlak voor de advertentie':''
-  $('ad-kolommen').innerHTML=l.length?[['Advertentie'],['Looptijd'],['Uitgegeven','r'],[dl?'Downloads':'Nieuwe accounts','r'],[dl?'Per extra download':'Per extra account','r'],['Nieuwe betalende klanten','r']].map(([n,k])=>`<th class="${k||''}"><button disabled>${n}</button></th>`).join(''):''
+  $('ad-sub').textContent=l.length?'De pijl vergelijkt met de even lange tijd vlak voor de campagne'+(hart?'. Zeker hiervandaan: klanten die ja zeiden op meten':''):''
+  $('ad-kolommen').innerHTML=l.length?[['Campagne'],['Looptijd'],['Uitgegeven','r'],[dl?'Downloads':'Nieuwe accounts','r'],[dl?'Per extra download':'Per extra account','r'],['Nieuwe betalende klanten','r'],...(hart?[['Zeker hiervandaan','r']]:[])].map(([n,k])=>`<th class="${k||''}"><button disabled>${n}</button></th>`).join(''):''
   const pijl=(n,toen)=>{const v=n-toen;return !v||x_gepland?'':`<small class="${v>0?'op':'neer'}" title="${getal(toen)} in de even lange tijd ervoor">${v>0?'▲':'▼'} ${toen?Math.round(Math.abs(v)/toen*100)+'%':getal(Math.abs(v))}</small>`}
   let x_gepland=false
   $('ad-tabel').innerHTML=l.map((x,i)=>{x_gepland=x.van>nu
@@ -1064,40 +1149,244 @@ function toonAdv(){
     return `<tr data-i="${i}"><td><b>${esc(x.naam||KANAAL[x.kanaal]||x.kanaal)}</b>${x.naam?`<small>${esc(KANAAL[x.kanaal]||x.kanaal)}</small>`:''}</td><td>${bereik(x.van,x.tot)}${stand}</td>
       <td class="r cijfer">${euro(uitg)}${uitg<Number(x.bedrag)?`<small>van ${euro(x.bedrag)}</small>`:''}</td>
       <td class="r cijfer">${x_gepland?'–':getal(n)+pijl(n,Number(x[wat+'_ervoor']))}</td><td class="r cijfer">${deel(uitg,extra)}</td>
-      <td class="r cijfer">${x_gepland?'–':getal(x.betalend)+pijl(Number(x.betalend),Number(x.betalend_ervoor))}</td></tr>`}).join('')
-  document.querySelectorAll('#ad-tabel tr').forEach(r=>r.onclick=()=>advFormulier(l[+r.dataset.i]))
+      <td class="r cijfer">${x_gepland?'–':getal(x.betalend)+pijl(Number(x.betalend),Number(x.betalend_ervoor))}</td>${hart?`<td class="r cijfer">${Number(x.zeker_accounts)?`${meer(x.zeker_accounts,'account','accounts')}<small>${getal(x.zeker_betalend)} betalend</small>`:'–'}</td>`:''}</tr>`}).join('')
+  document.querySelectorAll('#ad-tabel tr').forEach(r=>r.onclick=()=>hart?campagne(l[+r.dataset.i]):advFormulier(l[+r.dataset.i]))
   const leeg=$('ad-leeg');leeg.hidden=l.length>0
-  leeg.innerHTML=!c||adv===null?'<p>Nog niet beschikbaar</p>':'<b>Nog geen advertenties</b><p>Voeg toe wat je bij Apple, Google of Meta uitgeeft, met de dagen waarop de advertentie liep.</p><button class="knop klein" id="ad-eerste">Advertentie toevoegen</button>'
+  leeg.innerHTML=!c||adv===null?'<p>Nog niet beschikbaar</p>':'<b>Nog geen campagnes</b><p>Voeg een advertentie, filmpje of post toe, met de dagen waarop hij liep.</p><button class="knop klein" id="ad-eerste">Campagne toevoegen</button>'
   if($('ad-eerste'))$('ad-eerste').onclick=()=>advFormulier()
 }
 $('ad-nieuw').onclick=()=>advFormulier()
+/** "Filmpje: TV koppelen!" → "filmpje-tv-koppelen" */
+const alsCode=(s,eind)=>{const k=String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-/,'').slice(0,30);return eind?k.replace(/-$/,''):k}
 function advFormulier(x){
-  const nu=iso(new Date())
-  openPaneel(`<h2>${x?'Advertentie wijzigen':'Advertentie toevoegen'}</h2><form>
-    <label>Kanaal</label><div class="keuze vol" id="a-kanaal"></div>
-    <label for="a-naam">Naam</label><input class="veld" id="a-naam" maxlength="80" value="${esc(x?.naam||'')}" placeholder="Bijvoorbeeld: zoekwoorden Nederland">
+  const nu=iso(new Date()),auto=x?.automatisch===true
+  openPaneel(`<h2>${x?'Campagne wijzigen':'Campagne toevoegen'}</h2><form>
+    ${auto?'':'<label>Kanaal</label><div class="keuze vol" id="a-kanaal"></div>'}
+    <label for="a-naam">Naam</label><input class="veld" id="a-naam" maxlength="80" value="${esc(x?.naam||'')}" placeholder="Bijvoorbeeld: filmpje tv koppelen">
+    ${auto?`<p class="uitleg">Bedrag en looptijd komen vanzelf van ${KANAAL[x.kanaal]||esc(x.kanaal)}.</p>`:`${hart?`<label for="a-code">Eigen link</label><div class="voorlink"><span>cliptv.app/ga/?c=</span><input class="veld" id="a-code" maxlength="30" autocapitalize="off" autocomplete="off" spellcheck="false" value="${esc(x?.code||'')}" placeholder="filmpje-tv"></div>
+    <p class="uitleg">Zet deze link bij het filmpje of de post. Zo tellen klikken en downloads bij deze campagne.</p>`:''}
     <div class="twee"><div><label for="a-van">Eerste dag</label><input class="veld" type="date" id="a-van" value="${x?.van||nu}"></div><div><label for="a-tot">Laatste dag</label><input class="veld" type="date" id="a-tot" value="${x?.tot||erbij(nu,6)}"></div></div>
-    <label for="a-bedrag">Uitgegeven over de hele looptijd</label><div class="voor"><span>€</span><input class="veld" id="a-bedrag" inputmode="decimal" value="${x?Number(x.bedrag).toLocaleString('nl-NL',{minimumFractionDigits:Number(x.bedrag)%1?2:0,maximumFractionDigits:2,useGrouping:false}):''}"></div>
-    <p class="fout" id="a-fout" hidden></p><button class="knop vol" id="a-ok">Bewaren</button>${x?'<button type="button" class="knop gevaar" id="a-weg">Verwijderen</button>':''}</form>`)
-  const kanaal=keuzeRij($('a-kanaal'),Object.entries(KANAAL),x?.kanaal||'apple')
+    <label for="a-bedrag">Kosten over de hele looptijd (0 mag ook)</label><div class="voor"><span>€</span><input class="veld" id="a-bedrag" inputmode="decimal" value="${x?Number(x.bedrag).toLocaleString('nl-NL',{minimumFractionDigits:Number(x.bedrag)%1?2:0,maximumFractionDigits:2,useGrouping:false}):''}"></div>`}
+    <p class="fout" id="a-fout" hidden></p><button class="knop vol" id="a-ok">Bewaren</button>${x&&!auto?'<button type="button" class="knop gevaar" id="a-weg">Verwijderen</button>':''}</form>`)
+  const kanaal=auto?()=>x.kanaal:keuzeRij($('a-kanaal'),Object.entries(KANAAL),x?.kanaal||'apple'),code=$('a-code')
   $('paneel').querySelector('form').oninput=()=>toon('a-fout','')
+  let eigen=!!x
+  if(code){$('a-naam').addEventListener('input',()=>{if(!eigen)code.value=alsCode($('a-naam').value,true)});code.addEventListener('input',()=>{eigen=true;code.value=alsCode(code.value)})}
   const klaar=t=>{sluit();meld(t);laadAdv();laad()}
   $('paneel').querySelector('form').onsubmit=async e=>{e.preventDefault()
-    const bedrag=Number($('a-bedrag').value.replace(/[€\s]/g,'').replace(/\.(?=\d{3}\b)/g,'').replace(',','.'))
-    if(!$('a-van').value||!$('a-tot').value)return toon('a-fout','Vul de eerste en laatste dag in.')
-    if($('a-tot').value<$('a-van').value)return toon('a-fout','De laatste dag ligt voor de eerste dag.')
-    if($('a-bedrag').value.trim()===''||!isFinite(bedrag)||bedrag<0)return toon('a-fout','Vul het uitgegeven bedrag in.')
+    let van=x?.van,tot=x?.tot,bedrag=Number(x?.bedrag||0)
+    if(!auto){
+      van=$('a-van').value;tot=$('a-tot').value;bedrag=Number($('a-bedrag').value.replace(/[€\s]/g,'').replace(/\.(?=\d{3}\b)/g,'').replace(',','.'))
+      if(!van||!tot)return toon('a-fout','Vul de eerste en laatste dag in.')
+      if(tot<van)return toon('a-fout','De laatste dag ligt voor de eerste dag.')
+      if($('a-bedrag').value.trim()===''||!isFinite(bedrag)||bedrag<0)return toon('a-fout','Vul het bedrag in (0 mag ook).')}
     $('a-ok').disabled=true;toon('a-fout','')
-    try{const r=await rpc('beheer_advertentie_bewaar',{p_id:x?.id||null,p_kanaal:kanaal(),p_naam:$('a-naam').value,p_van:$('a-van').value,p_tot:$('a-tot').value,p_bedrag:bedrag})
+    try{const r=await rpc(hart?'beheer_campagne_bewaar':'beheer_advertentie_bewaar',{p_id:x?.id||null,p_kanaal:kanaal(),p_naam:$('a-naam').value,p_van:van,p_tot:tot,p_bedrag:bedrag,...(hart?{p_code:code?alsCode(code.value,true):x?.code||''}:{})})
       if(!r?.ok){toon('a-fout',r?.melding||'Bewaren lukte niet.');$('a-ok').disabled=false;return}
-      klaar(x?'Advertentie bijgewerkt':'Advertentie toegevoegd')}
+      klaar(x?'Campagne bijgewerkt':'Campagne toegevoegd')}
     catch(f){if(f.message==='uit')return naarInlog();toon('a-fout','Bewaren lukte niet. Probeer het opnieuw.');$('a-ok').disabled=false}}
-  if(x)$('a-weg').onclick=async()=>{const b=$('a-weg')
+  if($('a-weg'))$('a-weg').onclick=async()=>{const b=$('a-weg')
     if(b.dataset.zeker!=='1'){b.dataset.zeker='1';b.textContent='Zeker weten? Verwijder';return}
     b.disabled=true
-    try{await rpc('beheer_advertentie_weg',{p_id:x.id});klaar('Advertentie verwijderd')}catch(f){if(f.message==='uit')return naarInlog();b.disabled=false}}
+    try{await rpc('beheer_advertentie_weg',{p_id:x.id});klaar('Campagne verwijderd')}catch(f){if(f.message==='uit')return naarInlog();b.disabled=false}}
   $('a-naam').focus()
 }
+/** stappen onder elkaar met het deel dat doorgaat: [naam, aantal] */
+const trap=l=>l.map(([n,v],i)=>`<div class="staafstap"><span>${n}</span><b class="cijfer">${i?`<small style="display:inline;font-weight:500;margin-right:10px">${pct(v,l[i-1][1])}</small>`:''}${getal(v)}</b><div class="spoor"><i${i===l.length-1?' class="rood"':''} style="width:${v/Math.max(1,l[0][1])*100}%"></i></div></div>`).join('')
+/** één campagne: van gezien tot betalend, de eigen link, de kosten en de zoekwoorden */
+function campagne(x){
+  const n=s=>Number(x[s]||0),nu=iso(new Date()),gepland=x.van>nu,loopt=!gepland&&x.tot>=nu,link=x.code?'https://cliptv.app/ga/?c='+x.code:null,per=k=>k>0?euro(n('uitgegeven')/k):'–'
+  const st=[];if(n('vertoningen'))st.push(['Gezien',n('vertoningen')])
+  if(n('tikken'))st.push(['Getikt',n('tikken')]);else if(n('klikken'))st.push(['Link geopend',n('klikken')])
+  if(n('apple_downloads')||n('link_downloads'))st.push(['Gedownload',n('apple_downloads')||n('link_downloads')])
+  if(n('zeker_accounts'))st.push(['Account gemaakt',n('zeker_accounts')],['Betalend',n('zeker_betalend')])
+  const naast=(a,b)=>`${getal(n(a))}<small>${n(b)||n(a)?(n(a)-n(b)?`${n(a)>n(b)?'▲':'▼'} `:'')+'was '+getal(n(b)):''}</small>`
+  openPaneel(`<h2>${esc(x.naam||KANAAL[x.kanaal]||x.kanaal)}</h2>
+    <p style="margin-top:10px">${loopt?'<span class="label loopt">Loopt</span> ':gepland?'<span class="label">Gepland</span> ':''}<span class="label">${KANAAL[x.kanaal]||esc(x.kanaal)}</span>${x.automatisch?' <span class="label">Kosten automatisch</span>':''}</p>
+    <p class="sub" style="margin-top:8px">${bereik(x.van,x.tot)}</p>
+    ${link?`<h3>Eigen link</h3><div class="linkvak"><span>${esc(link.replace('https://',''))}</span><button class="knop klein" id="c-kopie">Kopieer</button></div>${koppel&&!koppel.apple_pt?'<button class="let" id="c-pt">Vul het Apple-nummer in om downloads per link te zien</button>':''}`:''}
+    ${st.length>1?`<h3>Van gezien tot betalend</h3>${trap(st)}<p class="voet">Accounts en betalend zijn alleen klanten die ja zeiden op meten.${x.code?' Apple toont downloads per link vanaf 5.':''}</p>`:''}
+    <h3>Wat het kost</h3><div class="lijst">${rijen([['Uitgegeven',euro(n('uitgegeven'))+(n('uitgegeven')<n('bedrag')?`<small>van ${euro(x.bedrag)}</small>`:'')],...(n('uitgegeven')?[['Per '+(n('tikken')?'tik':'klik'),per(n('tikken')||n('klikken'))],['Per download',per(n('apple_downloads')||n('link_downloads'))],['Per account',per(n('zeker_accounts'))],['Per betalende klant',per(n('zeker_betalend'))]]:[]),['Opgeleverd door herkende klanten',n('zeker_accounts')?euro(n('zeker_ontvangen')):'–']],'')}</div>
+    <div id="c-woorden"></div>
+    ${gepland?'':`<h3>In dezelfde tijd</h3><div class="lijst">${rijen([['Downloads',naast('downloads','downloads_ervoor')],['Accounts',naast('accounts','accounts_ervoor')],['Betalend',naast('betalend','betalend_ervoor')]],'')}</div><p class="voet">Alle nieuwe klanten, naast de even lange tijd ervoor.</p>`}
+    <div class="knoppen"><button class="knop klein grijs" id="c-wijzig">Wijzigen</button></div>`,true)
+  $('c-wijzig').onclick=()=>advFormulier(x)
+  if(link)$('c-kopie').onclick=async()=>{try{await navigator.clipboard.writeText(link);meld('Link gekopieerd')}catch{}}
+  if($('c-pt'))$('c-pt').onclick=()=>{sluit();naar('koppelingen')}
+  if(x.kanaal==='apple'&&x.automatisch)rpc('beheer_zoekwoorden',{p_id:x.id}).then(l=>{if(!$('c-woorden'))return
+    $('c-woorden').innerHTML=`<h3>Zoekwoorden</h3><div class="lijst">${staven(l.map(w=>[esc(w.zoekwoord),Number(w.kosten),euro(w.kosten),`${meer(w.downloads,'download','downloads')} · ${getal(w.betalend)} betalend`,Number(w.betalend)>0]),'Nog geen zoekwoorden met kosten')}</div>${l.some(w=>Number(w.betalend)>0)?'<p class="voet">Rood leverde een betalende klant op.</p>':''}`}).catch(()=>{})
+}
+
+/* ---------- sinds SQL 023: koppelingen, berichten en de drie inzichten ---------- */
+const meer=(n,een,veel)=>getal(n)+' '+(Number(n)===1?een:veel)
+/* er wordt pas gemeten als klanten in ClipTV ja zeggen (vanaf versie 1.0.3); oudere tellingen tonen we niet */
+function gebruikNu(){const g=cijfers?.gebruik||{};return koppel?.toestemming_ja>0?g:{...g,sinds:null}}
+const NOGNIET='<div class="blok leegvak"><b>Staat klaar, nog niet live</b><p>Dit werkt zodra de nieuwe serverversie live staat.</p></div>'
+const leegVak=(kop,uitleg)=>`<div class="blok leegvak"><b>${kop}</b><p>${uitleg}</p></div>`
+const tegels=l=>`<div class="kern">${l.map(([n,w,k])=>`<div class="tegel"><span>${n}</span><b class="cijfer">${w}</b><svg></svg><small>${k||''}</small></div>`).join('')}</div>`
+
+async function laadKoppel(){
+  try{koppel=await rpc('beheer_koppelingen')}
+  catch(e){if(e.message==='uit')return naarInlog();if(e instanceof TypeError)return;if(e.message==='nogniet'){hart=false;koppel=null}}
+  toonKoppel();if(overzicht){toonOverzicht();toonGebruik();teken()}
+}
+function toonKoppel(){
+  const el=$('ko-in'),k=koppel
+  if(!k){$('ko-zin').textContent='';el.innerHTML=hart===false?NOGNIET:'<p class="leeg">Laden…</p>';return}
+  const mist=n=>{const m=n.filter(x=>(k.ontbreekt||[]).includes(x));return m.length?['wacht','Nog in te vullen: '+m.join(', ')]:null}
+  const haal=(w,n)=>{const m=mist(n);if(m)return m;const s=k.stand?.[w];return !s?['wacht','Nog niet opgehaald']:s.fout?['fout',s.fout]:['goed','Opgehaald '+(s.op?standTekst(s.op):'–')+(s.tot?', t/m '+datum(s.tot):'')]}
+  const laatst=k.laatste_melding||k.laatste_betaling,ja=Number(k.toestemming_ja||0),nee=Number(k.toestemming_nee||0)
+  const groepen=[
+    ['Winkels',[['Downloads App Store',haal('APP_STORE',['ASC_P8','ASC_VENDOR'])],['App Store-cijfers',haal('ANALYSE',['ASC_P8'])],['Recensies App Store',haal('RECENSIES',['ASC_P8'])],['Recensies Google Play',haal('RECENSIES',['PLAY_SLEUTEL'])],
+      ['Betalingen',k.betaalfouten?['fout',meer(k.betaalfouten,'melding','meldingen')+' niet verwerkt in 7 dagen']:laatst?['goed','Laatste melding '+standTekst(laatst)]:['wacht','Klaar voor de eerste betaling']]]],
+    ['Advertenties',[['Apple Ads',haal('ADS_APPLE',['ADS_CLIENT_ID','ADS_TEAM_ID','ADS_KEY_ID','ADS_SLEUTEL'])],['Meta',haal('ADS_META',['META_ACCOUNT','META_TOKEN'])],['Google Ads',haal('ADS_GOOGLE',['GADS_KLANT','GADS_DEV_TOKEN','GADS_CLIENT_ID','GADS_CLIENT_SECRET','GADS_REFRESH'])]]],
+    ['Klanten',[['Kijkgedrag',ja+nee?['goed',`${getal(ja)} van ${getal(ja+nee)} zeiden ja`]:['wacht','Komt met ClipTV 1.0.3']],['Herkomst',k.herkomst?['goed','Bekend van '+meer(k.herkomst,'klant','klanten')]:['wacht','Komt met ClipTV 1.0.3']],
+      ['Berichten naar iPhone',mist(['APNS_KEY','APNS_KEY_ID'])||['goed',meer(k.push,'toestel','toestellen')+' aangemeld']],['Berichten naar Android',mist(['FCM_SLEUTEL'])||['goed','Klaar']],['Elk uur ophalen',mist(['KLOK_GEHEIM'])||['goed','Aan']]]]]
+  const alle=groepen.flatMap(g=>g[1]),goed=alle.filter(x=>x[1][0]==='goed').length,fout=alle.filter(x=>x[1][0]==='fout').length
+  $('ko-zin').innerHTML=`<b>${goed}</b> van ${alle.length} koppelingen werken`+(fout?`, <b>${fout}</b> ${fout===1?'geeft':'geven'} een fout.`:'.')
+  const oud=$('ko-pt')?.value
+  el.innerHTML=`<div class="rij r-3">${groepen.map(([n,l])=>`<div class="blok"><h2 style="margin-bottom:12px">${n}</h2>${l.map(([naam,[st,tk]])=>`<div class="punt"><i class="${st==='goed'?'goed':st==='fout'?'fout':'rustig'}"></i><b>${naam}</b><p>${esc(tk)}</p></div>`).join('')}</div>`).join('')}</div>
+    <div class="blok" style="max-width:620px"><h2>Apple-nummer voor campagnelinks</h2><p class="sub">App Store Connect › App Analytics › Acquisitie › Campagnes. Het getal achter pt= in de link.</p>
+    <form id="ko-vorm" style="display:flex;gap:8px;margin-top:14px"><input class="veld" id="ko-pt" inputmode="numeric" aria-label="Apple-nummer" placeholder="Nummer" style="margin:0" value="${esc(oud??k.apple_pt??'')}"><button class="knop klein grijs" style="height:46px">Bewaar</button></form><p class="fout" id="ko-fout" style="margin:10px 0 0" hidden></p></div>`
+  $('ko-vorm').onsubmit=async e=>{e.preventDefault();toon('ko-fout','')
+    try{const r=await rpc('beheer_instelling',{p_sleutel:'apple_pt',p_waarde:$('ko-pt').value.trim()});if(!r?.ok)return toon('ko-fout',r?.melding||'Bewaren lukte niet.');meld('Bewaard');laadKoppel()}
+    catch(f){if(f.message==='uit')return naarInlog();toon('ko-fout','Bewaren lukte niet. Probeer het opnieuw.')}}
+}
+
+/* berichten naar klanten die daar in ClipTV ja op zeiden */
+let brieven=null
+async function laadBerichten(){
+  try{brieven=await rpc('beheer_berichten')}
+  catch(e){if(e.message==='uit')return naarInlog();if(e instanceof TypeError)return;brieven=null;if(e.message==='nogniet')hart=false}
+  toonBerichten()
+}
+function toonBerichten(){
+  const b=brieven,el=$('br-in'),bereikt=Number(b?.bereik?.alle?.accounts||0)
+  $('br-nieuw').hidden=!b||!Number(b.bereik?.alle?.toestellen||0)
+  $('br-zin').innerHTML=b&&bereikt?`Je bereikt <b>${meer(bereikt,'klant','klanten')}</b> op de telefoon of tablet. Zij zeiden ja op nieuws.`:''
+  if(!b){el.innerHTML=hart===false?NOGNIET:'<p class="leeg">Laden…</p>';return}
+  if(!Number(b.toestellen)&&!b.lijst?.length){el.innerHTML=leegVak('Nog niemand om te bereiken','Klanten kiezen zelf of ze berichten willen. Die vraag zit in ClipTV vanaf versie 1.0.3.');return}
+  el.innerHTML=`<div class="blok" style="max-width:720px"><h2>Wie je bereikt</h2><div class="lijst" style="margin-top:10px">${staven(Object.entries(MAILGROEP).map(([g,n])=>[n,Number(b.bereik?.[g]?.accounts||0),getal(b.bereik?.[g]?.accounts)]),'')}</div></div>
+    ${b.lijst?.length?`<h2 class="kopje">Verstuurd</h2>${b.lijst.map(v=>`<article class="bericht"><header><b>${esc(v.titel)}</b><span>${standTekst(v.op)}</span></header><p>${esc(v.tekst)}</p><span class="label">${MAILGROEP[v.groep]||esc(v.groep)}</span><span class="label ${v.klaar&&!v.mislukt?'loopt':'let-op'}">${getal(v.gelukt)} van ${getal(v.toestellen)} verstuurd</span>${v.klaar?'':'<span class="label let-op">Niet afgemaakt</span>'}</article>`).join('')}`:''}`
+}
+async function push(body){
+  const t=await token();if(!t)throw new Error('uit')
+  const r=await fetch(SB+'/functions/v1/push',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(body)})
+  if(r.status===404)throw new Error('nogniet')
+  const d=await r.json().catch(()=>null);if(!d?.ok)throw Object.assign(new Error('melding'),{tekst:d?.melding||d?.fout||'Versturen lukte niet.'});return d
+}
+$('br-nieuw').onclick=()=>{
+  const nr=crypto.randomUUID()   // één nummer per bericht: twee keer drukken stuurt één keer
+  const veld=(id,n,max,groot)=>`<label for="${id}">${n}</label><div class="telveld">${groot?`<textarea class="veld" id="${id}" maxlength="${max}"></textarea>`:`<input class="veld" id="${id}" maxlength="${max}">`}<small data-tel="${id}"></small></div>`
+  openPaneel(`<h2>Bericht maken</h2><form>
+    <label for="b-groep">Aan</label><select class="veld" id="b-groep">${Object.entries(MAILGROEP).map(([g,n])=>`<option value="${g}">${n} (${getal(brieven.bereik?.[g]?.accounts)})</option>`).join('')}</select>
+    <label>Bij tikken opent</label><div class="keuze vol" id="b-doel"></div>
+    <h3>Nederlands</h3>${veld('b-titel','Titel',60)}${veld('b-tekst','Bericht',180,1)}
+    <h3>Engels</h3><p class="uitleg">Voor iedereen die ClipTV niet in het Nederlands gebruikt.</p>${veld('b-titel-en','Titel',60)}${veld('b-tekst-en','Bericht',180,1)}
+    <button type="button" class="knop klein grijs" id="b-vertaal" style="margin-bottom:16px" hidden>Vertaal uit het Nederlands</button>
+    <h3>Zo ziet het eruit</h3><div class="zoziet"><img src="../img/cliptv-icoon-64.png" alt=""><div><b id="b-zt"></b><p id="b-zb"></p></div></div>
+    <p class="fout" id="b-fout" hidden></p>
+    <button type="button" class="knop vol grijs" id="b-proef">Eerst naar mijn eigen telefoon</button><button class="knop vol" id="b-ok" style="margin-top:10px">Versturen</button></form>`,true)
+  const doel=keuzeRij($('b-doel'),[['','ClipTV'],['abonnement','Abonnementen']],''),w=id=>$(id).value.trim(),wie=()=>brieven.bereik?.[$('b-groep').value]||{}
+  let bezig=false
+  const kijk=()=>{
+    for(const s of $('paneel').querySelectorAll('[data-tel]')){const v=$(s.dataset.tel),over=v.maxLength-v.value.length;s.textContent=over<v.maxLength/4?over:''}
+    $('b-zt').textContent=w('b-titel')||'Titel';$('b-zb').textContent=w('b-tekst')||'Bericht'
+    const nl=w('b-titel')&&w('b-tekst');$('b-proef').disabled=$('b-vertaal').disabled=!nl||bezig
+    $('b-ok').disabled=!nl||!w('b-titel-en')||!w('b-tekst-en')||bezig||!Number(wie().toestellen||0)
+    $('b-ok').dataset.zeker='';$('b-ok').textContent='Versturen'}
+  $('paneel').querySelector('form').oninput=()=>{toon('b-fout','');kijk()};kijk()
+  const stuur=async(body,klaar)=>{bezig=true;kijk();toon('b-fout','')
+    try{klaar(await push(body))}catch(e){if(e.message==='uit')return naarInlog();toon('b-fout',e.tekst||(e.message==='nogniet'?'Versturen staat nog niet live op de server.':'Versturen lukte niet. Kijk eerst bij Verstuurd voordat je het opnieuw probeert.'))}
+    bezig=false;if($('b-ok'))kijk()}
+  $('b-proef').onclick=()=>stuur({actie:'proef',titel:w('b-titel'),tekst:w('b-tekst'),doel:doel()},()=>meld('Proefbericht verstuurd'))
+  $('paneel').querySelector('form').onsubmit=e=>{e.preventDefault();const b=$('b-ok');if(b.disabled)return
+    if(b.dataset.zeker!=='1'){b.dataset.zeker='1';b.textContent=`Zeker weten? Verstuur naar ${meer(wie().accounts,'klant','klanten')}`;return}
+    stuur({actie:'stuur',id:nr,groep:$('b-groep').value,titel:w('b-titel'),tekst:w('b-tekst'),titel_en:w('b-titel-en'),tekst_en:w('b-tekst-en'),doel:doel()},v=>{sluit();meld(`Verstuurd: ${getal(v.gelukt)} van ${getal(v.toestellen)}`);laadBerichten()})}
+  /* vertalen gebeurt in Chrome zelf, er gaat geen tekst naar buiten; andere browsers tonen de knop niet */
+  if('Translator' in self)Translator.availability({sourceLanguage:'nl',targetLanguage:'en'}).then(s=>{if(s!=='unavailable'&&$('b-vertaal'))$('b-vertaal').hidden=false}).catch(()=>{})
+  $('b-vertaal').onclick=async()=>{const b=$('b-vertaal');b.disabled=true;b.textContent='Bezig…'
+    try{const v=await Translator.create({sourceLanguage:'nl',targetLanguage:'en'});$('b-titel-en').value=(await v.translate(w('b-titel'))).slice(0,60);$('b-tekst-en').value=(await v.translate(w('b-tekst'))).slice(0,180)}
+    catch{toon('b-fout','Vertalen lukte niet. Vul het Engels zelf in.')}
+    b.textContent='Vertaal uit het Nederlands';kijk()}
+  $('b-titel').focus()
+}
+
+/* inzichten: laden zodra je het scherm opent of de periode wisselt */
+const INZICHT={splits:()=>['beheer_splits',{p_op:splitsOp,dagen:per.dagen,p_tot:per.tot},toonSplits],blijven:()=>['beheer_blijven',{},toonBlijven],winkel:()=>['beheer_winkel',{dagen:per.dagen,p_tot:per.tot},toonWinkel]}
+let inzNr=0,inzTeken=null
+async function laadInzicht(){
+  inzTeken=null;const nr=++inzNr,s=document.querySelector('.scherm.aan')?.id;if(!INZICHT[s])return
+  const [f,a,toonze]=INZICHT[s](),el=$(s+'-in')
+  if(!el.innerHTML)el.innerHTML='<p class="leeg">Laden…</p>';el.classList.add('laadt')
+  try{const d=await rpc(f,a);if(nr===inzNr)toonze(d,el)}
+  catch(e){if(nr===inzNr){if(e.message==='uit')return naarInlog();if(e.message==='nogniet')hart=false
+    el.innerHTML=e.message==='nogniet'?NOGNIET:`<p class="leegtekst">${e instanceof TypeError?'Geen verbinding':'Laden lukte niet'}. Probeer het zo nog eens.</p>`}}
+  if(nr===inzNr)el.classList.remove('laadt')
+}
+/* dezelfde cijfers, telkens anders verdeeld */
+const SPLITS={herkomst:'Herkomst',land:'Land',winkel:'Winkel',plan:'Abonnement',toestel:'Toestel'}
+let splitsOp='herkomst'
+$('sp-op').innerHTML=Object.entries(SPLITS).map(([s,n])=>`<button data-o="${s}" class="${s===splitsOp?'aan':''}">${n}</button>`).join('')
+$('sp-op').querySelectorAll('button').forEach(b=>b.onclick=()=>{splitsOp=b.dataset.o;$('sp-op').querySelectorAll('button').forEach(x=>x.classList.toggle('aan',x===b));laadInzicht()})
+const aboNaam=s=>{const [p,m]=String(s).split(':');return (PLAN[p]||p)+' per '+(m||'maand')}
+const splitsNaam=s=>splitsOp==='land'?landNaam(s):splitsOp==='winkel'?WINKEL[s]||s:splitsOp==='plan'?aboNaam(s):splitsOp==='toestel'?SOORT[s]||'Onbekend':/^(apple|link):/.test(s)?s.slice(s.indexOf(':')+1)||'Campagne':s==='organisch'?'Geen campagne herkend':'Niet gevraagd of nee gezegd'
+function toonSplits(l,el){
+  const n=(x,s)=>Number(x[s]||0),vol=l.filter(x=>n(x,'downloads')+n(x,'accounts')+n(x,'betalend')+Math.abs(n(x,'ontvangen'))>0)
+  $('sp-zin').innerHTML=''
+  if(!vol.length){el.innerHTML=leegVak('Nog niets in deze periode','Kies een langere periode of kom later terug.');return}
+  const geld=som(vol,x=>x.ontvangen),heeft=s=>vol.some(x=>x[s]!=null),eerste=geld>0?'ontvangen':heeft('accounts')?'accounts':heeft('downloads')?'downloads':'betalend',top=Math.max(.01,...vol.map(x=>n(x,eerste)))
+  const best=vol.filter(x=>!['onbekend','organisch',''].includes(x.sleutel)).sort((a,b)=>n(b,'ontvangen')-n(a,'ontvangen'))[0]
+  $('sp-zin').innerHTML=geld>0&&best&&n(best,'ontvangen')>0?`<b>${esc(splitsNaam(best.sleutel))}</b> bracht ${splitsOp==='herkomst'?'van de campagnes ':''}het meeste op: <b>${euro(best.ontvangen)}</b> van ${euro(geld)}.`:perKop()+'.'
+  const basis=x=>x.accounts??x.downloads,wordt=x=>basis(x)>=n(x,'betalend')&&basis(x)>0?pct(n(x,'betalend'),basis(x)):'–'
+  const kol=[['Ontvangen',x=>euro(x.ontvangen)],['Blijft over',x=>euro(x.netto)],...(heeft('downloads')?[['Downloads',x=>getal(x.downloads)]]:[]),...(heeft('accounts')?[['Nieuwe accounts',x=>getal(x.accounts)]]:[]),['Betalend',x=>getal(x.betalend)],...(heeft('downloads')||heeft('accounts')?[['Wordt betalend',wordt]]:[])]
+  el.innerHTML=`<div class="blok tabelblok"><table class="klanten vast"><thead><tr><th><button disabled>${SPLITS[splitsOp]}</button></th>${kol.map(([k])=>`<th class="r"><button disabled>${k}</button></th>`).join('')}</tr></thead>
+    <tbody>${vol.map(x=>`<tr><td style="width:36%"><b>${esc(splitsNaam(x.sleutel))}</b><div class="spoor"><i style="width:${Math.max(0,n(x,eerste))/top*100}%"></i></div></td>${kol.map(([,f])=>`<td class="r cijfer">${f(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    ${['herkomst','toestel'].includes(splitsOp)?'<p class="voet">Geteld bij de dag waarop het account gemaakt is; het geld is alles wat die klanten tot nu toe betaalden.</p>':''}`
+}
+function toonBlijven(b,el){
+  const k=Number(b.klanten||0),nu=Number(b.nu||0),mnd=b.per_maand||[],deze=mnd.at(-1)
+  $('bl-zin').innerHTML=''
+  if(!k){el.innerHTML=leegVak('Nog geen betalende klanten','Na de eerste betaling zie je hier hoelang klanten blijven en wat ze opleveren.');return}
+  $('bl-zin').innerHTML=`Van iedereen die ooit betaalde, betaalt <b>${pct(nu,k)}</b> nu nog.`+(b.per_klant!=null?` Een klant leverde tot nu toe gemiddeld <b>${euro(b.per_klant)}</b> op.`:'')
+  const red=Object.entries(b.redenen||{}).sort((p,q)=>q[1]-p[1]),rt=som(red,x=>x[1])
+  el.innerHTML=tegels([['Betaalt nog',getal(nu),`van ${meer(k,'klant','klanten')}`],['Een klant levert op',b.per_klant==null?'–':euro(b.per_klant),'inclusief btw'],['Blijft over per klant',b.per_klant_netto==null?'–':euro(b.per_klant_netto),'na winkel en btw'],['Deze maand opgezegd',getal(deze?.opgezegd),deze?.gestopt?`${meer(deze.gestopt,'klant is','klanten zijn')} al gestopt`:'']])
+    +`<div class="rij r-2-1"><div class="blok rek"><div class="blokkop"><div><h2>Erbij en eraf, per maand</h2></div><div class="legenda"><span><i class="vak" style="background:#D8D8DE"></i>Nieuw betalend</span><span><i class="vak" style="background:var(--rood)"></i>Gestopt</span></div></div><div class="grafiek laag" id="g-maand"></div></div>
+      <div class="blok"><h2>Nog klant na</h2><p class="sub">Van wie lang genoeg geleden begon</p><div class="lijst" style="margin-top:10px">${staven((b.curve||[]).map(c=>[meer(c.maand,'maand','maanden'),c.actief/Math.max(1,c.meetbaar),pct(c.actief,c.meetbaar),`${getal(c.actief)} van ${getal(c.meetbaar)}`]),'Kan pas een maand na de eerste betaling',false,1)}</div></div></div>
+    <div class="rij r-2"><div class="blok"><h2>Waarom ze stopten</h2><p class="sub">Laatste 6 maanden</p><div class="lijst" style="margin-top:10px">${staven(red.map(([r,n])=>[OPZEG[r]||'Onbekend',n,getal(n),pct(n,rt)]),'Nog niemand gestopt')}</div></div>
+      <div class="blok"><h2>Per abonnement</h2><p class="sub">Wat een klant tot nu toe opleverde</p><div class="lijst" style="margin-top:10px">${rijen((b.per_soort||[]).map(s=>[`${esc(aboNaam(s.soort))} <span style="color:var(--stil)">· ${getal(s.nu)} van ${getal(s.klanten)} betaalt nog</span>`,euro(s.per_klant)]),'Nog niets')}</div></div></div>`
+  inzTeken=()=>maanden('g-maand',mnd);inzTeken()
+}
+/** nieuw omhoog, gestopt omlaag, om dezelfde nullijn */
+function maanden(id,l){
+  const el=$(id),n=l.length;if(!el||!el.clientWidth||!n)return
+  const w=el.clientWidth,h=el.clientHeight,L=30,R=8,T=10,B=24,op=Math.max(0,...l.map(x=>+x.nieuw)),neer=Math.max(0,...l.map(x=>+x.gestopt)),stap=as(Math.max(op,neer,1))[1][1],boven=Math.max(stap,Math.ceil(op/stap)*stap),onder=Math.ceil(neer/stap)*stap
+  const y=v=>T+(boven-v)/(boven+onder)*(h-T-B),vak=(w-L-R)/n,bw=Math.min(28,vak*.5),x=i=>L+i*vak+(vak-bw)/2
+  const naam=m=>new Date(m+'-01T12:00').toLocaleDateString('nl-NL',{month:'short'}).replace('.','')
+  let s=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Nieuw en gestopt per maand">`
+  for(let v=-onder;v<=boven;v+=stap)s+=`<line x1="${L}" x2="${w-R}" y1="${y(v)}" y2="${y(v)}" stroke="${v?'#26262A':'#55555c'}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${getal(Math.abs(v))}</text>`
+  l.forEach((m,i)=>{const a=y(0)-y(+m.nieuw),b=y(-m.gestopt)-y(0),r=4
+    if(a>0)s+=`<path d="M${x(i)},${y(0)-1}v${-(a-1-r)}q0,-${r} ${r},-${r}h${bw-2*r}q${r},0 ${r},${r}v${a-1-r}z" fill="#D8D8DE"/>`
+    if(b>0)s+=`<path d="M${x(i)},${y(0)+1}v${b-1-r}q0,${r} ${r},${r}h${bw-2*r}q${r},0 ${r},-${r}v${-(b-1-r)}z" fill="#E30613"/>`
+    s+=`<text x="${x(i)+bw/2}" y="${h-6}" text-anchor="middle">${naam(m.maand)}</text><rect class="hit" data-i="${i}" x="${L+i*vak}" y="0" width="${vak}" height="${h-B}" fill="transparent"/>`})
+  el.innerHTML=s+'</svg>'
+  el.querySelectorAll('.hit').forEach(q=>{q.onpointerenter=()=>{const m=l[+q.dataset.i];tip(el,x(+q.dataset.i)+bw/2,y(+m.nieuw),new Date(m.maand+'-01T12:00').toLocaleDateString('nl-NL',{month:'long',year:'numeric'}),[['#F2F2F5','Nieuw betalend',getal(m.nieuw)],['#E30613','Gestopt',getal(m.gestopt)],['transparent','Opgezegd',getal(m.opgezegd)]])};q.onpointerleave=tipWeg})
+}
+function toonWinkel(w,el){
+  $('wi-zin').innerHTML=''
+  if(!w.gekoppeld){el.innerHTML=leegVak('Nog geen cijfers van Apple','Na het koppelen maakt Apple het eerste rapport binnen 1 à 2 dagen, met de geschiedenis erbij.');return}
+  const n=s=>Number(w.nu?.[s]||0),v=s=>verschil(n(s),w.toen?.[s]).replace(/ t\.o\.v\. .*$/,'').replace('gelijk aan de periode ervoor','gelijk'),[nu,toen]=helften(w.per_dag),laatste=w.per_dag?.at(-1)?.dag
+  $('wi-zin').innerHTML=`Van iedereen die ClipTV in de App Store zag, downloadde <b>${pct(n('download'),n('vertoning'))}</b>.`+(laatste?` Cijfers t/m ${datum(laatste)}.`:'')
+  const lijstje=(kop,sub,l,leeg)=>`<div class="blok"><h2>${kop}</h2><p class="sub">${sub}</p><div class="lijst" style="margin-top:10px">${staven(l,leeg)}</div></div>`
+  el.innerHTML=`<div class="blok stroom"><div class="blokkop"><div><h2>Van gezien tot gedownload</h2><p class="sub">${perKop()} · de pijl vergelijkt met ${ervoor()}</p></div></div><div id="wi-trechter"></div></div>
+    <div class="rij r-2-1"><div class="blok rek"><div class="blokkop"><div><h2>Bezoeken aan de winkelpagina</h2><p class="sub">Per dag, naast de periode ervoor</p></div></div><div class="grafiek laag" id="g-winkel"></div></div>
+      <div class="blok"><h2>Daarna</h2><p class="sub">Alleen iPhones die cijfers met ontwikkelaars delen</p><div class="lijst" style="margin-top:10px">${rijen([['App geopend',getal(n('sessie'))+' keer'],['Opnieuw gedownload',getal(n('opnieuw'))],['Verwijderd',getal(n('verwijderd'))],['Vastgelopen',getal(n('crash'))+' keer']],'')}</div></div></div>
+    <div class="rij r-2">${lijstje('Hoe ze je vonden','Downloads, en welk deel van de bezoekers downloadt',(w.bronnen||[]).map(b=>[esc(BRON[b.bron]||b.bron),+b.download,getal(b.download),pct(+b.download,+b.pagina)]),'Nog niets in deze periode')}
+      ${lijstje('Winkelpagina per land','Bezoeken, en welk deel downloadt',(w.landen||[]).map(b=>[esc(landNaam(b.land)),+b.pagina,getal(b.pagina),pct(+b.download,+b.pagina)]),'Nog niets in deze periode')}</div>`
+  inzTeken=()=>{trechter([['Gezien in de App Store',n('vertoning'),'','',v('vertoning')],['Winkelpagina geopend',n('pagina'),'','',v('pagina')],['Gedownload',n('download'),'','geld',v('download')]],'wi-trechter');lijn('g-winkel',nu,toen,getal,banden(nu))}
+  inzTeken()
+}
+
 function sluit(){$('venster').classList.remove('aan')}
 $('venster').onclick=e=>{if(e.target===$('venster'))sluit()}
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.querySelector('.eigen'))sluitEigen();else sluit()}})
