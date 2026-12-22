@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>ClipTV</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.png">
+<link href="../fonts/outfit.css" rel="stylesheet">
+<style>
+:root{--accent:#EA1C24;--bg:#0A0A0B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Outfit,system-ui,sans-serif;background:var(--bg);color:#f2f2f2;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:28px;padding:28px 20px;-webkit-font-smoothing:antialiased}
+img{height:56px;width:auto}
+a{display:block;min-width:240px;text-align:center;font-size:18px;font-weight:500;padding:16px 28px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none}
+a+a{margin-top:12px}
+</style>
+</head>
+<body>
+<img src="../cliptv-logo.png" alt="ClipTV">
+<div><a id="apple" href="https://apps.apple.com/app/id6841397318">App Store</a><a id="google" href="https://play.google.com/store/apps/details?id=tv.cliptv.app" hidden style="display:none">Google Play</a></div>
+<script>
+/* Link per campagne of filmpje: cliptv.app/ga/?c=<code> (maak je in de Beheer-app). Telt een klik (alleen een aantal per dag,
+   niets over de bezoeker) en stuurt meteen door naar de juiste winkel, met de code erbij zodat de winkel de downloads per link toont.
+   PLAY_OPEN op true zetten zodra ClipTV openbaar in Google Play staat; tot die tijd gaat Android naar de voorpagina. */
+const PLAY_OPEN = false
+const SB = 'https://xmafsrpncfdijcqamjmo.supabase.co', KEY = 'sb_publishable_ZDTuWeK38fycWxDd5lIW1g_llErvJDk'
+const code = (new URLSearchParams(location.search).get('c') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 30)
+const ua = navigator.userAgent, soort = /iPhone|iPad|iPod/.test(ua) || /Macintosh/.test(ua) && navigator.maxTouchPoints > 1 ? 'ios' : /Android/.test(ua) ? 'android' : 'anders'
+const apple = pt => 'https://apps.apple.com/app/id6841397318' + (code && pt ? `?pt=${pt}&ct=${code}&mt=8` : '')
+const google = 'https://play.google.com/store/apps/details?id=tv.cliptv.app' + (code ? '&referrer=' + encodeURIComponent(`utm_source=cliptv&utm_campaign=${code}`) : '')
+const zet = (id, url) => { const a = document.getElementById(id); a.href = url; if (id === 'google' && PLAY_OPEN) { a.hidden = false; a.style.display = '' } }
+zet('google', google)
+const door = pt => { zet('apple', apple(pt)); if (soort === 'ios') location.replace(apple(pt)); else if (soort === 'android') location.replace(PLAY_OPEN ? google : '/') }
+/* de server telt en geeft ons providernummer bij Apple terug; duurt dat te lang, dan gaat de bezoeker gewoon door */
+let klaar = false; const eens = pt => { if (!klaar) { klaar = true; door(pt) } }
+setTimeout(eens, 1500, '')
+if (code) fetch(SB + '/rest/v1/rpc/tel_klik', { method: 'POST', keepalive: true, headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_code: code, p_platform: soort }) })
+  .then(r => r.ok ? r.json() : '').then(pt => eens(/^\d{1,15}$/.test(pt || '') ? pt : ''), () => eens(''))
+else eens('')
+</script>
+</body>
+</html>
