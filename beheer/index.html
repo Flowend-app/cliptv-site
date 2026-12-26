@@ -246,6 +246,49 @@ select.veld{appearance:none;background:var(--vlak2) url("data:image/svg+xml,%3Cs
 .label.let-op{background:rgba(210,142,5,.18);color:#e8ab3f}
 .kopje{font-size:18px;font-weight:800;margin:26px 2px 12px}
 
+/* gesprekken met klanten (Support in ClipTV) */
+.praat{display:grid;grid-template-columns:minmax(270px,360px) minmax(0,1fr);height:calc(100vh - 218px);min-height:430px;background:var(--vlak);border:1px solid var(--lijn);border-radius:18px;overflow:hidden}
+.praat-l{border-right:1px solid var(--lijn);overflow:auto;padding:6px}
+.su-rij{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:1px 12px;width:100%;padding:11px 10px;border:0;border-radius:12px;background:none;text-align:left;cursor:pointer}
+.su-rij:hover{background:rgba(255,255,255,.03)}.su-rij.aan{background:var(--vlak2)}
+.su-rij i{grid-row:1/3;width:38px;height:38px;border-radius:50%;background:var(--vlak2);display:grid;place-items:center;font-style:normal;font-weight:700}
+.su-rij.aan i{background:var(--raster)}.su-rij i.premium,.su-rij.aan i.premium{background:var(--rood)}.su-rij i.plus,.su-rij.aan i.plus{background:#B5474F}
+.su-rij b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.su-rij time{font-size:12.5px;color:var(--stil)}
+.su-rij p{font-size:13px;line-height:18px;color:var(--stil);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.su-rij p b{font-size:13px;margin-right:5px}
+.su-rij u{justify-self:end;width:9px;height:9px;margin-top:5px;border-radius:50%;background:var(--rood)}
+.su-rij.wacht p,.su-rij.wacht time{color:var(--inkt)}
+.praat-r{display:flex;flex-direction:column;min-width:0;min-height:0}
+.su-kop{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--lijn)}
+.su-kop #su-terug{display:none}
+.su-wie{flex:1;min-width:0;border:0;background:none;text-align:left;cursor:pointer}
+.su-wie b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.su-wie:hover b{text-decoration:underline}
+.su-wie span{font-size:12.5px;color:var(--stil)}
+.su-in{flex:1;overflow:auto;padding:16px 20px;outline:none}
+.su-over{border:1px solid var(--lijn);border-radius:14px;padding:12px 14px;margin-bottom:8px;font-size:13px;color:var(--zacht)}
+.su-over b{display:block;color:var(--inkt);font-size:13.5px;margin-top:7px}
+.su-dag{text-align:center;font-size:12px;font-weight:600;color:var(--stil);margin:16px 0 8px}
+.su-b{display:flex;flex-direction:column;align-items:flex-start;margin-top:3px}
+.su-b.wij{align-items:flex-end}.su-b.los{margin-top:12px}
+.su-b>div{max-width:min(78%,560px);padding:9px 14px;border-radius:18px;background:#27272C;white-space:pre-line;overflow-wrap:anywhere}
+.su-b.wij>div{background:var(--rood)}
+.su-b.laatst>div{border-bottom-left-radius:6px}.su-b.wij.laatst>div{border-bottom-left-radius:18px;border-bottom-right-radius:6px}
+.su-b>div small{display:block;margin-top:4px;font-size:12.5px;color:rgba(255,255,255,.66)}
+.su-b>span{font-size:12px;color:var(--stil);padding:4px 6px 0}
+.su-b>button{border:0;background:none;color:#ff6b6b;font-size:12.5px;font-weight:600;padding:4px 6px 0;cursor:pointer}.su-b>button u{text-underline-offset:2px}
+.su-foto{display:block;max-width:100%;padding:0!important;border:1px solid var(--lijn)!important;border-radius:18px;overflow:hidden;background:var(--vlak2)!important;cursor:zoom-in}
+.su-foto img{display:block;width:100%;height:100%;object-fit:cover}
+.su-streep{display:flex;align-items:center;gap:12px;margin:18px 0 6px;font-size:12.5px;font-weight:600;color:var(--stil)}.su-streep::before,.su-streep::after{content:"";flex:1;height:1px;background:var(--lijn)}
+.su-balk{border-top:1px solid var(--lijn);padding:10px 16px 14px}
+.su-taal{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;margin-bottom:8px;border:0;border-radius:15px;background:var(--vlak2);font-size:12.5px;font-weight:600;cursor:pointer}
+.su-taal.uit{color:var(--zacht)}.su-taal:disabled{cursor:default}.su-taal svg{width:15px;height:15px}
+.su-typ{display:flex;gap:8px;align-items:flex-end}
+.su-typ textarea{flex:1;min-width:0;height:44px;padding:11px 16px;border:1px solid var(--lijn);border-radius:22px;background:var(--vlak2);color:inherit;font:inherit;line-height:20px;resize:none;outline:none}
+.su-typ textarea:focus{border-color:rgba(255,255,255,.22)}
+.su-weg{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--rood);display:grid;place-items:center;cursor:pointer}.su-weg:disabled{background:var(--vlak2);color:var(--stil);cursor:default}.su-weg svg{width:19px;height:19px}
+#groot{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.92);display:grid;place-items:center;padding:24px;cursor:zoom-out}#groot img{max-width:100%;max-height:calc(100vh - 48px);border-radius:10px}
+
 /* op het beginscherm zetten (alleen telefoon, alleen in de browser) */
 #zetop{display:none;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;margin-top:14px}
 #zetop p{color:var(--zacht);font-size:13.5px}#zetop p b{color:var(--inkt)}
@@ -271,6 +314,10 @@ select.veld{appearance:none;background:var(--vlak2) url("data:image/svg+xml,%3Cs
   .eigen{left:0;right:auto}
   .pvak{width:100%}.pvak .keuze button{flex:1;padding:7px 4px;font-size:12.5px}.pvak .lang{display:none}
   #melding{bottom:calc(92px + env(safe-area-inset-bottom))}
+  nav button{position:relative}nav button em#n-support:not([hidden]){display:block;position:absolute;left:calc(50% + 3px);top:3px;margin:0;padding:0 5px;font-size:10.5px;line-height:16px}
+  .praat{display:block;height:auto;min-height:0;background:none;border:0;border-radius:0;overflow:visible}.praat-l{border:0;padding:0;overflow:visible}.su-rij{padding:12px 0}.su-rij.aan{background:none}
+  .praat-r{display:none}.praat.open .praat-r{display:flex;position:fixed;left:0;right:0;top:0;height:100vh;height:100dvh;z-index:5;background:var(--zwart);padding-top:env(safe-area-inset-top)}
+  .su-kop #su-terug{display:grid;flex:none}.su-in{padding:14px 16px}.su-balk{padding:10px 12px calc(12px + env(safe-area-inset-bottom))}.su-b>div{max-width:84%}.su-typ textarea{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
@@ -304,7 +351,7 @@ select.veld{appearance:none;background:var(--vlak2) url("data:image/svg+xml,%3Cs
       <button class="aan" data-s="overzicht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Overzicht</button>
       <button data-s="klanten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg>Klanten<em id="n-kansen" hidden></em></button>
       <button data-s="campagnes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5v3a1 1 0 0 0 1 1h2.5l5.5 4v-13l-5.5 4H4a1 1 0 0 0-1 1zM15.5 9a4.2 4.2 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>Campagnes</button>
-      <button data-s="berichten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4s2-1.5 2-6.5M10 19.5a2.2 2.2 0 0 0 4 0"/></svg>Berichten</button>
+      <button data-s="berichten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c4.900 0 8.700 3.300 8.700 7.500s-3.800 7.500-8.700 7.500c-1.100 0-2.200-.2-3.200-.5L4.300 20.300l1.100-3.700c-1.300-1.300-2.100-3.100-2.100-5.100C3.300 7.300 7.100 4 12 4z"/></svg>Berichten<em id="n-support" hidden></em></button>
       <button data-s="recensies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>Recensies</button>
       <hr>
       <button data-s="splits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M12 3.5v17M3.5 12h17"/></svg>Opsplitsen</button>
@@ -396,8 +443,9 @@ select.veld{appearance:none;background:var(--vlak2) url("data:image/svg+xml,%3Cs
     </section>
 
     <section class="scherm" id="berichten">
-      <div class="kop"><div><h1>Berichten</h1><p id="br-zin"></p></div><div class="rechts"><button class="knop klein" id="br-nieuw" hidden>Bericht maken</button></div></div>
-      <div id="br-in"></div>
+      <div class="kop"><div><h1>Berichten</h1><p id="br-zin"></p></div><div class="rechts"><button class="knop klein" id="br-nieuw" hidden>Bericht maken</button><div class="keuze" id="br-deel"><button class="aan" data-b="van">Van klanten</button><button data-b="naar">Naar klanten</button></div></div></div>
+      <div id="su-vak"></div>
+      <div id="br-in" hidden></div>
     </section>
 
     <section class="scherm" id="splits">
@@ -514,7 +562,7 @@ function delen(stukken){
 /* ---------- sessie ---------- */
 let sessie=null,hart=null,koppel=null   // hart: true = de server heeft SQL 023, false = nog niet
 try{sessie=JSON.parse(localStorage.getItem(OPSLAG)||'null')}catch{}
-function bewaar(s){sessie=s;try{if(s)localStorage.setItem(OPSLAG,JSON.stringify(s));else{localStorage.removeItem(OPSLAG);localStorage.removeItem(OPSLAG+'.stand')}}catch{}}
+function bewaar(s){sessie=s;try{if(s)localStorage.setItem(OPSLAG,JSON.stringify(s));else Object.keys(localStorage).filter(k=>k===OPSLAG||k===OPSLAG+'.stand'||k.startsWith(OPSLAG+'.support.')).forEach(k=>localStorage.removeItem(k))}catch{}}
 async function auth(pad,body){
   const r=await fetch(SB+'/auth/v1/'+pad,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)})
   const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.msg||d.error_description||'fout'),{status:r.status});return d
@@ -539,7 +587,7 @@ async function rpc(naam,args={}){
 function toon(id,t){$(id).textContent=t;$(id).hidden=!t}
 const WACHT=OPSLAG+'.wacht'
 function naarInlog(){
-  overzicht=cijfers=null;$('app').hidden=true;$('inlog').hidden=false
+  overzicht=cijfers=null;sup=supK=supG=null;supUit=[];$('app').hidden=true;$('inlog').hidden=false
   // als app op de telefoon: je gaat naar je mail voor de code en komt terug; dan staat het codeveld er nog
   let w;try{w=JSON.parse(localStorage.getItem(WACHT)||'null')}catch{}
   if(w?.mail&&Date.now()-w.op<15*60e3){$('mail').value=w.mail;naarCode()}
@@ -591,7 +639,7 @@ function naar(s){
   const knop=document.querySelector(`nav button[data-s="${s}"]`);knop.classList.add('aan');$(s).classList.add('aan');scrollTo(0,0)
   if(innerWidth<=760)knop.scrollIntoView({inline:'center',block:'nearest'})   // op de telefoon schuift het menu
   if(overzicht)teken()
-  laadInzicht()
+  laadInzicht();toonVan()
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>naar(b.dataset.s))
 
@@ -638,11 +686,11 @@ function openEigen(vak){
   $('e-van').focus()
 }
 addEventListener('click',sluitEigen)
-const allesOpnieuw=()=>{laad();laadKlanten();laadAdv();laadRecensies();laadKoppel();laadBerichten();laadInzicht();haalWinkel()}
+const allesOpnieuw=()=>{laad();laadKlanten();laadAdv();laadRecensies();laadKoppel();laadBerichten();laadSupport();laadInzicht();haalWinkel()}
 $('ververs').onclick=allesOpnieuw
 /* als app: bij terugkomen na een tijdje vanzelf verversen */
 let geladenOp=0
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('app').hidden&&Date.now()-geladenOp>5*60e3)allesOpnieuw()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden||$('app').hidden)return;if(Date.now()-geladenOp>5*60e3)allesOpnieuw();else laadSupport()})
 /* de laatste stand blijft op het toestel staan, zodat de app meteen cijfers toont en ook zonder verbinding opent */
 const STAND=OPSLAG+'.stand'
 const uur=t=>new Date(t).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})
@@ -714,6 +762,7 @@ function toonOverzicht(){
 
   /* aandacht */
   const pt=[]
+  if(sup?.wacht)pt.push([`${meer(sup.wacht,'klant wacht','klanten wachten')} op antwoord`,`De oudste sinds ${standTekst(sup.sinds)}.`,'Bekijk',()=>{naar('berichten');kiesDeel('van')}])
   if(gb.kansen)pt.push([`${getal(gb.kansen)} gratis ${gb.kansen===1?'account liep':'accounts liepen'} vaker tegen de gratis kijktijd aan`,'De warmste kansen om betalend te worden.','Bekijk',()=>{groep='kansen';kiesGroep();naar('klanten')}])
   if(c&&g.opgezegd)pt.push([`${getal(g.opgezegd)} ${g.opgezegd===1?'abonnement is':'abonnementen zijn'} opgezegd of heeft een betaalprobleem`,'Loopt nog tot de einddatum.','Bekijk',()=>{groep='betalend';kiesGroep();naar('klanten')}])
   if(c&&g.terugbetaald)pt.push([`${getal(g.terugbetaald)} ${g.terugbetaald===1?'terugbetaling':'terugbetalingen'}`,perKop()+'.'])
@@ -953,12 +1002,14 @@ $('zoek').oninput=()=>{clearTimeout(zoekTimer);zoekTimer=setTimeout(laadKlanten,
 async function klant(k){
   openPaneel(`<h2>${esc(k.email)}</h2>
   <p style="margin-top:10px">${planLabels(k)}</p>
+  ${supLive?'<div class="knoppen"><button class="knop klein grijs" id="p-bericht">Bericht sturen</button></div>':''}
   <h3>Abonnement</h3><div class="lijst" id="p-abo"><p class="leeg">Laden…</p></div><div id="p-geef"></div>
   <h3>Gebruik, laatste 30 dagen</h3><div id="p-gebruik"><p class="leeg">Laden…</p></div>
   <div id="p-herkomst"></div>
   <h3>Betalingen</h3><div class="lijst" id="p-betalingen"><p class="leeg">Laden…</p></div>
   <h3>Gegevens</h3><div class="lijst" id="p-gegevens">${rijen([['Klant sinds',sinds(k.aangemaakt)],['Laatst actief',geleden(k.laatst_actief)],['Inloggen met',INLOG[k.inlog]||esc(k.inlog)],['Afspeellijsten',k.playlists]],'')}</div>
   <h3>Toestellen</h3><div class="lijst" id="p-toestellen"><p class="leeg">Laden…</p></div>`)
+  if($('p-bericht'))$('p-bericht').onclick=()=>{sluit();naar('berichten');kiesDeel('van');openGesprek(k.id,k.email)}
   rpc('beheer_klant_toestellen',{klant:k.id}).then(t=>$('p-toestellen').innerHTML=rijen(t.map(a=>[esc(a.naam),geleden(a.laatst_gezien)]),'Geen toestellen'),()=>$('p-toestellen').innerHTML='<p class="leeg">Laden lukte niet</p>')
   const extra=hart?rpc('beheer_klant_extra',{klant:k.id}).catch(()=>null):Promise.resolve(null)
   extra.then(x=>{if(!x||!$('p-herkomst'))return
@@ -1263,8 +1314,8 @@ async function laadBerichten(){
 }
 function toonBerichten(){
   const b=brieven,el=$('br-in'),bereikt=Number(b?.bereik?.alle?.accounts||0)
-  $('br-nieuw').hidden=!b||!Number(b.bereik?.alle?.toestellen||0)
-  $('br-zin').innerHTML=b&&bereikt?`Je bereikt <b>${meer(bereikt,'klant','klanten')}</b> op de telefoon of tablet. Zij zeiden ja op nieuws.`:''
+  $('br-nieuw').hidden=brDeel!=='naar'||!b||!Number(b.bereik?.alle?.toestellen||0)
+  if(brDeel==='naar')$('br-zin').innerHTML=b&&bereikt?`Je bereikt <b>${meer(bereikt,'klant','klanten')}</b> op de telefoon of tablet. Zij zeiden ja op nieuws.`:''
   if(!b){el.innerHTML=hart===false?NOGNIET:'<p class="leeg">Laden…</p>';return}
   if(!Number(b.toestellen)&&!b.lijst?.length){el.innerHTML=leegVak('Nog niemand om te bereiken','Klanten kiezen zelf of ze berichten willen. Die vraag zit in ClipTV vanaf versie 1.0.3.');return}
   el.innerHTML=`<div class="blok" style="max-width:720px"><h2>Wie je bereikt</h2><div class="lijst" style="margin-top:10px">${staven(Object.entries(MAILGROEP).map(([g,n])=>[n,Number(b.bereik?.[g]?.accounts||0),getal(b.bereik?.[g]?.accounts)]),'')}</div></div>
@@ -1312,6 +1363,146 @@ $('br-nieuw').onclick=()=>{
     b.textContent='Vertaal uit het Nederlands';kijk()}
   $('b-titel').focus()
 }
+
+/* ---------- berichten van klanten: Support in ClipTV (sinds SQL 026) ---------- */
+const SUPSOORT={probleem:['Probleem','var(--neer)'],idee:['Idee','var(--film)'],vraag:['Vraag','#58a6f2']}
+const SUPFILTER=[['open','Open',g=>!g.klaar],['alle','Alle',()=>true],['probleem','Problemen',g=>g.soort==='probleem'],['idee','Ideeën',g=>g.soort==='idee'],['vraag','Vragen',g=>g.soort==='vraag']]
+const PIJLLINKS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',PIJLOP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.500 11.500L12 5l6.500 6.500"/></svg>'
+const VERTAAL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h10M8 3.500V6c0 4-2 6.500-5 8M5.500 9c1 2.500 3 4 5.500 5M12.500 20.500l4-9.500 4 9.500M14 17.500h5"/></svg>'
+const breed=()=>innerWidth>760,adres=m=>/@privaterelay\.appleid\.com$/.test(m||'')?'Verborgen Apple-adres':m||'',hoofd=t=>t[0].toUpperCase()+t.slice(1)
+const wanneer=t=>{const d=new Date(t),n=dagenTussen(iso(d),iso(new Date()));return n<=0?uur(d):n===1?'gisteren':n<7?d.toLocaleDateString('nl-NL',{weekday:'long'}):datum(iso(d))}
+const dagNaam=t=>{const d=new Date(t),n=dagenTussen(iso(d),iso(new Date()));return n<=0?'Vandaag':n===1?'Gisteren':hoofd(d.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}))}
+const taalNaam=(()=>{let n;try{n=new Intl.DisplayNames(['nl'],{type:'language'})}catch{};return c=>{try{return n?.of(c)||c}catch{return c}}})()
+let brDeel='van',sup=null,supLive=null,supFilter='open',supK=null,supMail='',supG=null,supUit=[],supNl={},supTaal={},supVertaal=true,supTel=0
+const supFoto={},concept=k=>OPSLAG+'.support.'+k
+
+function kiesDeel(d){brDeel=d;$('br-deel').querySelectorAll('button').forEach(b=>b.classList.toggle('aan',b.dataset.b===d));$('su-vak').hidden=d!=='van';$('br-in').hidden=d!=='naar';toonBerichten();toonVan()}
+$('br-deel').querySelectorAll('button').forEach(b=>b.onclick=()=>kiesDeel(b.dataset.b))
+async function laadSupport(){
+  const was=JSON.stringify([sup?.wacht,sup?.sinds])
+  try{sup=await rpc('beheer_support');supLive=true}
+  catch(e){if(e.message==='uit')return naarInlog();if(e.message!=='nogniet')return;supLive=false}
+  const n=Number(sup?.wacht||0);$('n-support').hidden=!n;$('n-support').textContent=n;document.title=(n?`(${n}) `:'')+'Beheer · ClipTV'
+  toonVan();if(overzicht&&JSON.stringify([sup?.wacht,sup?.sinds])!==was)toonOverzicht()
+}
+const inBerichten=()=>brDeel==='van'&&$('berichten').classList.contains('aan')
+/* zolang dit openstaat komen nieuwe berichten vanzelf binnen */
+setInterval(()=>{if(document.hidden||$('app').hidden||supLive===false)return
+  supTel++;if(inBerichten()&&supK)haalGesprek();if(supTel%(inBerichten()?4:12)===0)laadSupport()},5000)
+
+function toonVan(){
+  if(!inBerichten())return
+  const el=$('su-vak'),n=Number(sup?.wacht||0)
+  $('br-zin').innerHTML=!sup?.lijst.length?'':n?`<b>${meer(n,'klant wacht','klanten wachten')}</b> op antwoord.`:'Niemand wacht op antwoord.'
+  if(!sup){el.innerHTML=supLive===false?NOGNIET:'<p class="leeg">Laden…</p>';return}
+  if(!sup.lijst.length&&!supK){el.innerHTML=leegVak('Nog geen berichten','Klanten schrijven je via Support in ClipTV, vanaf versie 1.0.3.');return}
+  const past=SUPFILTER.find(f=>f[0]===supFilter)[2],l=sup.lijst.filter(past).sort((a,b)=>!!b.wacht-!!a.wacht||new Date(b.laatst)-new Date(a.laatst))
+  if(breed()&&!supK&&l[0])return openGesprek(l[0].klant,l[0].email)   // op een groot scherm staat er altijd een gesprek open
+  if(!$('su-lijst'))el.innerHTML='<div class="filters"><div class="keuze" id="su-filter"></div></div><div class="praat"><div class="praat-l" id="su-lijst"></div><div class="praat-r" id="su-gesprek"></div></div>'
+  $('su-filter').innerHTML=SUPFILTER.map(([f,naam,p])=>`<button data-f="${f}" class="${f===supFilter?'aan':''}">${naam} ${sup.lijst.filter(p).length}</button>`).join('')
+  $('su-filter').querySelectorAll('button').forEach(b=>b.onclick=()=>{supFilter=b.dataset.f;toonVan()})
+  $('su-lijst').innerHTML=l.map(g=>{const [naam,kleur]=SUPSOORT[g.soort]||['Bericht','inherit']
+    return `<button class="su-rij${g.klant===supK?' aan':''}${g.wacht?' wacht':''}" data-k="${g.klant}"><i class="${esc(g.plan)}">${esc((g.email||'?')[0].toUpperCase())}</i><b>${esc(adres(g.email))}</b><time>${wanneer(g.laatst)}</time><p><b style="color:${kleur}">${naam}</b>${g.van_ons?'Jij: ':''}${esc(g.tekst||'Foto')}</p>${g.wacht?'<u title="Wacht op antwoord"></u>':''}</button>`}).join('')||`<p class="leegtekst">${supFilter==='open'?'Alles is afgerond':'Niets in deze keuze'}</p>`
+  $('su-lijst').querySelectorAll('button').forEach(b=>b.onclick=()=>openGesprek(b.dataset.k,sup.lijst.find(g=>g.klant===b.dataset.k)?.email))
+  tekenGesprek()
+}
+function openGesprek(k,mail){if(k!==supK){supK=k;supMail=mail||'';supG=null;supTaal={};supVertaal=true};toonVan();haalGesprek()}
+async function haalGesprek(){
+  const k=supK;if(!k)return
+  let g;try{g=await rpc('beheer_support_lees',{p_klant:k})}
+  catch(e){if(e.message==='uit')return naarInlog();if(k===supK&&!supG&&$('su-in'))$('su-in').innerHTML='<p class="leegtekst">Laden lukte niet. Probeer het zo nog eens.</p>';return}
+  if(k!==supK)return
+  const eerst=!supG,nieuw=eerst||g.berichten.at(-1)?.id!==supG.berichten.at(-1)?.id,anders=eerst||JSON.stringify(g)!==JSON.stringify(supG)
+  supG=g;supUit=supUit.filter(u=>!g.berichten.some(b=>b.id===u.nr))
+  if(anders)tekenGesprek(eerst);if(nieuw)kiesTaal(g,k)
+}
+const ballon=(b,soort,onder,tekst=b.tekst,klein='')=>`<div class="su-b ${b.van_ons?'wij ':''}${soort}">${tekst?`<div>${esc(tekst)}${klein?`<small>${esc(klein)}</small>`:''}</div>`:''}${onder}</div>`
+function tekenGesprek(naarOnder){
+  const el=$('su-gesprek');if(!el)return
+  document.querySelector('.praat').classList.toggle('open',!!supK)
+  if(!supK){el.dataset.k='';el.innerHTML='<p class="leegtekst" style="margin:auto">Kies een gesprek</p>';return}
+  if(el.dataset.k!==supK){   // het raam maken we één keer per klant: wat je typt blijft staan als er iets binnenkomt
+    el.dataset.k=supK;naarOnder=true
+    el.innerHTML=`<header class="su-kop"><button class="rond" id="su-terug" aria-label="Terug">${PIJLLINKS}</button><button class="su-wie" id="su-wie" title="Klant bekijken"><b></b><span></span></button><button class="knop klein grijs" id="su-klaar" hidden></button></header>
+      <div class="su-in" id="su-in"><p class="leeg">Laden…</p></div>
+      <form class="su-balk" id="su-vorm"><button type="button" class="su-taal" id="su-taal" hidden></button><div class="su-typ"><textarea id="su-tekst" rows="1" maxlength="4000" placeholder="Antwoord" aria-label="Antwoord"></textarea><button class="su-weg" id="su-weg" aria-label="Versturen">${PIJLOP}</button></div></form>`
+    const t=$('su-tekst'),k=supK,groei=()=>{t.style.height='44px';t.style.height=Math.min(184,t.scrollHeight+2)+'px';$('su-weg').disabled=!t.value.trim();try{t.value?localStorage.setItem(concept(k),t.value):localStorage.removeItem(concept(k))}catch{}}
+    try{t.value=localStorage.getItem(concept(k))||''}catch{}
+    t.oninput=groei;groei()
+    t.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(hover:hover)').matches){e.preventDefault();verstuur()}}
+    $('su-vorm').onsubmit=e=>{e.preventDefault();verstuur()}
+    $('su-terug').onclick=()=>{supK=supG=null;toonVan()}
+    $('su-klaar').onclick=()=>rondAf(k,!supG?.klaar)
+    $('su-taal').onclick=()=>{supVertaal=!supVertaal;tekenTaal()}
+    $('su-wie').onclick=async()=>{let x=klanten.find(c=>c.id===k);if(!x)try{x=(await rpc('beheer_klanten2',{zoek:supG?.email||supMail,aantal:5})).find(c=>c.id===k)}catch{};if(x)klant(x)}
+    if(breed())t.focus({preventScroll:true})
+  }
+  const g=supG,vak=$('su-in');$('su-wie').firstChild.textContent=adres(g?.email||supMail);tekenTaal();if(!g)return
+  $('su-wie').lastChild.textContent=[PLAN[g.plan]||g.plan,g.land&&landNaam(g.land)].filter(Boolean).join(' · ')
+  $('su-klaar').hidden=!g.berichten.length;$('su-klaar').textContent=g.klaar?'Weer openzetten':'Afronden'
+  const t=g.toestel||{},aantal=(s)=>t[s]==null?null:getal(t[s])+' '+s,[naam,kleur]=SUPSOORT[g.soort]||[],l=g.berichten,uit=supUit.filter(u=>u.klant===supK)
+  const samen=(a,b)=>a&&b&&a.van_ons===b.van_ons&&Math.abs(new Date(b.op)-new Date(a.op))<3e5&&iso(a.op)===iso(b.op)
+  const onderaan=naarOnder||vak.scrollHeight-vak.scrollTop-vak.clientHeight<90
+  vak.innerHTML=(t.toestel||g.toestellen?.length?`<div class="su-over">${naam?`<span class="label" style="color:${kleur}">${naam}</span>`:''}${t.toestel?`<b>${esc([t.toestel,t.systeem,t.app&&'ClipTV '+t.app].filter(Boolean).join(' · '))}</b>`:''}${t.lijst?`<div>${esc([t.lijst,aantal('zenders'),aantal('films'),aantal('series')].filter(Boolean).join(' · '))}</div>`:''}${g.toestellen?.length>1?`<div>Alle toestellen: ${esc(g.toestellen.slice(0,6).map(a=>a.naam).join(', '))}</div>`:''}</div>`:'')
+    +l.map((b,i)=>{const voor=l[i-1],na=l[i+1],laatst=!samen(b,na)&&(na||!uit.length||!b.van_ons),nl=b.eigen||supNl[b.id]
+      const f=b.foto,m=f?Math.min(230/f[0],280/f[1]):0,foto=f?`<button class="su-foto" data-foto="${b.id}" style="width:${Math.round(f[0]*m)}px;height:${Math.round(f[1]*m)}px" aria-label="Foto groot bekijken"></button>`:''
+      return (voor&&iso(voor.op)===iso(b.op)?'':`<p class="su-dag">${dagNaam(b.op)}</p>`)+(foto?`<div class="su-b ${b.van_ons?'wij ':''}${samen(voor,b)?'':'los'}">${foto}</div>`:'')
+        +ballon(b,(samen(voor,b)||foto?'':'los ')+(laatst?'laatst':''),laatst?`<span>${uur(b.op)}${b.van_ons?b.gelezen?' · Gelezen':b.gemaild?' · Gemaild':'':''}</span>`:'',nl||b.tekst,nl?b.tekst:'')}).join('')
+    +uit.map((u,i)=>ballon({van_ons:true,tekst:u.tekst},(i?'':'los ')+(i===uit.length-1?'laatst':''),u.fout?`<button data-weer="${u.id}">${esc(u.fout)} <u>Opnieuw</u></button>`:i===uit.length-1?'<span>Versturen…</span>':'')).join('')
+    +(g.klaar&&!uit.length?'<p class="su-streep">Afgerond</p>':'')
+    +(l.length||uit.length?'':'<div class="leegvak"><b>Nog geen gesprek</b><p>Komt binnen bij Support in ClipTV, en na een halfuur ongelezen ook per mail.</p></div>')
+  vak.querySelectorAll('[data-weer]').forEach(b=>b.onclick=()=>{const u=supUit.find(x=>x.id===b.dataset.weer);if(u){u.naar=supVertaal?supTaal.naar:null;verzend(u)}})
+  vak.querySelectorAll('[data-foto]').forEach(b=>{haalFoto(b.dataset.foto,b);b.onclick=()=>{const src=b.firstChild?.src;if(!src)return
+    const d=document.createElement('div');d.id='groot';d.innerHTML='<img alt="Foto van de klant">';d.firstChild.src=src;d.onclick=()=>d.remove();document.body.appendChild(d)}})
+  if(onderaan)vak.scrollTop=vak.scrollHeight
+}
+async function haalFoto(id,knop){
+  if(!supFoto[id])supFoto[id]=rpc('beheer_support_foto',{p_id:+id}).then(s=>s?'data:image/jpeg;base64,'+s:null)
+  try{const src=await supFoto[id];if(src&&knop.isConnected){const i=new Image();i.alt='';i.src=src;knop.replaceChildren(i)}}catch{delete supFoto[id]}
+}
+async function rondAf(k,klaar){
+  try{const r=await rpc('beheer_support_klaar',{p_klant:k,p_klaar:klaar});if(!r?.ok)return meld(r?.melding||'Bewaren lukte niet.')}
+  catch(e){if(e.message==='uit')return naarInlog();return meld('Bewaren lukte niet. Probeer het opnieuw.')}
+  meld(klaar?'Afgerond':'Staat weer open');if(klaar&&supK===k)supK=supG=null   // door met het volgende gesprek
+  await laadSupport();if(!klaar)haalGesprek()
+}
+
+/* versturen: het nummer gaat mee, dus twee keer is één bericht */
+function verstuur(){
+  const t=$('su-tekst'),tekst=t.value.trim();if(!tekst||!supG)return
+  const u={id:crypto.randomUUID(),klant:supK,tekst,naar:supVertaal?supTaal.naar:null};supUit.push(u);t.value='';t.oninput();verzend(u,true)
+}
+async function verzend(u,eerste){
+  u.fout='';if(u.klant===supK)tekenGesprek(eerste)
+  try{
+    let t=u.tekst;if(u.naar)try{t=await (await vertaler('nl',u.naar)).translate(u.tekst)}catch{throw Object.assign(new Error(),{tekst:'Vertalen lukte niet.'})}
+    const r=await rpc('beheer_support_antwoord',{p_klant:u.klant,p_tekst:t,p_eigen:u.naar?u.tekst:null,p_sleutel:u.id})
+    if(!r?.ok)throw Object.assign(new Error(),{tekst:r?.melding||'Niet verstuurd.'})
+    u.nr=r.id;if(u.klant===supK)await haalGesprek();supUit=supUit.filter(x=>x!==u);laadSupport()
+  }catch(e){if(e.message==='uit')return naarInlog();u.fout=e.tekst||'Niet verstuurd.';if(u.klant===supK)tekenGesprek(true)}
+}
+
+/* andere taal: zijn bericht in het Nederlands, jouw antwoord in zijn taal. Dat doet de browser zelf (Chrome), er gaat niets naar een vertaaldienst */
+const vertalers={},vertaler=(van,naar)=>vertalers[van+naar]??=Translator.create({sourceLanguage:van,targetLanguage:naar}).catch(e=>{delete vertalers[van+naar];throw e})
+const kanTaal=async(van,naar)=>{try{return 'Translator' in self&&await Translator.availability({sourceLanguage:van,targetLanguage:naar})!=='unavailable'}catch{return false}}
+async function kiesTaal(g,k){
+  const zijn=g.berichten.filter(b=>!b.van_ons&&b.tekst),tekst=zijn.slice(-4).map(b=>b.tekst).join('\n')
+  let t={zt:'zh-Hant',br:'pt'}[g.taal]||String(g.taal||'').split('-')[0]
+  try{if(tekst.length>11&&'LanguageDetector' in self&&await LanguageDetector.availability()!=='unavailable'){const r=(await (await LanguageDetector.create()).detect(tekst))[0];if(r?.confidence>.6&&r.detectedLanguage!=='und')t=r.detectedLanguage}}catch{}
+  const naar=!t||t==='nl'?null:await kanTaal('nl',t)?t:await kanTaal('nl','en')?'en':null
+  if(k!==supK)return
+  supTaal={lees:t==='nl'?'':t,naar};tekenTaal()
+  if(!supTaal.lees||!await kanTaal(t,'nl'))return
+  try{const v=await vertaler(t,'nl');for(const b of zijn)if(!supNl[b.id]){const r=await v.translate(b.tekst);if(r&&r!==b.tekst)supNl[b.id]=r};if(k===supK)tekenGesprek()}catch{}
+}
+function tekenTaal(){
+  const b=$('su-taal');if(!b)return
+  const {lees,naar}=supTaal;b.hidden=!lees;if(!lees)return
+  b.disabled=!naar;b.classList.toggle('uit',!naar||!supVertaal)
+  b.innerHTML=VERTAAL+esc(!naar?`Deze klant leest ${taalNaam(lees)}`:supVertaal?`Wordt verstuurd in het ${taalNaam(naar)}`:'Wordt verstuurd zoals je het typt')
+}
+/* telefoon: het gesprek blijft boven het toetsenbord */
+if(window.visualViewport){const vv=visualViewport;vv.onresize=vv.onscroll=()=>{const p=$('su-gesprek');if(!p||breed())return;p.style.height=vv.height+'px';p.style.transform=vv.offsetTop?`translateY(${vv.offsetTop}px)`:'';if($('su-in')&&document.activeElement===$('su-tekst'))$('su-in').scrollTop=$('su-in').scrollHeight}}
 
 /* inzichten: laden zodra je het scherm opent of de periode wisselt */
 const INZICHT={splits:()=>['beheer_splits',{p_op:splitsOp,dagen:per.dagen,p_tot:per.tot},toonSplits],blijven:()=>['beheer_blijven',{},toonBlijven],winkel:()=>['beheer_winkel',{dagen:per.dagen,p_tot:per.tot},toonWinkel]}
@@ -1390,7 +1581,7 @@ function toonWinkel(w,el){
 
 function sluit(){$('venster').classList.remove('aan')}
 $('venster').onclick=e=>{if(e.target===$('venster'))sluit()}
-addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.querySelector('.eigen'))sluitEigen();else sluit()}})
+addEventListener('keydown',e=>{if(e.key==='Escape'){if($('groot'))$('groot').remove();else if(document.querySelector('.eigen'))sluitEigen();else sluit()}})
 
 sessie?start():naarInlog()
 </script>
