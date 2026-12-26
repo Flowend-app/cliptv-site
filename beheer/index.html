@@ -777,7 +777,7 @@ function toonOverzicht(){
   if(koppel?.betaalfouten)pt.push([`${getal(koppel.betaalfouten)} ${koppel.betaalfouten===1?'betaalmelding':'betaalmeldingen'} niet verwerkt`,'In de laatste 7 dagen.','Bekijk',naarKop])
   const rustig=[]
   if(!c)rustig.push(['Downloads, geld en gebruik staan nog uit','Database-stap 021 is nog niet live.'])
-  else{if(!d.gekoppeld)rustig.push(['Downloads zijn nog niet gekoppeld','De sleutel en het leveranciersnummer van Apple ontbreken.',...(hart?['Bekijk',naarKop]:[])])
+  else{if(!d.gekoppeld)rustig.push(['Downloads zijn nog niet gekoppeld','De sleutel van Apple staat nog niet op de server.',...(hart?['Bekijk',naarKop]:[])])
     if(!gb.sinds)rustig.push(['Gebruik wordt nog niet gemeten','Telt alleen klanten die daar ja op zeggen. Die vraag zit in versie 1.0.3.'])}
   $('aa-sub').textContent=pt.length?'Waar je nu iets mee kunt':'Niets dat nu actie vraagt'
   const punten=[...pt,...rustig]
@@ -1289,11 +1289,11 @@ function toonKoppel(){
   const haal=(w,n)=>{const m=mist(n);if(m)return m;const s=k.stand?.[w];return !s?['wacht','Nog niet opgehaald']:s.fout?['fout',s.fout]:['goed','Opgehaald '+(s.op?standTekst(s.op):'–')+(s.tot?', t/m '+datum(s.tot):'')]}
   const laatst=k.laatste_melding||k.laatste_betaling,ja=Number(k.toestemming_ja||0),nee=Number(k.toestemming_nee||0)
   const groepen=[
-    ['Winkels',[['Downloads App Store',haal('APP_STORE',['ASC_P8','ASC_VENDOR'])],['App Store-cijfers',haal('ANALYSE',['ASC_P8'])],['Recensies App Store',haal('RECENSIES',['ASC_P8'])],['Recensies Google Play',haal('RECENSIES',['PLAY_SLEUTEL'])],
+    ['Winkels',[['Downloads App Store',haal('APP_STORE',['ASC_P8'])],['App Store-cijfers',haal('ANALYSE',['ASC_P8'])],['Recensies App Store',haal('RECENSIES',['ASC_P8'])],['Recensies Google Play',haal('RECENSIES',['PLAY_SLEUTEL'])],
       ['Betalingen',k.betaalfouten?['fout',meer(k.betaalfouten,'melding','meldingen')+' niet verwerkt in 7 dagen']:laatst?['goed','Laatste melding '+standTekst(laatst)]:['wacht','Klaar voor de eerste betaling']]]],
     ['Advertenties',[['Apple Ads',haal('ADS_APPLE',['ADS_CLIENT_ID','ADS_TEAM_ID','ADS_KEY_ID','ADS_SLEUTEL'])],['Meta',haal('ADS_META',['META_ACCOUNT','META_TOKEN'])],['Google Ads',haal('ADS_GOOGLE',['GADS_KLANT','GADS_DEV_TOKEN','GADS_CLIENT_ID','GADS_CLIENT_SECRET','GADS_REFRESH'])]]],
     ['Klanten',[['Kijkgedrag',ja+nee?['goed',`${getal(ja)} van ${getal(ja+nee)} zeiden ja`]:['wacht','Komt met ClipTV 1.0.3']],['Herkomst',k.herkomst?['goed','Bekend van '+meer(k.herkomst,'klant','klanten')]:['wacht','Komt met ClipTV 1.0.3']],
-      ['Berichten naar iPhone',mist(['APNS_KEY','APNS_KEY_ID'])||['goed',meer(k.push,'toestel','toestellen')+' aangemeld']],['Berichten naar Android',mist(['FCM_SLEUTEL'])||['goed','Klaar']],['Elk uur ophalen',mist(['KLOK_GEHEIM'])||['goed','Aan']]]]]
+      ['Berichten naar iPhone',mist(['APNS_KEY','APNS_KEY_ID'])||['goed',meer(k.push,'toestel','toestellen')+' aangemeld']],['Berichten naar Android',mist(['FCM_SLEUTEL'])||['goed','Klaar']],['Elk uur ophalen',['goed','Aan']]]]]
   const alle=groepen.flatMap(g=>g[1]),goed=alle.filter(x=>x[1][0]==='goed').length,fout=alle.filter(x=>x[1][0]==='fout').length
   $('ko-zin').innerHTML=`<b>${goed}</b> van ${alle.length} koppelingen werken`+(fout?`, <b>${fout}</b> ${fout===1?'geeft':'geven'} een fout.`:'.')
   const oud=$('ko-pt')?.value
