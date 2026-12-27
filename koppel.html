@@ -3,93 +3,112 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title data-t>ClipTV koppelen</title>
+<title data-t="ClipTV koppelen">ClipTV koppelen</title>
 <link rel="icon" type="image/svg+xml" href="./favicon.png">
-<link href="./fonts/outfit.css" rel="stylesheet">
+<link rel="stylesheet" href="./fonts/extra.css">
 <style>
-:root{--accent:#EA1C24;--bg:#0A0A0B;--vlak:#1a1a1e;--zacht:#9a9a9e}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Outfit,system-ui,sans-serif;background:var(--bg);color:#f2f2f2;min-height:100vh;padding:28px 20px 40px;-webkit-font-smoothing:antialiased}
-.merk{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:600}
-.merk img{width:32px;height:32px}
-h1{font-size:28px;font-weight:600;margin:28px 0 6px}
-p.lead{color:var(--zacht);font-size:16px;margin-bottom:20px}
-.code{display:inline-block;background:var(--vlak);border-radius:10px;padding:4px 10px;font-weight:600;letter-spacing:2px;color:#fff}
-.soort{display:flex;gap:8px;margin-bottom:18px}
-.soort button{flex:1;font:inherit;font-size:15px;padding:12px;border-radius:999px;border:0;background:var(--vlak);color:#ccc}
-.soort button.aan{background:color-mix(in srgb,var(--accent) 22%,#0a0a0b);color:var(--accent)}
-label{display:block;font-size:14px;color:#bbb;margin-bottom:14px}
-input{display:block;width:100%;margin-top:6px;font:inherit;font-size:17px;color:#fff;background:var(--vlak);border:2px solid transparent;border-radius:12px;padding:14px 14px;outline:none}
-input:focus{border-color:var(--accent)}
-button.hoofd{width:100%;font:inherit;font-size:18px;font-weight:500;padding:16px;border-radius:999px;border:0;background:var(--accent);color:#fff;margin-top:8px}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:400;font-display:swap;src:url(./fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:600;font-display:swap;src:url(./fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:700;font-display:swap;src:url(./fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:800;font-display:swap;src:url(./fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2")}
+/* zelfde jasje als 'Voeg je playlist toe' in de app (ontwerp 23 dec 2026): postermuur, glazen velden, rode knop */
+:root{--accent:#E30613;--rgb:227,6,19;--zacht:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:#000}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:#000;color:#fff;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative}
+/* muur in een afgekaderd vlak: anders wordt de pagina breder dan het scherm en schuift hij opzij */
+.wandvak{position:absolute;left:0;right:0;top:0;height:620px;overflow:hidden;pointer-events:none;z-index:0}
+.wand{position:absolute;left:-140px;right:-140px;top:-60px;display:flex;flex-direction:column;gap:10px;transform:rotate(-8deg);filter:brightness(.74) saturate(.95);pointer-events:none;z-index:0}
+.wand div{display:flex;gap:10px;width:max-content;animation:schuif 80s linear infinite}
+.wand div:nth-child(2){animation-direction:reverse;animation-duration:100s;margin-left:-60px}
+.wand img{width:112px;height:168px;border-radius:11px;object-fit:cover;flex:none;background:#141417}
+@keyframes schuif{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.wand div{animation:none}}
+.waas{position:absolute;left:0;right:0;top:0;height:560px;pointer-events:none;z-index:1;background:radial-gradient(90% 40% at 50% 0%,rgba(var(--rgb),.2),transparent 70%),linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.45) 25%,rgba(0,0,0,.88) 50%,#000 72%)}
+main{position:relative;z-index:2;max-width:440px;margin:0 auto;padding:110px 24px calc(env(safe-area-inset-bottom,0px) + 32px)}
+.merk{width:42px;height:42px;border-radius:10px;display:block;margin-bottom:12px}
+h1{font-size:30px;font-weight:800;letter-spacing:-.8px;line-height:1.1}
+p.lead{font-size:14.5px;color:rgba(235,235,245,.62);margin:6px 0 16px;line-height:1.45}
+.coderij{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:13px;color:rgba(235,235,245,.6)}
+.coderij .vk{display:flex;gap:5px;align-items:center}
+.coderij .vk i{width:28px;height:36px;border-radius:9px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);display:grid;place-items:center;font-style:normal;font-size:18px;font-weight:700;color:#fff}
+.coderij .vk s{width:5px}
+.soort{position:relative;display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.08);border-radius:15px;padding:4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);margin-bottom:14px}
+.soort i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:11px;background:rgba(255,255,255,.16);box-shadow:0 4px 14px -4px rgba(0,0,0,.6);transition:transform .45s var(--zacht)}
+.soort.m3u i{transform:translateX(100%)}
+.soort button{position:relative;font:inherit;font-size:14.5px;font-weight:600;height:38px;border:0;background:none;color:#b9b9c2;transition:color .3s}
+.soort button.aan{color:#fff}
+label{display:block;font-size:12.5px;font-weight:600;color:rgba(235,235,245,.6);margin-bottom:8px}
+label small{font-weight:500;color:#77777f;font-size:12px}
+.veld{position:relative;margin-top:6px}
+.veld svg{position:absolute;left:15px;top:50%;width:18px;height:18px;margin-top:-9px;fill:none;stroke:#8d8d96;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.veld:focus-within svg{stroke:#fff}
+input{display:block;width:100%;height:50px;font:inherit;font-size:16px;font-weight:500;color:#fff;background:rgba(255,255,255,.07);border:0;border-radius:15px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);padding:0 14px 0 44px;outline:none;transition:background .2s,box-shadow .25s}
+input::placeholder{color:#64646d}
+input:focus{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1.5px rgba(var(--rgb),.95),0 0 0 4px rgba(var(--rgb),.16)}
+button.hoofd{width:100%;font:inherit;font-size:16.5px;font-weight:700;height:54px;border-radius:27px;border:0;background:var(--accent);color:#fff;margin-top:14px;transition:opacity .2s,transform .15s}
+button.hoofd:active{transform:scale(.975)}
 button.hoofd:disabled{opacity:.6}
-.fout{color:#ff8a80;font-size:15px;margin-top:12px;min-height:20px}
-.klaar{text-align:center;padding-top:60px}
-.klaar .vink{width:84px;height:84px;border-radius:50%;background:var(--accent);display:grid;place-items:center;margin:0 auto 24px;font-size:42px}
-.klaar h1{margin-top:0}
+.fout{color:#ff7a82;font-size:13.5px;line-height:1.4;margin-top:12px;min-height:20px}
+.klaar{text-align:center;padding-top:300px}
+.ring{width:84px;height:84px;border-radius:50%;background:var(--accent);display:grid;place-items:center;margin:0 auto 22px;box-shadow:0 0 0 10px rgba(var(--rgb),.16),0 0 70px rgba(var(--rgb),.55);animation:op .7s var(--zacht) both}
+.ring svg{width:40px;height:40px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:vink .5s .45s forwards}
+@keyframes op{from{transform:scale(.6);opacity:0}}
+@keyframes vink{to{stroke-dashoffset:0}}
+.klaar h1{margin-bottom:6px}
+#codeVeld input{padding-left:16px;letter-spacing:3px}
 .verborgen{display:none}
 </style>
 </head>
 <body>
-<div class="merk"><img src="./cliptv-logo.png" alt="ClipTV" style="height:40px;width:auto"></div>
-
+<div class="wandvak" aria-hidden="true"><div class="wand" id="wand"></div></div>
+<div class="waas"></div>
 <main id="formulier">
+  <img class="merk" src="./cliptv-192.png" alt="ClipTV">
   <h1 data-t>Koppel je tv</h1>
-  <p class="lead"><span data-t>Code</span> <span class="code" id="toonCode">······</span>. <span data-t>Vul de gegevens van je tv-aanbieder in.</span></p>
-  <div class="soort"><button type="button" class="aan" data-s="xtream">Xtream Codes</button><button type="button" data-s="m3u" data-t>M3U-link</button></div>
+  <p class="lead" data-t>Vul de gegevens van je tv-aanbieder in.</p>
+  <div class="coderij" id="codeRij"><span data-t>Code van je tv</span><div class="vk" id="toonCode"></div></div>
+  <div class="soort"><i></i><button type="button" class="aan" data-s="xtream">Xtream Codes</button><button type="button" data-s="m3u" data-t>M3U-link</button></div>
   <form id="f" autocomplete="off">
     <label id="codeVeld" class="verborgen"><span data-t>Code van je tv</span><input name="code" inputmode="numeric" autocomplete="off" placeholder="123 456"></label>
-    <label><span data-t>Naam (mag leeg)</span><input name="naam" placeholder="Bijv. Woonkamer" data-tp></label>
     <div id="xtream">
-      <label><span data-t>Serveradres</span><input name="server" inputmode="url" autocapitalize="off" placeholder="http://voorbeeld.nl:8080" data-tp></label>
-      <label><span data-t>Gebruikersnaam</span><input name="gebruiker" autocapitalize="off"></label>
-      <label><span data-t>Wachtwoord</span><input name="wachtwoord" type="password"></label>
+      <label><span data-t>Serveradres</span><div class="veld"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5s1.2-6.2 3.6-8.5z"/></svg><input name="server" inputmode="url" autocapitalize="off" placeholder="http://voorbeeld.nl:8080" data-tp></div></label>
+      <label><span data-t>Gebruikersnaam</span><div class="veld"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20c.9-3.7 3.7-5.6 7.2-5.6s6.3 1.9 7.2 5.6"/></svg><input name="gebruiker" autocapitalize="off"></div></label>
+      <label><span data-t>Wachtwoord</span><div class="veld"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8.3 10.5V8a3.7 3.7 0 0 1 7.4 0v2.5"/></svg><input name="wachtwoord" type="password"></div></label>
     </div>
     <div id="m3u" class="verborgen">
-      <label><span data-t>M3U-link</span><input name="url" inputmode="url" autocapitalize="off" placeholder="https://…/playlist.m3u"></label>
+      <label><span data-t>M3U-link</span><div class="veld"><svg viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><input name="url" inputmode="url" autocapitalize="off" placeholder="https://…/playlist.m3u"></div></label>
     </div>
+    <label><span data-t>Naam (mag leeg)</span><div class="veld"><svg viewBox="0 0 24 24"><path d="M4 20h4.5L19.3 9.2a2.1 2.1 0 0 0-3-3L5.5 17z"/></svg><input name="naam" placeholder="Bijv. Woonkamer" data-tp></div></label>
     <button class="hoofd" id="verstuur" data-t>Naar mijn tv sturen</button>
     <div class="fout" id="fout"></div>
   </form>
 </main>
-
 <main id="klaar" class="klaar verborgen">
-  <div class="vink">✓</div>
+  <div class="ring"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
   <h1 data-t>Verstuurd</h1>
   <p class="lead" data-t>Kijk op je tv: je zenders worden geladen.</p>
 </main>
-
+<script src="./telefoontaal.js"></script>
 <script src="./codevakjes.js"></script>
 <script>
   // online dienst (Supabase, project iptvq); ?lokaal=1 = dienst van de dev-server (ontwikkelen)
   const KOPPEL_API = new URLSearchParams(location.search).has('lokaal') ? './api/koppel' : 'https://xmafsrpncfdijcqamjmo.supabase.co/functions/v1/koppel'
-/* NL/EN op basis van de taal van de telefoon; Nederlandse tekst = sleutel */
-const EN = {
-  'ClipTV koppelen': 'Pair ClipTV', 'Koppel je tv': 'Pair your TV', 'Code': 'Code',
-  'Vul de gegevens van je tv-aanbieder in.': 'Enter the details from your TV provider.',
-  'M3U-link': 'M3U link', 'Code van je tv': 'Code on your TV', 'Naam (mag leeg)': 'Name (optional)',
-  'Bijv. Woonkamer': 'E.g. Living room', 'Serveradres': 'Server address', 'http://voorbeeld.nl:8080': 'http://example.com:8080',
-  'Gebruikersnaam': 'Username', 'Wachtwoord': 'Password', 'Naar mijn tv sturen': 'Send to my TV',
-  'Verstuurd': 'Sent', 'Kijk op je tv: je zenders worden geladen.': 'Check your TV: your channels are loading.',
-  'staat op je tv': 'shown on your TV', 'Vul de 6 cijfers in die op je tv staan.': 'Enter the 6 digits shown on your TV.',
-  'Vul serveradres, gebruikersnaam en wachtwoord in.': 'Enter server address, username and password.',
-  'Vul een link in die begint met http:// of https://.': 'Enter a link starting with http:// or https://.',
-  'Versturen…': 'Sending…', 'Versturen lukt niet.': "Couldn't send.", 'Versturen lukt niet. Probeer het opnieuw.': "Couldn't send. Please try again.",
-}
-const en = !/^nl/i.test(navigator.language || 'nl')
-const t = s => (en && EN[s]) || s
-if (en) {
-  document.documentElement.lang = 'en'
-  document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.textContent))
-  document.querySelectorAll('[data-tp]').forEach(el => el.placeholder = t(el.placeholder))
-}
+/* teksten en posters in de taal van de telefoon (telefoontaal.js); Nederlands staat in de pagina zelf */
+const TAAL = window.TELTAAL || { t: s => s, kent: () => true, posters: [], pas() {} }, t = TAAL.t, kent = TAAL.kent
+TAAL.pas()
 let code = new URLSearchParams(location.search).get('c') || ''
-document.getElementById('toonCode').textContent = code || t('staat op je tv')
-if (!code) document.getElementById('codeVeld').classList.remove('verborgen')
+/* code van de tv in losse vakjes (3 + 3); zonder code in de link: zelf invullen */
+if (code) document.getElementById('toonCode').innerHTML = code.split('').map((c, i) => (i === 3 ? '<s></s>' : '') + '<i>' + c.replace(/\D/g, '') + '</i>').join('')
+else { document.getElementById('codeRij').classList.add('verborgen'); document.getElementById('codeVeld').classList.remove('verborgen') }
+/* echte posters (TMDB) in de taal van de telefoon, elk één keer; twee rijen die langzaam schuiven (alleen transform) */
+const POSTERS = TAAL.posters
+document.getElementById('wand').innerHTML = [0, 1].map(r => { const l = POSTERS.slice(r * 9, r * 9 + 9).map(p => `<img src="https://image.tmdb.org/t/p/w185${p}" alt="" loading="lazy">`).join(''); return `<div>${l}${l}</div>` }).join('')
 if (window.codeVakjes) codeVakjes(document.querySelector('#codeVeld input'))
 let soort = 'xtream'
 document.querySelectorAll('.soort button').forEach(b => b.onclick = () => {
   soort = b.dataset.s
+  document.querySelector('.soort').classList.toggle('m3u', soort === 'm3u')
   document.querySelectorAll('.soort button').forEach(x => x.classList.toggle('aan', x === b))
   document.getElementById('xtream').classList.toggle('verborgen', soort !== 'xtream')
   document.getElementById('m3u').classList.toggle('verborgen', soort !== 'm3u')
@@ -103,16 +122,16 @@ document.getElementById('f').onsubmit = async e => {
   if (!/^\d{6}$/.test(code)) return fout.textContent = t('Vul de 6 cijfers in die op je tv staan.')
   delete d.code
   if (soort === 'xtream' && (!d.server || !d.gebruiker || !d.wachtwoord)) return fout.textContent = t('Vul serveradres, gebruikersnaam en wachtwoord in.')
-  if (soort === 'm3u' && !/^https?:\/\//i.test(d.url)) return fout.textContent = t('Vul een link in die begint met http:// of https://.')
+  if (soort === 'm3u' && !/^https?:\/\//i.test(d.url)) return fout.textContent = t('Vul een M3U-link in die begint met http:// of https://.')
   knop.disabled = true; knop.textContent = t('Versturen…')
   try {
     const r = await fetch(KOPPEL_API + '/' + encodeURIComponent(code), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...d, soort }) })
     const j = await r.json().catch(() => ({}))
-    if (!r.ok) throw new Error(j.fout || t('Versturen lukt niet.'))
+    if (!r.ok) throw new Error(j.fout && kent(j.fout) ? t(j.fout) : t('Versturen lukt niet. Probeer het opnieuw.'))
     document.getElementById('formulier').classList.add('verborgen')
     document.getElementById('klaar').classList.remove('verborgen')
   } catch (err) {
-    fout.textContent = err.message || t('Versturen lukt niet. Probeer het opnieuw.')
+    fout.textContent = err instanceof TypeError || !err.message ? t('Versturen lukt niet. Probeer het opnieuw.') : err.message // TypeError = geen verbinding (melding van de browser zelf)
     knop.disabled = false; knop.textContent = t('Naar mijn tv sturen')
   }
 }

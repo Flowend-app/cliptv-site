@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="nl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -12,7 +12,7 @@
 </head>
 <body>
 <div id="speler"></div>
-<div id="melding"><span>Dit filmpje speelt alleen op YouTube.</span><a id="naar" target="_blank" rel="noopener">Open in YouTube</a></div>
+<div id="melding"><span data-t="De eigenaar laat dit filmpje alleen op YouTube zelf afspelen.">This video only plays on YouTube.</span><a id="naar" target="_blank" rel="noopener" data-t="Open in YouTube">Open in YouTube</a></div>
 <script>
 // Doorgeefpagina voor YouTube in de ClipTV-app. De app draait zonder webadres (capacitor://, file://), dan weigert
 // YouTube het filmpje (fout 153); via deze pagina ziet YouTube cliptv.app als herkomst.
@@ -26,7 +26,9 @@ if (/^[\w-]{11}$/.test(v)) {
     // in de iPhone-app (eigen speler): de app schakelt zelf over naar de mobiele YouTube-speler
     try { window.webkit.messageHandlers.ytFout.postMessage(code); return } catch (e) {}
     document.getElementById('speler').style.display = 'none'
-    document.getElementById('melding').style.display = 'flex'
+    // teksten pas ophalen als ze nodig zijn: deze pagina opent bij elk filmpje in de app
+    var meld = function () { if (window.TELTAAL) TELTAAL.pas(); document.getElementById('melding').style.display = 'flex' }
+    var w = document.createElement('script'); w.src = '../sitetaal.js'; w.onload = w.onerror = meld; document.head.appendChild(w)
   }
   window.onYouTubeIframeAPIReady = function () {
     window.speler = new YT.Player('speler', {

@@ -27,7 +27,7 @@ label .cvk{margin-top:6px}
   const doos = document.createElement('div'); doos.className = 'cvk'
   veld.before(doos); doos.append(veld)
   veld.className = 'cvk-in'; veld.removeAttribute('maxlength'); veld.placeholder = '' // geplakt "123 456" is 7 tekens
-  if (!veld.getAttribute('aria-label') && !veld.closest('label')) veld.setAttribute('aria-label', document.documentElement.lang === 'en' ? '6-digit code' : 'Code van 6 cijfers')
+  if (!veld.getAttribute('aria-label') && !veld.closest('label')) veld.setAttribute('aria-label', window.TELTAAL ? TELTAAL.t('Code van 6 cijfers') : document.documentElement.lang === 'en' ? '6-digit code' : 'Code van 6 cijfers')
   const vakjes = Array.from({ length: N }, (_, i) => { const v = document.createElement('span'); v.setAttribute('aria-hidden', 'true'); if (i === N / 2) v.className = 'groep'; doos.append(v); return v })
   let oud = ''
   const teken = () => {

@@ -4,12 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Inloggen op je tv · ClipTV</title>
+<title>ClipTV</title>
 <link rel="icon" type="image/png" href="../img/cliptv-icoon-64.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fonts/extra.css">
+<script src="../sitetaal.js"></script>
 <style>
+@font-face{font-family:"Plus Jakarta Sans";font-weight:400;font-display:swap;src:url(../fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:600;font-display:swap;src:url(../fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:700;font-display:swap;src:url(../fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:800;font-display:swap;src:url(../fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2")}
 :root{--rood:#E30613;--zwart:#0B0B0C;--zacht:#A3A3AA;--vlak:#16161a}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:var(--zwart);color:#fff;font:16px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;align-items:center;padding:32px 16px calc(24px + env(safe-area-inset-bottom))}
@@ -25,6 +28,7 @@ input.cijfers{font-size:26px;letter-spacing:6px}
 .cvk{margin-bottom:18px}
 button,.knop{display:flex;align-items:center;justify-content:center;width:100%;height:52px;border-radius:26px;border:0;background:var(--rood);color:#fff;font:inherit;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer}
 button:disabled{opacity:.45}
+h1,p{text-wrap:balance}
 .tweede{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);margin-top:10px}
 .of{display:flex;align-items:center;gap:12px;color:var(--zacht);font-size:13px;margin:22px 0}
 .of:before,.of:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.12)}
@@ -40,53 +44,60 @@ button:disabled{opacity:.45}
   <svg class="tv" viewBox="0 0 24 24"><path d="M3 5h18v12H3zM8 21h8"/></svg>
 
   <section id="s-start">
-    <h1>Inloggen op je tv</h1>
-    <p id="uitleg">Met deze code log je je tv in op je ClipTV-account.</p>
+    <h1 data-t>Inloggen op tv</h1>
+    <p id="uitleg" data-t>Met deze code log je je tv in op je ClipTV-account.</p>
     <div class="code" id="code" hidden></div>
     <div id="codeVak" hidden><input id="codeVeld" class="cijfers" inputmode="numeric" placeholder="123 456" autocomplete="off"></div>
-    <a class="knop" id="app" href="#">Open in de ClipTV-app</a>
-    <div class="of">of inloggen met e-mail</div>
-    <input id="mail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="Je e-mailadres">
+    <a class="knop" id="app" href="#" data-t>Open in de ClipTV-app</a>
+    <div class="of" data-t>Inloggen met e-mail</div>
+    <input id="mail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="Je e-mailadres" data-tp>
     <p class="fout" id="fout1" hidden></p>
-    <button class="tweede" id="stuur">Stuur code</button>
+    <button class="tweede" id="stuur" data-t>Stuur code</button>
   </section>
 
   <section id="s-mailcode" hidden>
-    <h1>Vul je code in</h1>
+    <h1 data-t>Vul je code in</h1>
     <p id="naar"></p>
     <input id="mailcode" class="cijfers" inputmode="numeric" autocomplete="one-time-code">
     <p class="fout" id="fout2" hidden></p>
-    <button id="inlog">Inloggen op tv</button>
+    <button id="inlog" data-t>Inloggen op tv</button>
   </section>
 
   <section id="s-klaar" hidden>
-    <h1>Je tv is ingelogd</h1>
-    <p>Je kunt deze pagina sluiten en verder kijken op je tv.</p>
+    <h1 data-t>Je tv is ingelogd</h1>
+    <p data-t>Je kunt deze pagina sluiten en verder kijken op je tv.</p>
   </section>
 
-  <p class="klein">Door in te loggen ga je akkoord met de <a href="../voorwaarden/">voorwaarden</a> en het <a href="../privacy/">privacybeleid</a>.</p>
+  <p class="klein" id="akkoord"></p>
 </main>
 <script src="../codevakjes.js"></script>
 <script>
 const SB = 'https://xmafsrpncfdijcqamjmo.supabase.co', KEY = 'sb_publishable_ZDTuWeK38fycWxDd5lIW1g_llErvJDk'
 const $ = id => document.getElementById(id)
+const TAAL = window.TELTAAL || { nl: true, t: (s, x) => s.replace(/\{(\w+)\}/g, (_, k) => x[k]), kent: () => true, pas() {} }, t = TAAL.t
+TAAL.pas(); document.title = t('Inloggen op tv') + ' · ClipTV'
+/* voorwaarden en privacy staan in het Nederlands en (bij #en) in het Engels */
+for (const d of t('Door in te loggen ga je akkoord met de {voorwaarden} en het {privacy}.', { voorwaarden: '|v|', privacy: '|p|' }).split('|')) {
+  if (d !== 'v' && d !== 'p') { $('akkoord').append(d); continue }
+  const a = document.createElement('a'); a.href = (d === 'v' ? '../voorwaarden/' : '../privacy/') + (TAAL.nl ? '' : '#en'); a.textContent = t(d === 'v' ? 'voorwaarden' : 'privacybeleid'); $('akkoord').append(a)
+}
 let code = (new URLSearchParams(location.search).get('c') || '').replace(/\D/g, '').slice(0, 6)
 if (code.length === 6) { $('code').textContent = code.slice(0, 3) + ' ' + code.slice(3); $('code').hidden = false }
-else { $('codeVak').hidden = false; $('uitleg').textContent = 'Vul de code in die op je tv staat.' }
+else { $('codeVak').hidden = false; $('uitleg').textContent = t('Vul de 6 cijfers in die op je tv staan.') }
 const huidigeCode = () => code.length === 6 ? code : $('codeVeld').value.replace(/\D/g, '').slice(0, 6)
-$('app').onclick = e => { e.preventDefault(); const c = huidigeCode(); if (c.length !== 6) return toon('fout1', 'Vul eerst de code van je tv in.'); location.href = 'cliptv://tv?c=' + c }
-function toon(id, t) { $(id).textContent = t; $(id).hidden = !t }
+$('app').onclick = e => { e.preventDefault(); const c = huidigeCode(); if (c.length !== 6) return toon('fout1', t('Vul de 6 cijfers in die op je tv staan.')); location.href = 'cliptv://tv?c=' + c }
+function toon(id, tekst) { $(id).textContent = tekst; $(id).hidden = !tekst }
 async function auth(pad, body) {
   const r = await fetch(SB + '/auth/v1/' + pad, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
   const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.msg || d.error_description || 'fout'); return d
 }
 $('stuur').onclick = async () => {
   const mail = $('mail').value.trim()
-  if (huidigeCode().length !== 6) return toon('fout1', 'Vul eerst de code van je tv in.')
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) return toon('fout1', 'Vul een geldig e-mailadres in.')
+  if (huidigeCode().length !== 6) return toon('fout1', t('Vul de 6 cijfers in die op je tv staan.'))
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) return toon('fout1', t('Vul een geldig e-mailadres in.'))
   $('stuur').disabled = true; toon('fout1', '')
-  try { await auth('otp', { email: mail, create_user: true }); $('naar').textContent = 'Gestuurd naar ' + mail; $('s-start').hidden = true; $('s-mailcode').hidden = false; $('mailcode').focus() }
-  catch (e) { toon('fout1', /rate|seconds/i.test(e.message) ? 'Even wachten, je kunt zo opnieuw een code vragen.' : 'Code versturen lukt nu niet. Probeer het zo nog eens.') }
+  try { await auth('otp', { email: mail, create_user: true }); $('naar').textContent = t('Gestuurd naar {a}', { a: mail }); $('s-start').hidden = true; $('s-mailcode').hidden = false; $('mailcode').focus() }
+  catch (e) { toon('fout1', t(/rate|seconds/i.test(e.message) ? 'Even wachten, je kunt zo opnieuw een code vragen.' : 'Code versturen lukt nu niet. Probeer het zo nog eens.')) }
   $('stuur').disabled = false
 }
 $('inlog').onclick = async () => {
@@ -98,9 +109,9 @@ $('inlog').onclick = async () => {
     const r = await fetch(SB + '/functions/v1/tv-inlog/' + huidigeCode(), { method: 'PUT', headers: { apikey: KEY, Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'application/json' }, body: '{}' })
     const d = await r.json().catch(() => ({}))
     fetch(SB + '/auth/v1/logout', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + s.access_token } }).catch(() => {})
-    if (!r.ok) throw new Error(d.fout || 'Dat lukte niet.')
+    if (!r.ok) throw new Error(TAAL.kent(d.fout) ? d.fout : 'Dat lukte niet.')
     $('s-mailcode').hidden = true; $('s-klaar').hidden = false
-  } catch (e) { toon('fout2', e.message === 'fout' ? 'Die code klopt niet of is verlopen.' : e.message); $('mailcode').leeg?.(true); $('mailcode').focus() }
+  } catch (e) { toon('fout2', t(e.message === 'fout' ? 'Die code klopt niet of is verlopen.' : TAAL.kent(e.message) ? e.message : 'Dat lukte niet.')); $('mailcode').leeg?.(true); $('mailcode').focus() }
   $('inlog').disabled = false
 }
 if (window.codeVakjes) { codeVakjes($('codeVeld')); codeVakjes($('mailcode'), { vol: () => $('inlog').click() }) }

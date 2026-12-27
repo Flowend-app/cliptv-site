@@ -7,6 +7,7 @@
 <title>ClipTV afstandsbediening</title>
 <link rel="icon" type="image/svg+xml" href="./favicon.png">
 <link href="./fonts/outfit.css" rel="stylesheet">
+<link href="./fonts/extra.css" rel="stylesheet">
 <style>
 :root{--accent:#EA1C24;--bg:#0A0A0B;--vlak:#1b1b20;--vlak2:#26262c;--zacht:#9a9a9e}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -26,8 +27,10 @@ body{font-family:Outfit,system-ui,sans-serif;background:var(--bg);color:#f2f2f2;
 .zoek{display:flex;gap:8px;flex:none}
 .zoek input{flex:1;min-width:0;font:inherit;font-size:17px;color:#fff;background:var(--vlak);border:2px solid transparent;border-radius:14px;padding:13px 14px;outline:none}
 .zoek input:focus{border-color:var(--accent)}
+.zoek input::placeholder{font-size:15px}
+.zoek input{text-overflow:ellipsis}
 .zoek button,.mic{font:inherit;border:0;border-radius:14px;background:var(--vlak2);color:#fff;font-size:17px;padding:0 16px}
-.mic{width:52px;padding:0;display:grid;place-items:center}
+.mic,#zoekKnop{width:52px;padding:0;display:grid;place-items:center;flex:none}
 .mic.luistert{background:var(--accent);animation:puls 1s infinite}
 @keyframes puls{50%{opacity:.6}}
 .pad{position:relative;width:min(78vw,300px,calc(100dvh - 400px));min-width:160px;aspect-ratio:1;margin:auto;flex:none;border-radius:50%;background:var(--vlak)}
@@ -36,7 +39,7 @@ body{font-family:Outfit,system-ui,sans-serif;background:var(--bg);color:#f2f2f2;
 .pad .op{left:33.5%;top:0}.pad .neer{left:33.5%;bottom:0}.pad .links{left:0;top:33.5%}.pad .rechts{right:0;top:33.5%}
 .pad .ok{left:30%;top:30%;width:40%;height:40%;background:var(--vlak2);font-size:22px;font-weight:600;color:#fff}
 .pad .ok:active,.pad .ok.in{background:var(--accent)}
-.rij{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rij{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .rij button{font:inherit;border:0;border-radius:14px;background:var(--vlak);color:#fff;font-size:16px;padding:11px 6px;display:flex;flex-direction:column;align-items:center;gap:2px}
 .rij button span{font-size:22px;height:28px;line-height:28px;display:grid;place-items:center}
 .rij button:active,.rij button.in{background:var(--vlak2)}
@@ -47,7 +50,7 @@ body{font-family:Outfit,system-ui,sans-serif;background:var(--bg);color:#f2f2f2;
 <body>
 <div class="kop"><img src="./cliptv-logo.png" alt="ClipTV" style="height:40px;width:auto"><span class="status" id="status"><i></i><span data-t="Verbinden…">Verbinden…</span></span></div>
 <div class="nu" id="nu"><span data-t="Nu op tv">Nu op tv</span><b id="nuTitel">–</b></div>
-<form class="zoek" id="zoekForm"><input id="zoek" enterkeyhint="search" autocomplete="off" data-tp="Zoek of typ een zender"><button data-t="Zoek">Zoek</button><button type="button" class="mic" id="mic" aria-label="Inspreken">🎤</button></form>
+<form class="zoek" id="zoekForm"><input id="zoek" enterkeyhint="search" autocomplete="off" data-tp="Zoek of typ een zender"><button id="zoekKnop" aria-label="Zoek"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><button type="button" class="mic" id="mic" aria-label="Inspreken">🎤</button></form>
 
 <div class="pad">
   <button class="op" data-toets="op">▲︎</button><button class="links" data-toets="links">◀︎</button>
@@ -65,12 +68,17 @@ body{font-family:Outfit,system-ui,sans-serif;background:var(--bg);color:#f2f2f2;
 <div class="melding" id="melding"></div>
 <input type="checkbox" switch id="tril" aria-hidden="true" tabindex="-1" style="position:fixed;left:-99px;opacity:0;pointer-events:none"><label for="tril" id="trilLabel" aria-hidden="true" style="position:fixed;left:-99px;opacity:0;pointer-events:none"></label>
 
+<script src="./telefoontaal.js"></script>
 <script>
-const EN = { 'Verbinden…': 'Connecting…', 'Verbonden': 'Connected', 'Niet verbonden': 'Not connected', 'Nu op tv': 'Now on TV', 'Zoek': 'Search', 'Zoek of typ een zender': 'Search or type a channel', 'Terug': 'Back', 'Start': 'Home', 'Pauze': 'Pause', 'Vorige': 'Previous', 'Volgende': 'Next', 'Ik luister…': 'Listening…', 'Inspreken werkt niet in deze browser.': 'Voice input is not supported in this browser.', 'Verbinding verlopen. Scan de code op je tv opnieuw.': 'Connection expired. Scan the code on your TV again.', 'Gestuurd': 'Sent' }
-const nl = /^nl/i.test(navigator.language || 'nl')
-const tr = s => (nl ? s : EN[s] || s)
-document.querySelectorAll('[data-t]').forEach(e => (e.textContent = tr(e.dataset.t)))
-document.querySelectorAll('[data-tp]').forEach(e => (e.placeholder = tr(e.dataset.tp)))
+/* teksten in de taal van de telefoon (telefoontaal.js); Nederlands staat in de pagina zelf */
+const TAAL = window.TELTAAL || { code: 'nl', t: s => s, pas() {} }, tr = TAAL.t
+TAAL.pas()
+if (TAAL.code !== 'nl') document.title = 'ClipTV · ' + tr('Afstandsbediening')
+document.getElementById('mic').setAttribute('aria-label', tr('Inspreken'))
+document.getElementById('zoekKnop').setAttribute('aria-label', tr('Zoek'))
+if (TAAL.code === 'vi') document.querySelectorAll('em,.nu,.status,.zoek input,.melding').forEach(e => (e.style.fontFamily = '"Plus Jakarta Sans",system-ui,sans-serif')) /* Outfit kent geen Vietnamese letters; de tekens op de knoppen houden hun eigen lettertype */
+/* lange woorden (Predchádzajúca) passen op de knop */
+document.querySelectorAll('.rij em').forEach(e => { let m = 16; while (e.scrollWidth > e.parentElement.clientWidth - 8 && m > 10) e.style.fontSize = --m + 'px' })
 
 const sessie = (new URLSearchParams(location.search).get('s') || '').replace(/[^a-z0-9]/gi, '')
 /* Realtime-kanaal (Supabase Broadcast, project iptvq): direct naar de tv, niets opgeslagen */
@@ -128,7 +136,7 @@ document.getElementById('zoekForm').addEventListener('submit', e => {
   e.preventDefault()
   const v = document.getElementById('zoek').value.trim()
   if (!v) return
-  stuur({ cmd: 'spraak', tekst: v }); melding(tr('Gestuurd')); document.getElementById('zoek').blur(); setTimeout(() => window.scrollTo(0, 0), 60)
+  stuur({ cmd: 'spraak', tekst: v }); melding(tr('Verstuurd')); document.getElementById('zoek').blur(); setTimeout(() => window.scrollTo(0, 0), 60)
 })
 
 /* inspreken met de microfoon van de telefoon */

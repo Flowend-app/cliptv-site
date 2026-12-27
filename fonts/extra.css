@@ -1,0 +1,12 @@
+/* Letters buiten het gewone Latijn (ł ş ő ș, Vietnamees): alleen geladen als ze in beeld staan. SIL Open Font License, zelf gehost. */
+@font-face{font-family:"Plus Jakarta Sans";font-weight:400;font-display:swap;src:url(plus-jakarta-sans-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20C0,U+2113}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:400;font-display:swap;src:url(plus-jakarta-sans-vietnamese-400-normal.woff2) format("woff2");unicode-range:U+1EA0-1EF9}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:600;font-display:swap;src:url(plus-jakarta-sans-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20C0,U+2113}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:600;font-display:swap;src:url(plus-jakarta-sans-vietnamese-600-normal.woff2) format("woff2");unicode-range:U+1EA0-1EF9}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:700;font-display:swap;src:url(plus-jakarta-sans-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20C0,U+2113}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:700;font-display:swap;src:url(plus-jakarta-sans-vietnamese-700-normal.woff2) format("woff2");unicode-range:U+1EA0-1EF9}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:800;font-display:swap;src:url(plus-jakarta-sans-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20C0,U+2113}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:800;font-display:swap;src:url(plus-jakarta-sans-vietnamese-800-normal.woff2) format("woff2");unicode-range:U+1EA0-1EF9}
+@font-face{font-family:Outfit;font-weight:400;font-display:swap;src:url(outfit-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20C0,U+2113}
+@font-face{font-family:Outfit;font-weight:500;font-display:swap;src:url(outfit-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20C0,U+2113}
+@font-face{font-family:Outfit;font-weight:600;font-display:swap;src:url(outfit-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20C0,U+2113}
