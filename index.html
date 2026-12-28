@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--rood:#E30613;--zwart:#0B0B0C;--tekst:#F3F4F6;--zacht:#A3A3AA;--rand:rgba(255,255,255,.10)}
+:root{--rood:#C20A15;--letter:#E8212C;--zwart:#0B0B0C;--tekst:#F3F4F6;--zacht:#A3A3AA;--rand:rgba(255,255,255,.10)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--zwart);color:var(--tekst);-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -46,21 +46,21 @@ header img{height:40px;width:auto;display:block}
 .taal button.aan{background:#fff;color:#111}
 
 main{flex:1;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:48px;padding:40px 0}
-.pil{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#fff;background:rgba(227,6,19,.14);border:1px solid rgba(227,6,19,.45);border-radius:999px;padding:8px 16px 8px 12px;margin-bottom:28px}
-.pil i{width:8px;height:8px;border-radius:50%;background:var(--rood);box-shadow:0 0 0 0 rgba(227,6,19,.7);animation:puls 1.8s infinite}
-@keyframes puls{70%{box-shadow:0 0 0 10px rgba(227,6,19,0)}100%{box-shadow:0 0 0 0 rgba(227,6,19,0)}}
+.pil{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#fff;background:rgba(194,10,21,.14);border:1px solid rgba(194,10,21,.45);border-radius:999px;padding:8px 16px 8px 12px;margin-bottom:28px}
+.pil i{width:8px;height:8px;border-radius:50%;background:var(--rood);box-shadow:0 0 0 0 rgba(194,10,21,.7);animation:puls 1.8s infinite}
+@keyframes puls{70%{box-shadow:0 0 0 10px rgba(194,10,21,0)}100%{box-shadow:0 0 0 0 rgba(194,10,21,0)}}
 h1{font-size:clamp(44px,6.4vw,88px);line-height:1.02;font-weight:800;letter-spacing:-.035em}
-h1 em{font-style:normal;color:var(--rood)}
+h1 em{font-style:normal;color:var(--letter)}
 .sub{margin-top:22px;font-size:clamp(17px,1.5vw,21px);line-height:1.55;color:#cfcfd5;max-width:34ch}
 .platforms{margin-top:34px;display:flex;flex-wrap:wrap;gap:8px}
 .platforms span{font-size:14px;font-weight:500;color:#e6e6ea;border:1px solid var(--rand);background:rgba(255,255,255,.04);border-radius:999px;padding:8px 14px}
 .contact{margin-top:38px;font-size:15px;color:var(--zacht)}
 .contact a{color:#fff;font-weight:600;text-decoration:none;border-bottom:2px solid var(--rood);padding-bottom:1px}
-.contact a:hover{color:var(--rood)}
+.contact a:hover{color:var(--letter)}
 
 /* apparaten */
 .podium{position:relative;aspect-ratio:16/11}
-.tv{position:absolute;top:6%;left:0;width:92%;aspect-ratio:16/9;border:10px solid #131315;border-radius:16px;background:#000;box-shadow:0 50px 120px -30px rgba(0,0,0,.95),0 0 0 1px #2a2a2e,0 0 90px -20px rgba(227,6,19,.35);overflow:hidden;animation:tvin 1.2s .2s cubic-bezier(.2,.8,.2,1) both}
+.tv{position:absolute;top:6%;left:0;width:92%;aspect-ratio:16/9;border:10px solid #131315;border-radius:16px;background:#000;box-shadow:0 50px 120px -30px rgba(0,0,0,.95),0 0 0 1px #2a2a2e,0 0 90px -20px rgba(194,10,21,.35);overflow:hidden;animation:tvin 1.2s .2s cubic-bezier(.2,.8,.2,1) both}
 .tv img{width:100%;height:100%;object-fit:cover;display:block}
 /* teaser: 6 schermen, elk 4s, zachte overgang + langzame zoom */
 .scenes{position:absolute;inset:0}
@@ -69,7 +69,7 @@ h1 em{font-style:normal;color:var(--rood)}
 .scenes img:nth-child(4){animation-delay:12s}.scenes img:nth-child(5){animation-delay:16s}.scenes img:nth-child(6){animation-delay:20s}
 @keyframes scene{0%{opacity:0;transform:scale(1.06) translate(1%,0)}3%{opacity:1}16.6%{opacity:1}20%{opacity:0;transform:scale(1.0) translate(-1%,0)}100%{opacity:0}}
 .balk{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.08);z-index:2}
-.balk i{display:block;height:100%;width:0;background:var(--rood);box-shadow:0 0 12px rgba(227,6,19,.8);animation:balk 4s linear infinite}
+.balk i{display:block;height:100%;width:0;background:var(--rood);box-shadow:0 0 12px rgba(194,10,21,.8);animation:balk 4s linear infinite}
 @keyframes balk{to{width:100%}}
 .tv{animation:tvin 1.2s .2s cubic-bezier(.2,.8,.2,1) both,drijf 9s 1.4s ease-in-out infinite alternate}
 .tel{animation:telin 1.2s .45s cubic-bezier(.2,.8,.2,1) both,drijf2 7s 1.6s ease-in-out infinite alternate}
@@ -100,7 +100,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-s
 .merken p{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--zacht);margin-bottom:12px}
 .merken ul{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:600px}
 .merken li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:84px;border:1px solid var(--rand);background:rgba(255,255,255,.04);border-radius:14px;padding:10px 6px;transition:border-color .2s,background .2s}
-.merken li:hover{border-color:rgba(227,6,19,.6);background:rgba(227,6,19,.08)}
+.merken li:hover{border-color:rgba(194,10,21,.6);background:rgba(194,10,21,.08)}
 .merken img{height:26px;width:auto;max-width:90%;filter:invert(1);opacity:.92}
 .merken img.breed{max-width:96%}
 .merken li{overflow:hidden}
@@ -124,8 +124,8 @@ footer a{color:#a9a9b0;text-decoration:none}footer a:hover{color:#fff}
 <div class="achter" aria-hidden="true">
   <div class="beeld"></div><div class="beeld"></div><div class="beeld"></div><div class="beeld"></div>
   <div class="golf"><svg viewBox="0 0 1600 400" preserveAspectRatio="none">
-    <path d="M0 260 C 300 140, 620 380, 980 230 S 1450 120, 1600 200 L1600 400 L0 400Z" fill="rgba(227,6,19,.20)"/>
-    <path d="M0 320 C 360 220, 700 400, 1060 290 S 1480 230, 1600 280 L1600 400 L0 400Z" fill="rgba(227,6,19,.32)"/>
+    <path d="M0 260 C 300 140, 620 380, 980 230 S 1450 120, 1600 200 L1600 400 L0 400Z" fill="rgba(194,10,21,.20)"/>
+    <path d="M0 320 C 360 220, 700 400, 1060 290 S 1480 230, 1600 280 L1600 400 L0 400Z" fill="rgba(194,10,21,.32)"/>
   </svg></div>
 </div>
 

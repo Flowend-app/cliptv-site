@@ -16,7 +16,7 @@ label .cvk{margin-top:6px}
 .cvk span{flex:1 1 0;min-width:0;max-width:56px;height:58px;margin-left:8px;box-sizing:border-box;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;letter-spacing:0;font-variant-numeric:tabular-nums;transition:border-color .15s}
 .cvk input+span{margin-left:0}
 .cvk span.groep{margin-left:20px}
-.cvk span.nu{border-color:var(--rood,var(--accent,#E30613));box-shadow:0 0 0 1px var(--rood,var(--accent,#E30613))}
+.cvk span.nu{border-color:var(--rood,var(--accent,#C20A15));box-shadow:0 0 0 1px var(--rood,var(--accent,#C20A15))}
 .cvk span.nu:empty:after{content:"";width:2px;height:44%;border-radius:1px;background:#fff;animation:cvk-knipper 1.1s steps(1) infinite}
 .cvk.fout{animation:cvk-schud .35s ease}
 .cvk.fout span{border-color:#ff6b6b}
